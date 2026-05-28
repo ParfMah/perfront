@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FAQ DriveEU — Toutes vos questions sur l'obtention légale du permis de conduire en Europe. Processus, légalité, tarifs, délais, pays couverts.">
+  <title>FAQ — DriveEU | Questions fréquentes permis de conduire</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/faq.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .faq-layout { display:grid; grid-template-columns:240px 1fr; gap:4rem; align-items:start; }
+    @media(max-width:900px){ .faq-layout { grid-template-columns:1fr; gap:2rem; } .faq-cats { display:flex; flex-wrap:wrap; gap:.5rem; } }
+    .faq-cats { display:flex; flex-direction:column; gap:.4rem; position:sticky; top:calc(var(--nav-height) + 2rem); }
+    .faq-cat-btn {
+      display:flex; align-items:center; gap:.75rem;
+      padding:.75rem 1rem; border-radius:var(--radius-md);
+      font-size:.88rem; font-weight:500; color:var(--grey-400);
+      cursor:pointer; transition:all var(--dur-fast) var(--ease);
+      background:none; border:none; font-family:var(--font-body);
+      text-align:left;
+    }
+    .faq-cat-btn:hover { background:var(--glass-bg); color:var(--white); }
+    .faq-cat-btn.active { background:rgba(37,99,235,.15); color:var(--white); border:1px solid rgba(37,99,235,.2); }
+    .faq-cat-icon { font-size:1.1rem; width:20px; text-align:center; }
+    .faq-section { margin-bottom:3rem; }
+    .faq-section-title {
+      font-family:var(--font-display); font-size:1.1rem; font-weight:700;
+      margin-bottom:1.25rem; padding-bottom:.75rem;
+      border-bottom:1px solid var(--glass-border);
+      display:flex; align-items:center; gap:.75rem;
+    }
+    .faq-search-wrap { position:relative; margin-bottom:2.5rem; }
+    .faq-search-input {
+      width:100%; padding:1rem 1.25rem 1rem 3rem;
+      background:rgba(255,255,255,.07);
+      border:1.5px solid var(--glass-border);
+      border-radius:var(--radius-xl);
+      color:var(--white); font-size:.95rem; outline:none;
+      transition:all var(--dur-mid) var(--ease);
+      font-family:var(--font-body);
+    }
+    .faq-search-input::placeholder { color:var(--grey-400); }
+    .faq-search-input:focus { border-color:var(--blue-bright); box-shadow:0 0 0 3px rgba(37,99,235,.2); }
+    .faq-search-icon { position:absolute; left:1rem; top:50%; transform:translateY(-50%); font-size:1.1rem; pointer-events:none; }
+    .faq-count { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:rgba(37,99,235,.2); color:var(--blue-soft); font-size:.68rem; font-weight:700; margin-left:auto; }
+    .no-results { text-align:center; padding:3rem; color:var(--grey-400); font-size:.95rem; }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Permis</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+      <a href="faq.html" class="nav-link active">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Permis</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <a href="contact.html" class="nav-mobile-link">📞 Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="page-hero" style="padding-bottom:2rem;">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Centre d'aide</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Questions <span class="text-gradient">fréquentes</span></h1>
+    <p class="body-lg text-muted reveal delay-2">
+      Tout ce que vous devez savoir sur DriveEU et l'obtention légale de votre permis en Europe.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <!-- Search -->
+    <div class="faq-search-wrap reveal" style="max-width:600px;margin-inline:auto;margin-bottom:3rem;">
+      <span class="faq-search-icon">🔍</span>
+      <input type="text" class="faq-search-input" id="faqSearch" placeholder="Rechercher une question…" autocomplete="off">
+    </div>
+
+    <div class="faq-layout">
+      <!-- Categories sidebar -->
+      <aside>
+        <div class="faq-cats" id="faqCats">
+          <button class="faq-cat-btn active" data-cat="all" onclick="filterCat(this,'all')"><span class="faq-cat-icon">📋</span> Toutes les questions <span class="faq-count" id="countAll">30</span></button>
+          <button class="faq-cat-btn" data-cat="legal" onclick="filterCat(this,'legal')"><span class="faq-cat-icon">⚖️</span> Légalité <span class="faq-count">6</span></button>
+          <button class="faq-cat-btn" data-cat="process" onclick="filterCat(this,'process')"><span class="faq-cat-icon">🗺️</span> Processus <span class="faq-count">7</span></button>
+          <button class="faq-cat-btn" data-cat="formation" onclick="filterCat(this,'formation')"><span class="faq-cat-icon">📚</span> Formation <span class="faq-count">6</span></button>
+          <button class="faq-cat-btn" data-cat="tarifs" onclick="filterCat(this,'tarifs')"><span class="faq-cat-icon">💰</span> Tarifs <span class="faq-count">5</span></button>
+          <button class="faq-cat-btn" data-cat="technique" onclick="filterCat(this,'technique')"><span class="faq-cat-icon">💻</span> Technique <span class="faq-count">3</span></button>
+          <button class="faq-cat-btn" data-cat="securite" onclick="filterCat(this,'securite')"><span class="faq-cat-icon">🔒</span> Sécurité &amp; données <span class="faq-count">3</span></button>
+          <div style="height:1px;background:var(--glass-border);margin:.75rem 0;"></div>
+          <a href="contact.html" class="faq-cat-btn" style="color:var(--blue-glow);"><span class="faq-cat-icon">💬</span> Contacter le support</a>
+        </div>
+      </aside>
+
+      <!-- FAQ content -->
+      <div id="faqContent">
+
+        <!-- LÉGALITÉ -->
+        <div class="faq-section" data-cat="legal" id="sec-legal">
+          <div class="faq-section-title"><span>⚖️</span> Légalité &amp; conformité</div>
+          <div class="faq-list" style="margin-inline:0;">
+            <div class="faq-item">
+              <div class="faq-question"><span>Le processus DriveEU est-il vraiment 100% légal ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Absolument. DriveEU opère en totale conformité avec la Directive européenne 2006/126/CE relative au permis de conduire. Nous ne proposons que des formations officielles reconnues par les autorités compétentes de chaque pays membre. Aucun raccourci illégal n'est jamais proposé. Nous sommes certifiés Qualiopi et ISO 9001:2015.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Le permis obtenu avec DriveEU est-il valable dans toute l'Europe ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. Le permis est délivré par les autorités officielles du pays concerné (en France : par la Préfecture via l'ANTS). Il est valable dans les 27 États membres de l'UE, ainsi qu'en Suisse, Norvège et Islande (Espace Économique Européen). C'est exactement le même document qu'un permis obtenu par une voie classique.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Que se passe-t-il si je conduis sans permis pendant la formation ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Pendant votre formation DriveEU, si vous n'avez pas encore votre permis, vous ne devez pas conduire seul. La conduite sans permis est une infraction grave dans tous les pays de l'UE. Dans le cadre de la formation pratique, vous conduisez toujours accompagné d'un moniteur agréé de notre réseau d'auto-écoles partenaires.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>DriveEU peut-il me faire obtenir un permis sans passer d'examen ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Non, et aucune plateforme légale ne le peut. Tout permis de conduire dans l'UE nécessite de réussir une épreuve théorique (code) et une épreuve pratique officielles. DriveEU vous prépare de façon optimale à ces examens, gère votre dossier et organise votre inscription — mais les examens officiels sont obligatoires.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Êtes-vous reconnu par les autorités françaises et européennes ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. DriveEU est certifié Qualiopi (organisme de formation reconnu par l'État français), enregistré au Datadock, et nos partenariats avec les auto-écoles sont officiellement agréés par les DREAL régionales. Dans chaque pays partenaire, nos relations sont établies conformément aux lois locales.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Est-ce légal pour quelqu'un qui conduit depuis des années sans permis ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. La régularisation de sa situation est non seulement légale, mais fortement recommandée. DriveEU dispose d'un programme express spécialement conçu pour les personnes qui savent conduire mais n'ont pas encore de permis. Le processus est identique à n'importe quelle première obtention de permis.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROCESSUS -->
+        <div class="faq-section" data-cat="process" id="sec-process">
+          <div class="faq-section-title"><span>🗺️</span> Processus &amp; délais</div>
+          <div class="faq-list" style="margin-inline:0;">
+            <div class="faq-item">
+              <div class="faq-question"><span>Combien de temps faut-il pour obtenir son permis B ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">En moyenne, avec notre programme standard, comptez 4 à 8 semaines. Avec notre programme express (pour ceux qui savent déjà conduire), 2 à 4 semaines suffisent. Les délais dépendent aussi des disponibilités d'examen dans votre département — nous optimisons cela grâce à notre système de réservation prioritaire.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Quelles sont les étapes du processus ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">1) Inscription et diagnostic de votre niveau. 2) Formation théorique (code de la route en ligne). 3) Constitution de votre dossier administratif (NEPH, pièces). 4) Inscription à l'examen du code. 5) Mise en relation avec une auto-école partenaire pour les heures de conduite obligatoires. 6) Inscription à l'épreuve pratique. 7) Réception de votre permis.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Dans quels pays opérez-vous ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Nous couvrons les 27 États membres de l'Union Européenne, plus la Suisse, la Norvège et le Royaume-Uni. Pour chaque pays, nous avons des modules de formation adaptés à la législation locale et un réseau d'auto-écoles partenaires. Les pays les mieux couverts sont la France, l'Allemagne, l'Espagne, l'Italie et la Belgique.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Que se passe-t-il si j'échoue à l'examen ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">En formule Premium, nous vous aidons à analyser vos erreurs et planifier une nouvelle session à tarif réduit. En formule Pro, nous prenons en charge intégralement les frais de réinscription. Notre taux de réussite est de 94% au premier essai — les 6% restants réussissent généralement à la deuxième tentative.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Dois-je obligatoirement passer par une auto-école partenaire ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Non. Vous pouvez choisir n'importe quelle auto-école agréée dans votre pays. Nos partenaires sont simplement recommandés car ils appliquent des tarifs négociés et sont intégrés à notre système de suivi. Vous pouvez tout à fait suivre la formation théorique avec DriveEU et la formation pratique dans une autre école.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Combien d'heures de conduite sont obligatoires ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Cela dépend du pays et de votre niveau. En France, il n'y a pas de minimum légal d'heures, mais votre moniteur doit valider votre niveau. En pratique, la moyenne est de 20 à 25 heures. Pour ceux qui savent déjà conduire, 10 à 15 heures avec un moniteur suffisent généralement pour passer l'examen pratique.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Puis-je commencer dans un pays et finir dans un autre ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">La formation théorique (code) peut être faite depuis n'importe où. L'examen officiel et la formation pratique doivent avoir lieu dans le pays où vous êtes légalement domicilié. Votre permis sera délivré par ce pays. Nous vous guidons sur les démarches spécifiques à votre situation.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMATION -->
+        <div class="faq-section" data-cat="formation" id="sec-formation">
+          <div class="faq-section-title"><span>📚</span> Formation &amp; contenu</div>
+          <div class="faq-list" style="margin-inline:0;">
+            <div class="faq-item">
+              <div class="faq-question"><span>Le simulateur d'examen est-il identique au vrai examen ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Notre simulateur reproduit fidèlement les conditions de l'ETG (Épreuve Théorique Générale) : 40 questions tirées aléatoirement, 40 minutes, interface identique. Les questions proviennent de la base officielle et sont mises à jour à chaque modification réglementaire. Nous avons un taux de corrélation de 92% entre les scores au simulateur et les résultats à l'examen réel.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>La formation est-elle disponible en plusieurs langues ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. Toute la plateforme est disponible en français, anglais, allemand, espagnol et italien. Les questions du code sont traduites et adaptées (les questions varient selon le pays). Le support client répond dans ces 5 langues. D'autres langues sont en cours d'ajout (portugais, polonais).</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Puis-je utiliser DriveEU depuis mon smartphone ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Absolument. L'application DriveEU est disponible sur iOS (App Store) et Android (Google Play). Elle propose le mode hors-ligne pour réviser sans connexion, des notifications de rappel, et une interface optimisée pour les petits écrans. Vous pouvez également accéder à la plateforme depuis n'importe quel navigateur.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Les contenus sont-ils mis à jour régulièrement ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. Notre équipe pédagogique surveille en permanence les évolutions réglementaires dans les 27 pays couverts. Les questions sont mises à jour dans les 48 heures suivant toute modification légale. Vous êtes notifié par email et notification push dès qu'un contenu est mis à jour dans votre pays.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Y a-t-il un accompagnement humain ou tout est automatisé ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Les deux. La plateforme est automatisée pour la formation et le suivi, mais notre équipe de conseillers humains est disponible via chat, email et téléphone (selon la formule). En formule Pro, vous disposez d'un coach dédié avec qui vous pouvez faire des sessions en visioconférence.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Combien de temps ai-je accès à la formation ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">L'accès est actif tant que votre abonnement est en cours. Il n'y a pas de limite de durée inhérente — vous pouvez prendre le temps qu'il vous faut. Après l'obtention de votre permis, vous conservez un accès en lecture à votre historique et vos documents pendant 2 ans.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARIFS -->
+        <div class="faq-section" data-cat="tarifs" id="sec-tarifs">
+          <div class="faq-section-title"><span>💰</span> Tarifs &amp; paiement</div>
+          <div class="faq-list" style="margin-inline:0;">
+            <div class="faq-item">
+              <div class="faq-question"><span>Y a-t-il des frais cachés ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Non. Les prix affichés sont TTC, tout inclus. Les seuls coûts additionnels sont les heures de conduite en auto-école (facturées directement par l'école, à tarifs préférentiels via notre réseau) et les taxes d'examen officielles prélevées par les autorités compétentes (non-DriveEU). Ces montants vous sont communiqués à l'avance.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Comment puis-je résilier mon abonnement ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">La résiliation se fait en 1 clic depuis votre espace client (Paramètres → Abonnement → Résilier). Aucun délai de préavis. Votre accès reste actif jusqu'à la fin de la période déjà payée.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Quels modes de paiement acceptez-vous ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Carte bancaire (Visa, Mastercard, American Express), PayPal, virement SEPA (pour les formules annuelles). Tous les paiements sont sécurisés via Stripe (certifié PCI DSS niveau 1). Nous acceptons également les prises en charge CPF (France) pour la formation professionnelle.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>La formation est-elle éligible au CPF ou à d'autres aides ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui, en France, la formation au code de la route est éligible au Compte Personnel de Formation (CPF) pour les formations certifiantes. DriveEU est enregistré sur Mon Compte Formation. Dans d'autres pays EU, des aides similaires peuvent exister — contactez notre support pour votre situation spécifique.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Peut-on obtenir une facture pour les entreprises ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. Les factures avec TVA sont générées automatiquement après chaque paiement et disponibles dans votre espace client. Pour les entreprises souhaitant former plusieurs employés, nous proposons des tarifs groupe et des licences entreprise. Contactez notre équipe commerciale.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TECHNIQUE -->
+        <div class="faq-section" data-cat="technique" id="sec-technique">
+          <div class="faq-section-title"><span>💻</span> Technique &amp; accès</div>
+          <div class="faq-list" style="margin-inline:0;">
+            <div class="faq-item">
+              <div class="faq-question"><span>Quels appareils sont compatibles avec DriveEU ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">DriveEU fonctionne sur tous les appareils modernes : smartphones iOS 14+ et Android 8+, tablettes, ordinateurs (Windows, Mac, Linux). La plateforme web est optimisée pour Chrome, Firefox, Safari et Edge. L'application mobile est disponible sur App Store et Google Play.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Puis-je utiliser DriveEU hors connexion ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Partiellement. L'application mobile permet de télécharger les modules et les questions pour les consulter hors ligne. Le simulateur d'examen et les vidéos nécessitent une connexion. La synchronisation se fait automatiquement à la reconnexion.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>J'ai oublié mon mot de passe, que faire ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Cliquez sur "Mot de passe oublié" sur la page de connexion. Un email de réinitialisation vous sera envoyé en moins de 2 minutes. Si vous ne le recevez pas, vérifiez vos spams ou contactez notre support via chat.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SÉCURITÉ -->
+        <div class="faq-section" data-cat="securite" id="sec-securite">
+          <div class="faq-section-title"><span>🔒</span> Sécurité &amp; données</div>
+          <div class="faq-list" style="margin-inline:0;">
+            <div class="faq-item">
+              <div class="faq-question"><span>Mes données personnelles sont-elles en sécurité ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui. DriveEU est certifié RGPD et toutes vos données sont chiffrées avec AES-256. Nos serveurs sont hébergés en Europe (OVH, Paris et Frankfurt). Nous ne vendons jamais vos données à des tiers. Vous pouvez demander l'export ou la suppression de toutes vos données depuis votre espace client.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Comment mes documents d'identité sont-ils protégés ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Vos documents (CNI, passeport, justificatif de domicile) sont stockés dans un coffre-fort numérique chiffré, accessible uniquement par vous et les agents habilités traitant votre dossier. Ils sont automatiquement supprimés 6 mois après l'obtention de votre permis, sauf demande contraire.</div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question"><span>Puis-je supprimer mon compte et toutes mes données ?</span><div class="faq-icon">+</div></div>
+              <div class="faq-answer"><div class="faq-answer-inner">Oui, à tout moment. La suppression se fait depuis Paramètres → Mon compte → Supprimer le compte. Toutes vos données sont effacées définitivement dans les 30 jours (délai légal pour les données de facturation). Cette action est irréversible.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-results" id="noResults" style="display:none;">
+          <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+          <div>Aucune question trouvée pour "<span id="searchTerm"></span>"</div>
+          <div style="margin-top:.75rem;font-size:.85rem;">Essayez avec d'autres mots-clés ou <a href="contact.html" style="color:var(--blue-glow)">contactez notre support</a>.</div>
+        </div>
+
+      </div><!-- end faqContent -->
+    </div><!-- end faq-layout -->
+
+    <!-- Still need help -->
+    <div style="max-width:640px;margin:4rem auto 0;padding:2.5rem;background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(37,99,235,.05));border:1px solid rgba(37,99,235,.2);border-radius:var(--radius-xl);text-align:center;" class="reveal">
+      <div style="font-size:2.5rem;margin-bottom:1rem">💬</div>
+      <h2 class="heading-2" style="margin-bottom:.75rem">Vous n'avez pas trouvé votre réponse ?</h2>
+      <p class="body-md text-muted" style="margin-bottom:2rem">Notre équipe de support répond en moins de 2 heures, en 5 langues, 7j/7.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+        <a href="contact.html" class="btn btn-primary btn-lg">📞 Contacter le support</a>
+        <a href="contact.html#chat" class="btn btn-outline btn-lg">💬 Chat en direct</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+function filterCat(btn, cat) {
+  document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.faq-section').forEach(s => {
+    s.style.display = (cat === 'all' || s.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// Search
+document.getElementById('faqSearch')?.addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  let found = 0;
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    const match = !q || text.includes(q);
+    item.style.display = match ? 'block' : 'none';
+    if (match) found++;
+  });
+  document.querySelectorAll('.faq-section').forEach(s => {
+    const visible = [...s.querySelectorAll('.faq-item')].some(i => i.style.display !== 'none');
+    s.style.display = visible ? 'block' : 'none';
+  });
+  const nr = document.getElementById('noResults');
+  const st = document.getElementById('searchTerm');
+  if (nr && st) { st.textContent = q; nr.style.display = found === 0 && q ? 'block' : 'none'; }
+});
+</script>
+</body>
+</html>

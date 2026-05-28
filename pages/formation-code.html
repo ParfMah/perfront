@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formation code de la route en ligne — Cours interactifs, simulateur d'examen, 3 500+ questions officielles. Préparez-vous efficacement avec DriveEU.">
+  <title>Code de la route en ligne — DriveEU | Formation certifiée</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/formation-code.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .module-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.25rem; }
+    .module-card { padding:1.5rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-lg); display:flex; align-items:flex-start; gap:1rem; transition:all var(--dur-mid) var(--ease); cursor:pointer; }
+    .module-card:hover { border-color:rgba(37,99,235,.4); background:linear-gradient(145deg,rgba(37,99,235,.08),rgba(37,99,235,.02)); transform:translateY(-3px); }
+    .module-icon { width:48px; height:48px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+    .module-status { width:20px; height:20px; border-radius:50%; border:2px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:.65rem; flex-shrink:0; margin-left:auto; }
+    .module-status.done { background:var(--green); border-color:var(--green); }
+    .module-status.active { background:var(--blue-bright); border-color:var(--blue-bright); animation:blink 2s infinite; }
+
+    .feature-row { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; padding-block:4rem; border-bottom:1px solid var(--glass-border); }
+    .feature-row:last-child { border-bottom:none; }
+    .feature-row.reverse { direction:rtl; }
+    .feature-row.reverse > * { direction:ltr; }
+    @media(max-width:768px) {
+      .feature-row { grid-template-columns:1fr!important; gap:2rem!important; direction:ltr!important; padding-block:2.5rem; }
+    }
+
+    .demo-card { padding:2rem; background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03)); border:1px solid var(--glass-border-bright); border-radius:var(--radius-xl); position:relative; overflow:hidden; }
+    .demo-question { font-family:var(--font-display); font-size:1rem; font-weight:600; line-height:1.5; margin-bottom:1.25rem; }
+    .demo-option { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; border:1.5px solid var(--glass-border); border-radius:var(--radius-md); font-size:.875rem; margin-bottom:.5rem; cursor:pointer; transition:all .15s; }
+    .demo-option:hover { border-color:var(--blue-bright); background:rgba(37,99,235,.08); }
+    .demo-option.correct { border-color:var(--green); background:rgba(16,185,129,.1); }
+    .demo-option.wrong { border-color:#ef4444; background:rgba(239,68,68,.08); }
+    .demo-letter { width:28px; height:28px; border-radius:50%; border:1.5px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; flex-shrink:0; }
+
+    .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+    @media(max-width:768px){ .stat-row { grid-template-columns:repeat(2,1fr); } }
+
+    .included-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1rem; }
+    .included-item { display:flex; align-items:flex-start; gap:.75rem; padding:1.25rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-lg); }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Types de permis</a>
+      <a href="formation-code.html" class="nav-link active">Code</a>
+      <a href="formation-pratique.html" class="nav-link">Pratique</a>
+      <a href="simulateur.html" class="nav-link">Simulateur</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="formation-pratique.html" class="nav-mobile-link">🏁 Formation pratique</a>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer gratuitement</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" style="min-height:75vh;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="orb orb-blue" style="width:500px;height:500px;top:-80px;left:-150px;opacity:.5"></div>
+  <div class="orb orb-purple" style="width:350px;height:350px;bottom:0;right:-100px;opacity:.4"></div>
+
+  <div class="hero-content" style="padding-block:8rem 5rem;">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        📚 Formation code de la route
+      </div>
+      <h1 class="hero-title">
+        Maîtrisez le code<br>
+        <span class="accent">en 2 semaines</span>
+      </h1>
+      <p class="hero-subtitle">
+        3 500+ questions officielles, cours vidéo, fiches de révision et simulateur d'examen adaptatif. 
+        La méthode DriveEU approuvée par 148 000+ apprenants.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem;">
+        <span class="feature-pill">✅ 3 500+ questions</span>
+        <span class="feature-pill">🎥 200+ vidéos</span>
+        <span class="feature-pill">🧠 IA adaptative</span>
+        <span class="feature-pill">📱 Mobile first</span>
+        <span class="feature-pill">🌍 5 langues</span>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;">
+        <a href="inscription.html" class="btn btn-primary btn-lg">🚀 Commencer gratuitement</a>
+        <a href="simulateur.html" class="btn btn-outline btn-lg">🎮 Tester le simulateur</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span data-count="94" data-suffix="%">0%</span></div>
+          <div class="hero-stat-label">Taux de réussite</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span data-count="3500">0</span>+</div>
+          <div class="hero-stat-label">Questions officielles</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span data-count="14">0</span></div>
+          <div class="hero-stat-label">Jours en moyenne</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo card -->
+    <div class="hero-visual">
+      <div class="hero-visual-card" style="max-width:480px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <div class="badge badge-blue">Simulateur · Question 7/40</div>
+          <div style="font-size:.82rem;color:var(--grey-400)">⏱️ 03:24</div>
+        </div>
+        <div class="progress-track" style="margin-bottom:1.5rem;">
+          <div class="progress-fill" style="width:17.5%"></div>
+        </div>
+        <div class="demo-question">
+          À l'approche d'un carrefour avec un feu tricolore rouge clignotant, vous devez :
+        </div>
+        <div>
+          <div class="demo-option wrong">
+            <div class="demo-letter" style="border-color:#ef4444;background:rgba(239,68,68,.2);">A</div>
+            <span>Marquer l'arrêt puis continuer normalement</span>
+          </div>
+          <div class="demo-option correct">
+            <div class="demo-letter" style="border-color:var(--green);background:rgba(16,185,129,.2);">B</div>
+            <span>Céder le passage à tous les autres usagers ✓</span>
+          </div>
+          <div class="demo-option">
+            <div class="demo-letter">C</div>
+            <span>Accélérer pour dégager rapidement l'intersection</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-md);font-size:.82rem;color:var(--green-light);">
+          ✅ <strong>Bonne réponse !</strong> Un feu rouge clignotant équivaut à un panneau Stop — vous devez céder le passage à tous.
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--glass-border);">
+          <div style="font-size:.82rem;color:var(--grey-400)">Score : <strong style="color:var(--green-light)">6/6 ✓</strong></div>
+          <a href="simulateur.html" class="btn btn-primary btn-sm">Question suivante →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section-sm" style="border-block:1px solid var(--glass-border);background:rgba(255,255,255,.02);">
+  <div class="container">
+    <div class="stat-row">
+      <div class="text-center reveal delay-1">
+        <div class="stat-number" style="font-size:2.5rem;" data-count="148000">0</div>
+        <div class="body-sm text-muted" style="margin-top:.5rem">Apprenants formés</div>
+      </div>
+      <div class="text-center reveal delay-2">
+        <div class="stat-number" style="font-size:2.5rem;" data-count="94" data-suffix="%">0%</div>
+        <div class="body-sm text-muted" style="margin-top:.5rem">Taux de réussite</div>
+      </div>
+      <div class="text-center reveal delay-3">
+        <div class="stat-number" style="font-size:2.5rem;" data-count="3500">0</div>
+        <div class="body-sm text-muted" style="margin-top:.5rem">Questions officielles</div>
+      </div>
+      <div class="text-center reveal delay-4">
+        <div class="stat-number" style="font-size:2.5rem;" data-count="200">0</div>
+        <div class="body-sm text-muted" style="margin-top:.5rem">Vidéos pédagogiques</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> Programme complet</div>
+      <h2 class="heading-1 reveal delay-1">Les <span class="text-gradient">16 thèmes</span> du code</h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:540px;margin:1.25rem auto 0">
+        Tous les thèmes officiels de l'épreuve théorique générale, structurés en modules progressifs.
+      </p>
+    </div>
+    <div class="module-grid">
+      <div class="module-card reveal delay-1">
+        <div class="module-icon" style="background:rgba(37,99,235,.2)">🚦</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Signalisation</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Panneaux, feux, marquages · 320 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;">
+            <div class="progress-fill" data-progress="100" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="module-status done">✓</div>
+      </div>
+      <div class="module-card reveal delay-2">
+        <div class="module-icon" style="background:rgba(245,158,11,.2)">⚠️</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Priorités</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Règles de priorité · 280 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;">
+            <div class="progress-fill" data-progress="78" style="width:78%"></div>
+          </div>
+        </div>
+        <div class="module-status active" style="background:var(--blue-bright);border-color:var(--blue-bright);">→</div>
+      </div>
+      <div class="module-card reveal delay-3">
+        <div class="module-icon" style="background:rgba(16,185,129,.2)">🏙️</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Conduite en ville</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Agglomération, stationnement · 250 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-4">
+        <div class="module-icon" style="background:rgba(139,92,246,.2)">🛣️</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Voies rapides & autoroutes</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Vitesses, distances, voies · 200 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-5">
+        <div class="module-icon" style="background:rgba(236,72,153,.2)">👥</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Usagers vulnérables</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Piétons, cyclistes, motos · 180 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-6">
+        <div class="module-icon" style="background:rgba(37,99,235,.2)">🍺</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Alcool & stupéfiants</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Taux légaux, sanctions · 150 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-1">
+        <div class="module-icon" style="background:rgba(16,185,129,.2)">⚡</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Vitesse & distances</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Limitations, freinage · 220 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-2">
+        <div class="module-icon" style="background:rgba(245,158,11,.2)">🔧</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Mécanique & entretien</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Pneumatiques, freins, moteur · 140 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-3">
+        <div class="module-icon" style="background:rgba(239,68,68,.2)">🚨</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Premiers secours</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">VDAB, PAS, SST · 120 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-4">
+        <div class="module-icon" style="background:rgba(37,99,235,.2)">🌙</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Conduite de nuit</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Éclairages, visibilité · 110 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-5">
+        <div class="module-icon" style="background:rgba(16,185,129,.2)">🌱</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Éco-conduite</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Consommation, environnement · 90 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+      <div class="module-card reveal delay-6">
+        <div class="module-icon" style="background:rgba(139,92,246,.2)">📄</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.25rem">Documents & réglementation</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Assurance, CT, infractions · 130 questions</div>
+          <div class="progress-track" style="margin-top:.5rem;height:4px;"><div class="progress-fill" data-progress="0" style="width:0%"></div></div>
+        </div>
+        <div class="module-status">○</div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:2.5rem;">
+      <p class="body-sm text-muted" style="margin-bottom:1.25rem">+ 4 modules avancés (météo, autoroute de nuit, tunnels, intersections complexes) débloqués en formule Premium</p>
+      <a href="inscription.html" class="btn btn-primary btn-lg">Accéder à tous les modules →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> Technologie pédagogique</div>
+      <h2 class="heading-1 reveal delay-1">Une plateforme <span class="text-gradient">intelligente</span></h2>
+    </div>
+
+    <div class="feature-row reveal">
+      <div>
+        <div class="badge badge-blue" style="margin-bottom:1.25rem;">🧠 Intelligence artificielle</div>
+        <h3 class="heading-2" style="margin-bottom:1rem;">Apprentissage adaptatif par IA</h3>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">Notre algorithme analyse vos réponses en temps réel et adapte les questions selon vos faiblesses. Vous progressez 3× plus vite qu'avec une méthode classique.</p>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Détection automatique des lacunes</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Répétition espacée (méthode Leitner)</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Prédiction du taux de réussite à l'examen</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Plan de révision personnalisé quotidien</div>
+        </div>
+      </div>
+      <div>
+        <div class="demo-card">
+          <div style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);margin-bottom:1rem;">📊 Analyse de votre progression</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem;"><span>Signalisation</span><span style="color:var(--green-light);font-weight:600">100%</span></div>
+              <div class="progress-track" style="height:6px;"><div class="progress-fill" data-progress="100" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem;"><span>Priorités ⚠️</span><span style="color:var(--blue-soft);font-weight:600">72%</span></div>
+              <div class="progress-track" style="height:6px;"><div class="progress-fill" data-progress="72" style="width:72%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem;"><span>Vitesse & distances ⚠️</span><span style="color:#fbbf24;font-weight:600">58%</span></div>
+              <div class="progress-track" style="height:6px;"><div class="progress-fill" data-progress="58" style="width:58%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem;"><span>Alcool & stupéfiants</span><span style="color:var(--green-light);font-weight:600">95%</span></div>
+              <div class="progress-track" style="height:6px;"><div class="progress-fill" data-progress="95" style="width:95%"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:1.25rem;padding:1rem;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius-md);font-size:.82rem;">
+            🎯 <strong>Recommandation IA :</strong> Concentrez-vous sur les <em>priorités aux intersections</em> — c'est votre point faible principal (8 erreurs récentes).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-row reverse reveal" style="margin-top:1rem;">
+      <div>
+        <div class="badge badge-green" style="margin-bottom:1.25rem;">🎥 Contenu multimédia</div>
+        <h3 class="heading-2" style="margin-bottom:1rem;">200+ vidéos explicatives HD</h3>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">Chaque règle importante est illustrée par une vidéo animée de 1 à 3 minutes. Apprenez visuellement, retenez mieux, réussissez plus facilement.</p>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Animations 2D/3D des situations de conduite</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Disponibles en 5 langues avec sous-titres</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Mode hors-ligne sur application mobile</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;"><span style="color:var(--green-light)">✅</span> Fiches résumé téléchargeables (PDF)</div>
+        </div>
+      </div>
+      <div>
+        <div class="demo-card" style="text-align:center;">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(37,99,235,.3),rgba(37,99,235,.05));border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:1rem;position:relative;overflow:hidden;">
+            <div style="font-size:3.5rem;margin-bottom:.5rem;">▶️</div>
+            <div style="font-size:.85rem;color:var(--grey-200);font-weight:600">Les priorités à droite</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">2:34 · Module Priorités</div>
+            <div style="position:absolute;bottom:.75rem;left:.75rem;right:.75rem;">
+              <div class="progress-track" style="height:3px;"><div class="progress-fill" style="width:35%"></div></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--grey-400);">
+            <span>📂 200 vidéos disponibles</span>
+            <span>🌍 5 langues</span>
+            <span>📥 Hors-ligne</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CE QUI EST INCLUS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> Tout inclus</div>
+      <h2 class="heading-1 reveal delay-1">Votre formation <span class="text-gradient">complète</span></h2>
+    </div>
+    <div class="included-grid">
+      <div class="included-item reveal delay-1">
+        <span style="font-size:1.5rem;flex-shrink:0">📚</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">3 500+ questions officielles</div><div class="body-sm text-muted">Toutes les questions de la base officielle, mises à jour régulièrement</div></div>
+      </div>
+      <div class="included-item reveal delay-2">
+        <span style="font-size:1.5rem;flex-shrink:0">🎮</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Simulateur d'examen illimité</div><div class="body-sm text-muted">Conditions réelles, minuterie, résultats détaillés</div></div>
+      </div>
+      <div class="included-item reveal delay-3">
+        <span style="font-size:1.5rem;flex-shrink:0">🎥</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">200+ vidéos pédagogiques</div><div class="body-sm text-muted">Situations réelles animées, explications claires</div></div>
+      </div>
+      <div class="included-item reveal delay-4">
+        <span style="font-size:1.5rem;flex-shrink:0">📱</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Application mobile</div><div class="body-sm text-muted">iOS & Android, mode hors-ligne, notifications</div></div>
+      </div>
+      <div class="included-item reveal delay-5">
+        <span style="font-size:1.5rem;flex-shrink:0">🧠</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Coaching IA personnalisé</div><div class="body-sm text-muted">Recommandations quotidiennes basées sur vos lacunes</div></div>
+      </div>
+      <div class="included-item reveal delay-6">
+        <span style="font-size:1.5rem;flex-shrink:0">📊</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Suivi de progression</div><div class="body-sm text-muted">Statistiques détaillées, graphiques, historique</div></div>
+      </div>
+      <div class="included-item reveal delay-1">
+        <span style="font-size:1.5rem;flex-shrink:0">📋</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Fiches de révision PDF</div><div class="body-sm text-muted">Toutes les règles importantes résumées</div></div>
+      </div>
+      <div class="included-item reveal delay-2">
+        <span style="font-size:1.5rem;flex-shrink:0">💬</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Support 7j/7</div><div class="body-sm text-muted">Chat, email, téléphone en 5 langues</div></div>
+      </div>
+      <div class="included-item reveal delay-3">
+        <span style="font-size:1.5rem;flex-shrink:0">🔔</span>
+        <div><div style="font-weight:600;margin-bottom:.25rem">Alertes réglementaires</div><div class="body-sm text-muted">Notifié dès qu'une règle change dans votre pays</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg"></div>
+      <div class="cta-content">
+        <h2 class="heading-1" style="margin-bottom:1rem;">Prêt à réussir votre <span class="text-gradient">code ?</span></h2>
+        <p class="body-lg text-muted" style="max-width:460px;margin:0 auto 2rem;">Commencez gratuitement. 7 jours d'essai sans carte bancaire.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="inscription.html" class="btn btn-primary btn-xl">🚀 Essai gratuit 7 jours</a>
+          <a href="simulateur.html" class="btn btn-outline btn-lg">🎮 Tester d'abord</a>
+        </div>
+        <div style="margin-top:1.5rem;font-size:.8rem;color:var(--grey-400);">Sans engagement · Sans carte bancaire · Annulation en 1 clic</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;">
+        <div class="footer-logo-icon">🚗</div>
+        <div class="footer-brand-name">Drive<span>EU</span></div>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="types-permis.html" class="footer-bottom-link">Permis</a>
+        <a href="simulateur.html" class="footer-bottom-link">Simulateur</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

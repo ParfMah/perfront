@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mon espace — DriveEU</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* ── Layout ── */
+    body { background:var(--navy); }
+    .db-layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+    @media(max-width:1024px){ .db-layout { grid-template-columns:72px 1fr; } .sidebar-text { display:none; } }
+    @media(max-width:640px) { .db-layout { grid-template-columns:1fr; } .db-sidebar { display:none; } }
+
+    /* ── Sidebar ── */
+    .db-sidebar {
+      background:var(--navy-mid);
+      border-right:1px solid var(--glass-border);
+      display:flex; flex-direction:column;
+      padding:1.5rem 1rem;
+      position:sticky; top:0;
+      height:100vh; overflow-y:auto;
+      z-index:50;
+    }
+    .db-logo { display:flex; align-items:center; gap:.75rem; padding:.5rem .5rem 2rem; text-decoration:none; }
+    .db-logo-icon { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--blue),var(--blue-bright)); display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .db-logo-text { font-family:var(--font-display); font-size:1.2rem; font-weight:800; letter-spacing:-.03em; }
+    .db-nav { display:flex; flex-direction:column; gap:.25rem; flex:1; }
+    .db-nav-section { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--grey-600); padding:.875rem .75rem .35rem; }
+    .db-nav-link {
+      display:flex; align-items:center; gap:.875rem;
+      padding:.75rem .875rem; border-radius:var(--radius-md);
+      font-size:.875rem; color:var(--grey-400);
+      transition:all var(--dur-fast) var(--ease);
+      text-decoration:none; position:relative;
+    }
+    .db-nav-link:hover { background:var(--glass-bg); color:var(--white); }
+    .db-nav-link.active { background:rgba(37,99,235,.15); color:var(--white); border:1px solid rgba(37,99,235,.2); }
+    .db-nav-icon { font-size:1rem; width:18px; text-align:center; flex-shrink:0; }
+    .db-nav-badge { margin-left:auto; padding:.1rem .4rem; background:var(--blue-bright); border-radius:999px; font-size:.62rem; font-weight:700; color:#fff; flex-shrink:0; }
+    .db-nav-badge.green { background:var(--green); }
+    .db-user { padding:1rem .875rem; border-top:1px solid var(--glass-border); margin-top:auto; display:flex; align-items:center; gap:.75rem; }
+    .db-user-avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue-bright)); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:.9rem; font-weight:700; flex-shrink:0; }
+    .db-user-name { font-size:.82rem; font-weight:600; }
+    .db-user-plan { font-size:.68rem; color:var(--blue-glow); }
+
+    /* ── Main ── */
+    .db-main { padding:2rem; overflow-y:auto; }
+    @media(max-width:640px){ .db-main { padding:1.25rem; } }
+
+    /* ── Top bar ── */
+    .db-topbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .db-greeting { font-family:var(--font-display); font-size:1.4rem; font-weight:700; }
+    .db-greeting span { color:var(--blue-glow); }
+    .db-topbar-actions { display:flex; align-items:center; gap:.75rem; }
+    .db-notif-btn { width:38px; height:38px; border-radius:var(--radius-md); background:var(--glass-bg); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; transition:all var(--dur-fast); }
+    .db-notif-btn:hover { background:var(--glass-bg-mid); }
+    .db-notif-dot { position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:var(--green-light); border:2px solid var(--navy-mid); }
+
+    /* ── Widgets ── */
+    .db-widgets { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.25rem; margin-bottom:2rem; }
+    .db-widget { padding:1.5rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-xl); }
+    .db-widget-label { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--grey-400); margin-bottom:.625rem; }
+    .db-widget-value { font-family:var(--font-display); font-size:2rem; font-weight:800; line-height:1; margin-bottom:.375rem; }
+    .db-widget-sub { font-size:.75rem; color:var(--grey-400); display:flex; align-items:center; gap:.35rem; }
+    .db-widget-trend-up   { color:var(--green-light); }
+    .db-widget-trend-down { color:#ef4444; }
+
+    /* ── Progress overview ── */
+    .db-progress-card { padding:2rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-xl); margin-bottom:2rem; }
+
+    /* ── Module list ── */
+    .module-row {
+      display:flex; align-items:center; gap:1rem;
+      padding:1rem 1.25rem;
+      background:rgba(255,255,255,.03); border:1px solid var(--glass-border);
+      border-radius:var(--radius-md); margin-bottom:.5rem;
+      transition:all var(--dur-fast) var(--ease); cursor:pointer;
+    }
+    .module-row:hover { background:rgba(255,255,255,.06); border-color:rgba(37,99,235,.25); }
+    .module-row-icon { width:40px; height:40px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .module-row-bar { flex:1; }
+    .module-row-name { font-size:.875rem; font-weight:600; margin-bottom:.3rem; }
+    .module-row-meta { font-size:.72rem; color:var(--grey-400); }
+    .module-row-pct { font-family:var(--font-display); font-weight:700; font-size:.9rem; min-width:36px; text-align:right; flex-shrink:0; }
+
+    /* ── Exam countdown ── */
+    .exam-card { padding:2rem; background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(37,99,235,.06)); border:1px solid rgba(37,99,235,.3); border-radius:var(--radius-xl); margin-bottom:2rem; }
+    .countdown-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.875rem; margin-top:1.25rem; }
+    .countdown-item { text-align:center; padding:1rem; background:rgba(255,255,255,.06); border-radius:var(--radius-md); }
+    .countdown-val { font-family:var(--font-display); font-size:1.8rem; font-weight:800; line-height:1; }
+    .countdown-lbl { font-size:.68rem; color:var(--grey-400); text-transform:uppercase; letter-spacing:.06em; margin-top:.25rem; }
+
+    /* ── Calendar ── */
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; }
+    .cal-day-header { text-align:center; font-size:.68rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--grey-600); padding:.375rem 0; }
+    .cal-day { aspect-ratio:1; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:.78rem; cursor:pointer; transition:all var(--dur-fast); border:1px solid transparent; }
+    .cal-day:hover { background:var(--glass-bg); }
+    .cal-day.today { background:var(--blue-bright); color:#fff; font-weight:700; border-radius:50%; }
+    .cal-day.has-event { position:relative; }
+    .cal-day.has-event::after { content:''; position:absolute; bottom:3px; left:50%; transform:translateX(-50%); width:4px; height:4px; border-radius:50%; background:var(--green-light); }
+    .cal-day.other-month { color:var(--grey-600); }
+    .cal-day.exam-day { border-color:rgba(239,68,68,.5); background:rgba(239,68,68,.12); color:#fca5a5; font-weight:700; }
+
+    /* ── Activity feed ── */
+    .activity-item { display:flex; align-items:flex-start; gap:.875rem; padding:.875rem 0; border-bottom:1px solid rgba(255,255,255,.04); }
+    .activity-item:last-child { border-bottom:none; }
+    .activity-dot { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+
+    /* ── Mobile bottom nav ── */
+    .db-mobile-nav {
+      display:none; position:fixed; bottom:0; left:0; right:0;
+      background:var(--navy-mid); border-top:1px solid var(--glass-border);
+      padding:.75rem 1rem; z-index:100;
+      justify-content:space-around;
+    }
+    @media(max-width:640px){ .db-mobile-nav { display:flex; } .db-main { padding-bottom:80px; } }
+    .mob-nav-btn { display:flex; flex-direction:column; align-items:center; gap:.2rem; color:var(--grey-400); font-size:.6rem; cursor:pointer; background:none; border:none; font-family:inherit; padding:.25rem .5rem; border-radius:var(--radius-sm); transition:all var(--dur-fast); }
+    .mob-nav-btn.active, .mob-nav-btn:hover { color:var(--white); }
+    .mob-nav-btn .mob-icon { font-size:1.2rem; }
+
+    /* ── Sections ── */
+    .db-section-title { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:1.25rem; display:flex; align-items:center; justify-content:space-between; }
+    .db-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    @media(max-width:900px){ .db-grid-2 { grid-template-columns:1fr; } }
+    .db-card { padding:1.75rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-xl); }
+  </style>
+</head>
+<body>
+
+<div class="db-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="db-sidebar">
+    <a href="../index.html" class="db-logo">
+      <div class="db-logo-icon">🚗</div>
+      <div class="db-logo-text sidebar-text">Drive<span style="color:var(--blue-glow)">EU</span></div>
+    </a>
+
+    <nav class="db-nav">
+      <div class="db-nav-section sidebar-text">Principal</div>
+      <a href="dashboard.html" class="db-nav-link active">
+        <span class="db-nav-icon">🏠</span>
+        <span class="sidebar-text">Tableau de bord</span>
+      </a>
+      <a href="#modules" class="db-nav-link" onclick="scrollTo('#modules')">
+        <span class="db-nav-icon">📚</span>
+        <span class="sidebar-text">Mes cours</span>
+        <span class="db-nav-badge sidebar-text">3</span>
+      </a>
+      <a href="simulateur.html" class="db-nav-link">
+        <span class="db-nav-icon">🎮</span>
+        <span class="sidebar-text">Simulateur</span>
+      </a>
+      <a href="#planning" class="db-nav-link">
+        <span class="db-nav-icon">📅</span>
+        <span class="sidebar-text">Planning</span>
+      </a>
+
+      <div class="db-nav-section sidebar-text" style="margin-top:.5rem;">Dossier</div>
+      <a href="suivi-dossier.html" class="db-nav-link">
+        <span class="db-nav-icon">📋</span>
+        <span class="sidebar-text">Mon dossier</span>
+        <span class="db-nav-badge green sidebar-text">✓</span>
+      </a>
+      <a href="reservation.html" class="db-nav-link">
+        <span class="db-nav-icon">🗓️</span>
+        <span class="sidebar-text">Réservations</span>
+      </a>
+      <a href="#docs" class="db-nav-link">
+        <span class="db-nav-icon">📄</span>
+        <span class="sidebar-text">Documents</span>
+      </a>
+
+      <div class="db-nav-section sidebar-text" style="margin-top:.5rem;">Accompagnement</div>
+      <a href="#coaching" class="db-nav-link">
+        <span class="db-nav-icon">🎯</span>
+        <span class="sidebar-text">Coaching IA</span>
+      </a>
+      <a href="support.html" class="db-nav-link">
+        <span class="db-nav-icon">💬</span>
+        <span class="sidebar-text">Support</span>
+        <span class="db-nav-badge sidebar-text">1</span>
+      </a>
+
+      <div class="db-nav-section sidebar-text" style="margin-top:.5rem;">Compte</div>
+      <a href="#settings" class="db-nav-link">
+        <span class="db-nav-icon">⚙️</span>
+        <span class="sidebar-text">Paramètres</span>
+      </a>
+      <a href="tarifs.html" class="db-nav-link">
+        <span class="db-nav-icon">💎</span>
+        <span class="sidebar-text">Mon abonnement</span>
+      </a>
+    </nav>
+
+    <div class="db-user">
+      <div class="db-user-avatar">M</div>
+      <div class="sidebar-text">
+        <div class="db-user-name">Marie Dupont</div>
+        <div class="db-user-plan">⭐ Formule Premium</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="db-main">
+
+    <!-- Top bar -->
+    <div class="db-topbar">
+      <div>
+        <div class="db-greeting">Bonjour, <span>Marie</span> 👋</div>
+        <div style="font-size:.82rem;color:var(--grey-400);margin-top:.2rem">Lundi 25 mai 2026 · Examen dans <strong style="color:var(--white)">18 jours</strong></div>
+      </div>
+      <div class="db-topbar-actions">
+        <div style="position:relative;">
+          <div class="db-notif-btn" onclick="toggleNotifs()" id="notifBtn">
+            🔔
+            <div class="db-notif-dot"></div>
+          </div>
+          <!-- Notification panel -->
+          <div id="notifPanel" style="display:none;position:absolute;right:0;top:calc(100%+.75rem);width:320px;background:var(--navy-mid);border:1px solid var(--glass-border-bright);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);z-index:200;overflow:hidden;">
+            <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:var(--font-display);font-weight:700;">Notifications</span>
+              <button onclick="clearNotifs()" style="font-size:.75rem;color:var(--blue-glow);background:none;border:none;cursor:pointer;">Tout lire</button>
+            </div>
+            <div style="padding:.5rem;">
+              <div style="display:flex;gap:.75rem;padding:.875rem 1rem;border-radius:var(--radius-md);background:rgba(37,99,235,.08);margin-bottom:.25rem;">
+                <span>🎯</span><div><div style="font-size:.82rem;font-weight:600;margin-bottom:.15rem">Recommandation IA</div><div style="font-size:.75rem;color:var(--grey-400)">Travaillez les priorités — 3 erreurs récentes</div><div style="font-size:.68rem;color:var(--grey-600);margin-top:.25rem">Il y a 2h</div></div>
+              </div>
+              <div style="display:flex;gap:.75rem;padding:.875rem 1rem;border-radius:var(--radius-md);margin-bottom:.25rem;">
+                <span>📅</span><div><div style="font-size:.82rem;font-weight:600;margin-bottom:.15rem">Examen réservé</div><div style="font-size:.75rem;color:var(--grey-400)">Code de la route · 12 juin · 9h00</div><div style="font-size:.68rem;color:var(--grey-600);margin-top:.25rem">Hier</div></div>
+              </div>
+              <div style="display:flex;gap:.75rem;padding:.875rem 1rem;border-radius:var(--radius-md);">
+                <span>🏆</span><div><div style="font-size:.82rem;font-weight:600;margin-bottom:.15rem">Module terminé !</div><div style="font-size:.75rem;color:var(--grey-400)">Signalisation — 42/42 questions réussies</div><div style="font-size:.68rem;color:var(--grey-600);margin-top:.25rem">Il y a 2 jours</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="connexion.html" class="btn btn-outline btn-sm">Déconnexion</a>
+      </div>
+    </div>
+
+    <!-- IA Recommendation banner -->
+    <div style="padding:1rem 1.5rem;background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(37,99,235,.06));border:1px solid rgba(37,99,235,.25);border-radius:var(--radius-lg);margin-bottom:1.75rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <span style="font-size:1.3rem;flex-shrink:0">🧠</span>
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">Recommandation du jour</div>
+        <div style="font-size:.82rem;color:var(--grey-400);">Concentrez-vous sur les <strong style="color:var(--white)">Priorités aux intersections</strong> — c'est votre point faible principal. Objectif : +10% en 3 sessions.</div>
+      </div>
+      <a href="simulateur.html" class="btn btn-primary btn-sm" style="flex-shrink:0;">Commencer →</a>
+    </div>
+
+    <!-- Widgets -->
+    <div class="db-widgets">
+      <div class="db-widget">
+        <div class="db-widget-label">Progression globale</div>
+        <div class="db-widget-value" style="color:var(--blue-soft)" data-count="68" data-suffix="%">0%</div>
+        <div class="db-widget-sub"><span class="db-widget-trend-up">↑ +12%</span> cette semaine</div>
+      </div>
+      <div class="db-widget">
+        <div class="db-widget-label">Score moyen</div>
+        <div class="db-widget-value" style="color:var(--green-light)" data-count="83" data-suffix="%">0%</div>
+        <div class="db-widget-sub"><span class="db-widget-trend-up">↑ +5%</span> vs semaine passée</div>
+      </div>
+      <div class="db-widget">
+        <div class="db-widget-label">Sessions total</div>
+        <div class="db-widget-value" data-count="24">0</div>
+        <div class="db-widget-sub">⏱️ 18h de formation</div>
+      </div>
+      <div class="db-widget">
+        <div class="db-widget-label">Questions vues</div>
+        <div class="db-widget-value" data-count="1240">0</div>
+        <div class="db-widget-sub">sur 3 500 disponibles</div>
+      </div>
+    </div>
+
+    <!-- Progress + Exam countdown -->
+    <div class="db-grid-2" style="margin-bottom:2rem;">
+
+      <!-- Progress -->
+      <div class="db-progress-card">
+        <div class="db-section-title">
+          Ma progression
+          <a href="#modules" style="font-size:.78rem;color:var(--blue-glow);font-weight:500">Voir tout →</a>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.5rem;"><span>Progression code</span><span style="color:var(--blue-soft);font-weight:600">68%</span></div>
+          <div class="progress-track"><div class="progress-fill" data-progress="68" style="width:68%"></div></div>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.5rem;"><span>Formation pratique</span><span style="color:var(--green-light);font-weight:600">40%</span></div>
+          <div class="progress-track"><div class="progress-fill" data-progress="40" style="width:40%;background:linear-gradient(90deg,var(--green),var(--green-light))"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.5rem;"><span>Dossier administratif</span><span style="color:var(--green-light);font-weight:600">100%</span></div>
+          <div class="progress-track"><div class="progress-fill" data-progress="100" style="width:100%"></div></div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-md);font-size:.8rem;">
+          🎯 <strong>Prédiction IA :</strong> Avec votre rythme actuel, vous serez prêt pour l'examen dans <strong style="color:var(--green-light)">12-15 jours</strong>. Score prévu : <strong style="color:var(--green-light)">88%</strong>
+        </div>
+      </div>
+
+      <!-- Exam countdown -->
+      <div class="exam-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:1rem;">Prochain examen</div>
+          <div class="badge badge-blue">Confirmé ✓</div>
+        </div>
+        <div style="font-size:.85rem;color:var(--grey-400);margin-bottom:1.25rem;">
+          📅 Jeudi 12 juin 2026 · 9h00<br>
+          📍 Centre d'examen Paris 11e
+        </div>
+        <div class="countdown-grid" id="countdown">
+          <div class="countdown-item"><div class="countdown-val" id="cd-days">18</div><div class="countdown-lbl">Jours</div></div>
+          <div class="countdown-item"><div class="countdown-val" id="cd-hours">04</div><div class="countdown-lbl">Heures</div></div>
+          <div class="countdown-item"><div class="countdown-val" id="cd-mins">32</div><div class="countdown-lbl">Minutes</div></div>
+          <div class="countdown-item"><div class="countdown-val" id="cd-secs">15</div><div class="countdown-lbl">Secondes</div></div>
+        </div>
+        <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+          <a href="reservation.html" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;min-width:100px;">Modifier</a>
+          <a href="simulateur.html" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;min-width:120px;">🎮 S'entraîner</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modules -->
+    <div id="modules" style="margin-bottom:2rem;">
+      <div class="db-section-title">
+        Mes modules en cours
+        <a href="formation-code.html" style="font-size:.78rem;color:var(--blue-glow);font-weight:500">Voir tous →</a>
+      </div>
+      <div class="module-row" onclick="location.href='formation-code.html'">
+        <div class="module-row-icon" style="background:rgba(16,185,129,.2)">✅</div>
+        <div class="module-row-bar">
+          <div class="module-row-name">🚦 Signalisation</div>
+          <div class="module-row-meta">42/42 questions · Terminé</div>
+          <div class="progress-track" style="height:4px;margin-top:.375rem;"><div class="progress-fill" data-progress="100" style="width:100%"></div></div>
+        </div>
+        <div class="module-row-pct" style="color:var(--green-light)">100%</div>
+      </div>
+      <div class="module-row" onclick="location.href='formation-code.html'">
+        <div class="module-row-icon" style="background:rgba(37,99,235,.2)">📖</div>
+        <div class="module-row-bar">
+          <div class="module-row-name">⚠️ Priorités</div>
+          <div class="module-row-meta">22/36 questions · En cours</div>
+          <div class="progress-track" style="height:4px;margin-top:.375rem;"><div class="progress-fill" data-progress="61" style="width:61%"></div></div>
+        </div>
+        <div class="module-row-pct" style="color:var(--blue-soft)">61%</div>
+      </div>
+      <div class="module-row" onclick="location.href='formation-code.html'">
+        <div class="module-row-icon" style="background:rgba(245,158,11,.2)">⚡</div>
+        <div class="module-row-bar">
+          <div class="module-row-name">⚡ Vitesse &amp; distances</div>
+          <div class="module-row-meta">12/28 questions · En cours</div>
+          <div class="progress-track" style="height:4px;margin-top:.375rem;"><div class="progress-fill" data-progress="43" style="width:43%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+        </div>
+        <div class="module-row-pct" style="color:#fbbf24">43%</div>
+      </div>
+      <div class="module-row" style="opacity:.5;" onclick="location.href='formation-code.html'">
+        <div class="module-row-icon" style="background:rgba(255,255,255,.05)">🔒</div>
+        <div class="module-row-bar">
+          <div class="module-row-name">🍺 Alcool &amp; stupéfiants</div>
+          <div class="module-row-meta">0/24 questions · À commencer</div>
+          <div class="progress-track" style="height:4px;margin-top:.375rem;"><div style="width:0"></div></div>
+        </div>
+        <div class="module-row-pct" style="color:var(--grey-600)">0%</div>
+      </div>
+    </div>
+
+    <!-- Calendar + Activity -->
+    <div class="db-grid-2" style="margin-bottom:2rem;">
+
+      <!-- Mini calendar -->
+      <div class="db-card" id="planning">
+        <div class="db-section-title">Planning — Juin 2026</div>
+        <div class="cal-grid" style="margin-bottom:.75rem;">
+          <div class="cal-day-header">L</div>
+          <div class="cal-day-header">M</div>
+          <div class="cal-day-header">M</div>
+          <div class="cal-day-header">J</div>
+          <div class="cal-day-header">V</div>
+          <div class="cal-day-header">S</div>
+          <div class="cal-day-header">D</div>
+          <!-- Week 1 -->
+          <div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day">1</div><div class="cal-day has-event">2</div><div class="cal-day">3</div>
+          <!-- Week 2 -->
+          <div class="cal-day">4</div><div class="cal-day has-event">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day has-event">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
+          <!-- Week 3 -->
+          <div class="cal-day">11</div><div class="cal-day exam-day" data-tooltip="Examen code 9h00">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day has-event">15</div><div class="cal-day">16</div><div class="cal-day">17</div>
+          <!-- Week 4 -->
+          <div class="cal-day">18</div><div class="cal-day has-event">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day has-event">23</div><div class="cal-day">24</div>
+          <!-- Week 5 -->
+          <div class="cal-day">25</div><div class="cal-day today">26</div><div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day other-month"></div>
+        </div>
+        <div style="font-size:.72rem;display:flex;gap:1rem;color:var(--grey-400);flex-wrap:wrap;">
+          <span><span style="color:var(--green-light)">●</span> Session de cours</span>
+          <span><span style="color:#f87171">■</span> Examen officiel</span>
+          <span><span style="background:var(--blue-bright);border-radius:50%;display:inline-block;width:12px;height:12px;vertical-align:middle;"></span> Aujourd'hui</span>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="db-card">
+        <div class="db-section-title">Activité récente</div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:rgba(16,185,129,.2)">✅</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600">Module Signalisation terminé</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">Score : 42/42 · Durée : 35 min</div>
+            <div style="font-size:.68rem;color:var(--grey-600);margin-top:.2rem">Aujourd'hui · 10h24</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:rgba(37,99,235,.2)">🎮</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600">Examen blanc passé</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">Score : 34/40 · 85% <span style="color:#fbbf24">⚠️ Limite</span></div>
+            <div style="font-size:.68rem;color:var(--grey-600);margin-top:.2rem">Hier · 19h15</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:rgba(245,158,11,.2)">⚠️</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600">Point faible détecté par IA</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">Priorités aux intersections — 3 erreurs</div>
+            <div style="font-size:.68rem;color:var(--grey-600);margin-top:.2rem">Hier · 19h18</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:rgba(16,185,129,.2)">📋</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600">Dossier validé par l'équipe</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">NEPH créé · Examen réservé ✓</div>
+            <div style="font-size:.68rem;color:var(--grey-600);margin-top:.2rem">Il y a 3 jours</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:rgba(37,99,235,.2)">📚</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600">Cours Priorités · Session 3</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">22 questions · Score : 72%</div>
+            <div style="font-size:.68rem;color:var(--grey-600);margin-top:.2rem">Il y a 4 jours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div style="margin-bottom:2rem;">
+      <div class="db-section-title">Actions rapides</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;">
+        <a href="simulateur.html" style="padding:1.25rem;background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.2);border-radius:var(--radius-lg);text-align:center;text-decoration:none;transition:all var(--dur-mid);display:flex;flex-direction:column;align-items:center;gap:.5rem;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">🎮</span>
+          <span style="font-size:.82rem;font-weight:600;color:var(--white)">Simulateur</span>
+        </a>
+        <a href="formation-code.html" style="padding:1.25rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-lg);text-align:center;text-decoration:none;transition:all var(--dur-mid);display:flex;flex-direction:column;align-items:center;gap:.5rem;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">📚</span>
+          <span style="font-size:.82rem;font-weight:600;color:var(--white)">Cours</span>
+        </a>
+        <a href="reservation.html" style="padding:1.25rem;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);border-radius:var(--radius-lg);text-align:center;text-decoration:none;transition:all var(--dur-mid);display:flex;flex-direction:column;align-items:center;gap:.5rem;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">📅</span>
+          <span style="font-size:.82rem;font-weight:600;color:var(--white)">Réserver</span>
+        </a>
+        <a href="suivi-dossier.html" style="padding:1.25rem;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius-lg);text-align:center;text-decoration:none;transition:all var(--dur-mid);display:flex;flex-direction:column;align-items:center;gap:.5rem;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">📋</span>
+          <span style="font-size:.82rem;font-weight:600;color:var(--white)">Dossier</span>
+        </a>
+        <a href="support.html" style="padding:1.25rem;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2);border-radius:var(--radius-lg);text-align:center;text-decoration:none;transition:all var(--dur-mid);display:flex;flex-direction:column;align-items:center;gap:.5rem;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">💬</span>
+          <span style="font-size:.82rem;font-weight:600;color:var(--white)">Support</span>
+        </a>
+        <a href="tarifs.html" style="padding:1.25rem;background:rgba(255,255,255,.05);border:1px solid var(--glass-border);border-radius:var(--radius-lg);text-align:center;text-decoration:none;transition:all var(--dur-mid);display:flex;flex-direction:column;align-items:center;gap:.5rem;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">💎</span>
+          <span style="font-size:.82rem;font-weight:600;color:var(--white)">Abonnement</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="db-mobile-nav">
+  <button class="mob-nav-btn active"><span class="mob-icon">🏠</span>Accueil</button>
+  <button class="mob-nav-btn" onclick="location.href='formation-code.html'"><span class="mob-icon">📚</span>Cours</button>
+  <button class="mob-nav-btn" onclick="location.href='simulateur.html'"><span class="mob-icon">🎮</span>Simulateur</button>
+  <button class="mob-nav-btn" onclick="location.href='suivi-dossier.html'"><span class="mob-icon">📋</span>Dossier</button>
+  <button class="mob-nav-btn" onclick="location.href='support.html'"><span class="mob-icon">💬</span>Support</button>
+</nav>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+// Countdown timer
+function updateCountdown() {
+  const examDate = new Date('2026-06-12T09:00:00');
+  const now = new Date();
+  const diff = examDate - now;
+  if (diff <= 0) return;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Notifications
+function toggleNotifs() {
+  const p = document.getElementById('notifPanel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  document.querySelector('.db-notif-dot').style.display = 'none';
+}
+function clearNotifs() { document.getElementById('notifPanel').style.display='none'; }
+document.addEventListener('click', e => {
+  const btn = document.getElementById('notifBtn');
+  const panel = document.getElementById('notifPanel');
+  if (!btn.contains(e.target) && !panel.contains(e.target)) panel.style.display = 'none';
+});
+</script>
+</body>
+</html>

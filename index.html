@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DriveEU — Plateforme européenne certifiée d'accompagnement à l'obtention légale du permis de conduire. Code en ligne, simulateur, coaching, formation accélérée. 27 pays.">
+  <meta name="keywords" content="permis de conduire, formation code route, simulateur examen, permis B, permis A, Europe, en ligne, légal">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="DriveEU SAS">
+  <meta name="theme-color" content="#0a0f1e">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DriveEU — Permis de conduire européen légal">
+  <meta property="og:description" content="Obtenez votre permis de conduire légalement en Europe. Formation code, simulateur, coaching personnalisé. 94% de réussite.">
+  <meta property="og:url" content="https://driveeu.eu">
+  <meta property="og:site_name" content="DriveEU">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DriveEU — Permis de conduire européen">
+  <meta name="twitter:description" content="Formation au permis de conduire 100% légale et certifiée en Europe">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "DriveEU",
+    "description": "Plateforme européenne d'accompagnement à l'obtention légale du permis de conduire",
+    "url": "https://driveeu.eu",
+    "logo": "https://driveeu.eu/images/logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+33-1-23-45-67-89",
+      "contactType": "customer service",
+      "availableLanguage": ["French","English","German","Spanish","Italian"]
+    },
+    "areaServed": "Europe",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Formations permis de conduire",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Code de la route en ligne"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Formation pratique permis B"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Simulateur d'examen"}}
+      ]
+    }
+  }
+  </script>
+
+  <title>DriveEU — Permis de conduire européen légal | Formation code & pratique</title>
+  <link rel="canonical" href="https://driveeu.eu/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- Preload critical fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <style>
+    /* ── Topbar ── */
+    .topbar { display:flex; }
+    @media (max-width:768px) {
+      .topbar { display:none; }
+    }
+
+    /* ── Feature Pills ── */
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 2rem;
+    }
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .9rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px;
+      font-size: .78rem;
+      color: var(--grey-200);
+    }
+    @media (max-width:1024px) {
+      .feature-pills { justify-content: center; }
+    }
+
+    /* ── Scroll indicator ── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: var(--grey-400);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+    .scroll-mouse {
+      width: 22px;
+      height: 36px;
+      border: 1.5px solid rgba(255,255,255,.2);
+      border-radius: 11px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-mouse-dot {
+      width: 3px;
+      height: 8px;
+      background: var(--grey-400);
+      border-radius: 2px;
+      animation: scroll-dot 2s infinite;
+    }
+    @keyframes scroll-dot {
+      0%   { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-6px); }
+    }
+
+    /* ── EU Stars decoration ── */
+    .eu-stars {
+      display: flex;
+      gap: .3rem;
+      color: #fbbf24;
+      font-size: .9rem;
+    }
+
+    /* ── Permit card image placeholder ── */
+    .permit-img-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .permit-img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .12;
+    }
+
+    /* ── How it works connector ── */
+    .how-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--grey-600);
+      font-size: 1.2rem;
+      padding-top: 1.5rem;
+    }
+
+    /* ── Trust badges ── */
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 1rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px;
+      font-size: .78rem;
+      color: var(--grey-200);
+    }
+
+    /* ── Country selector options ── */
+    .hero-search-select option { color: #111; }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     TOP BAR
+══════════════════════════════════════════════════════ -->
+<div class="topbar" style="background:rgba(37,99,235,.12);border-bottom:1px solid rgba(37,99,235,.2);padding:6px 0;font-size:.76rem;color:var(--grey-200);">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+      <span>🇪🇺 Plateforme européenne certifiée</span>
+      <span style="color:var(--grey-600)">|</span>
+      <span>✅ Processus 100% légal</span>
+      <span style="color:var(--grey-600)">|</span>
+      <span>⚡ Résultats en 2–6 semaines</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <a href="tel:+33123456789" style="color:var(--grey-200)">📞 +33 1 23 45 67 89</a>
+      <a href="mailto:contact@driveeu.eu" style="color:var(--grey-200)">📧 contact@driveeu.eu</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════ -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="DriveEU — Accueil">
+      <div class="nav-logo-icon" aria-hidden="true">🚗</div>
+      <div>
+        <div class="nav-logo-text">Drive<span>EU</span></div>
+        <span class="nav-logo-tagline">Permis européen</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">
+          Formations <span style="font-size:.65rem;opacity:.5">▾</span>
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="pages/formation-code.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(37,99,235,.15)">📚</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Code de la route</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">Cours en ligne + simulateur</div>
+            </div>
+          </a>
+          <a href="pages/formation-pratique.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(16,185,129,.15)">🚗</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Formation pratique</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">Auto-écoles partenaires</div>
+            </div>
+          </a>
+          <a href="pages/types-permis.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(245,158,11,.15)">🏍️</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Types de permis</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">B, A, C, D, BE…</div>
+            </div>
+          </a>
+          <a href="pages/formation-distance.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(139,92,246,.15)">💻</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Formation à distance</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">100% en ligne</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <a href="pages/simulateur.html" class="nav-link">Simulateur</a>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link" aria-haspopup="true">
+          Services <span style="font-size:.65rem;opacity:.5">▾</span>
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="pages/reservation.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(37,99,235,.15)">📅</div>
+            <div><div style="font-weight:600;color:var(--white);font-size:.88rem">Réservation d'examen</div></div>
+          </a>
+          <a href="pages/suivi-dossier.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(16,185,129,.15)">📋</div>
+            <div><div style="font-weight:600;color:var(--white);font-size:.88rem">Suivi de dossier</div></div>
+          </a>
+          <a href="pages/coaching.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(245,158,11,.15)">🎯</div>
+            <div><div style="font-weight:600;color:var(--white);font-size:.88rem">Coaching personnalisé</div></div>
+          </a>
+          <a href="pages/support.html" class="nav-dropdown-item">
+            <div class="nav-dropdown-item-icon" style="background:rgba(239,68,68,.15)">💬</div>
+            <div><div style="font-weight:600;color:var(--white);font-size:.88rem">Support multilingue</div></div>
+          </a>
+        </div>
+      </div>
+
+      <a href="pages/tarifs.html" class="nav-link">Tarifs</a>
+      <a href="pages/blog.html" class="nav-link">Blog</a>
+      <a href="pages/a-propos.html" class="nav-link">À propos</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn" aria-label="Changer de langue" aria-expanded="false">
+          <span class="lang-flag">🇫🇷</span>
+          <span id="currentLang">FR</span>
+          <span style="font-size:.6rem;opacity:.4">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Sélection de langue">
+          <div class="lang-option active" data-lang="fr" role="option"><span class="lang-flag">🇫🇷</span> Français</div>
+          <div class="lang-option" data-lang="en" role="option"><span class="lang-flag">🇬🇧</span> English</div>
+          <div class="lang-option" data-lang="de" role="option"><span class="lang-flag">🇩🇪</span> Deutsch</div>
+          <div class="lang-option" data-lang="es" role="option"><span class="lang-flag">🇪🇸</span> Español</div>
+          <div class="lang-option" data-lang="it" role="option"><span class="lang-flag">🇮🇹</span> Italiano</div>
+        </div>
+      </div>
+      <a href="pages/connexion.html" class="btn btn-outline btn-sm hide-mobile" data-i18n="nav_login">Connexion</a>
+      <a href="pages/inscription.html" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav_start">Commencer</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile" id="navMobile" aria-hidden="true" role="dialog" aria-label="Menu mobile">
+  <div class="nav-mobile-inner">
+    <a href="index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="pages/types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="pages/formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="pages/formation-pratique.html" class="nav-mobile-link">🏁 Formation pratique</a>
+    <a href="pages/simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="pages/tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <a href="pages/reservation.html" class="nav-mobile-link">📅 Réservation</a>
+    <a href="pages/suivi-dossier.html" class="nav-mobile-link">📋 Suivi dossier</a>
+    <a href="pages/support.html" class="nav-mobile-link">💬 Support</a>
+    <a href="pages/blog.html" class="nav-mobile-link">📝 Blog</a>
+    <a href="pages/a-propos.html" class="nav-mobile-link">ℹ️ À propos</a>
+    <a href="pages/contact.html" class="nav-mobile-link">📞 Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="pages/connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="pages/inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer gratuitement</a>
+    </div>
+  </div>
+</div>
+
+<main id="main-content">
+
+<!-- ══════════════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+
+  <!-- Decorative orbs -->
+  <div class="orb orb-blue" style="width:600px;height:600px;top:-100px;left:-200px;opacity:.6" aria-hidden="true"></div>
+  <div class="orb orb-green" style="width:400px;height:400px;bottom:0;right:-100px;opacity:.5" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+
+      <!-- Badge -->
+      <div class="hero-badge" role="status">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_badge">🇪🇺 Plateforme européenne certifiée — 27 pays</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="hero-title" id="hero-title">
+        <span data-i18n="hero_title_1">Préparez votre permis</span><br>
+        <span class="accent" data-i18n="hero_title_2">partout en Europe</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Formation moderne, rapide et légalement encadrée. Obtenez votre permis de conduire 
+        en toute conformité avec les réglementations européennes.
+      </p>
+
+      <!-- Feature pills -->
+      <div class="feature-pills" role="list">
+        <div class="feature-pill" role="listitem">✅ 100% légal</div>
+        <div class="feature-pill" role="listitem">⚡ Résultats rapides</div>
+        <div class="feature-pill" role="listitem">🌍 27 pays</div>
+        <div class="feature-pill" role="listitem">🔒 Certifié EU</div>
+        <div class="feature-pill" role="listitem">💬 5 langues</div>
+      </div>
+
+      <!-- === BIG CTA BUTTON === -->
+      <div style="margin-bottom:1.5rem;">
+        <a href="pages/je-sais-conduire.html" class="btn-cta-hero" role="button">
+          <span style="font-size:1.3rem" aria-hidden="true">🚗</span>
+          <span data-i18n="hero_cta_drive">Je sais conduire mais je n'ai pas de permis</span>
+          <span style="font-size:1rem;opacity:.8" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;">
+        <a href="pages/inscription.html" class="btn btn-primary btn-lg" data-i18n="hero_cta_start">
+          Commencer la formation
+        </a>
+        <a href="pages/simulateur.html" class="btn btn-outline btn-lg">
+          🎮 Tester le simulateur
+        </a>
+      </div>
+
+      <!-- Search bar -->
+      <div class="hero-search" role="search" aria-label="Rechercher une formation">
+        <div class="hero-search-field">
+          <div class="hero-search-label" data-i18n="hero_search_label_country">Pays</div>
+          <select class="hero-search-select" aria-label="Sélectionner votre pays">
+            <option value="">Sélectionner…</option>
+            <option value="fr">🇫🇷 France</option>
+            <option value="de">🇩🇪 Allemagne</option>
+            <option value="es">🇪🇸 Espagne</option>
+            <option value="it">🇮🇹 Italie</option>
+            <option value="be">🇧🇪 Belgique</option>
+            <option value="nl">🇳🇱 Pays-Bas</option>
+            <option value="pt">🇵🇹 Portugal</option>
+            <option value="pl">🇵🇱 Pologne</option>
+            <option value="at">🇦🇹 Autriche</option>
+            <option value="ch">🇨🇭 Suisse</option>
+          </select>
+        </div>
+        <div class="hero-search-divider" aria-hidden="true"></div>
+        <div class="hero-search-field">
+          <div class="hero-search-label" data-i18n="hero_search_label_permit">Type de permis</div>
+          <select class="hero-search-select" aria-label="Sélectionner le type de permis">
+            <option value="">Sélectionner…</option>
+            <option value="b">🚗 Permis B — Voiture</option>
+            <option value="a">🏍️ Permis A — Moto</option>
+            <option value="c">🚛 Permis C — Camion</option>
+            <option value="d">🚌 Permis D — Bus</option>
+            <option value="be">🚐 Permis BE — Remorque</option>
+            <option value="am">🛵 Permis AM — Cyclomoteur</option>
+          </select>
+        </div>
+        <button class="hero-search-btn" id="heroSearchBtn" type="button" aria-label="Lancer la recherche">
+          <span data-i18n="hero_search_btn">Trouver ma formation</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats" role="list" aria-label="Statistiques">
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-value">
+            <span data-count="148000" data-suffix="">0</span>+
+          </div>
+          <div class="hero-stat-label" data-i18n="stat_students">Apprenants formés</div>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-value">
+            <span data-count="94" data-suffix="%">0%</span>
+          </div>
+          <div class="hero-stat-label" data-i18n="stat_success">Taux de réussite</div>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-value">
+            <span data-count="27" data-suffix="">0</span>
+          </div>
+          <div class="hero-stat-label" data-i18n="stat_countries">Pays couverts</div>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <div class="hero-stat-value">
+            <span data-count="850" data-suffix="">0</span>+
+          </div>
+          <div class="hero-stat-label" data-i18n="stat_partners">Auto-écoles partenaires</div>
+        </div>
+      </div>
+
+    </div><!-- end hero-left -->
+
+    <!-- Hero Visual / Dashboard Preview -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual-card">
+
+        <!-- Float badges -->
+        <div class="hero-float-badge hero-float-badge-1">
+          <span style="font-size:1.1rem">🏆</span>
+          <div>
+            <div style="font-weight:700;font-size:.85rem">Certification obtenue</div>
+            <div style="font-size:.72rem;color:var(--grey-400)">Permis B validé ✓</div>
+          </div>
+        </div>
+
+        <div class="hero-float-badge hero-float-badge-2">
+          <span style="font-size:1.1rem">⚡</span>
+          <div>
+            <div style="font-weight:700;font-size:.85rem">Formation accélérée</div>
+            <div style="font-size:.72rem;color:var(--grey-400)">3 semaines seulement</div>
+          </div>
+        </div>
+
+        <!-- Card content -->
+        <div class="hero-visual-header">
+          <div>
+            <div style="font-size:.7rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem">Tableau de bord</div>
+            <div class="hero-visual-title">Ma progression</div>
+          </div>
+          <div class="badge badge-green">En cours</div>
+        </div>
+
+        <div class="hero-visual-progress-wrap">
+          <div class="hero-visual-progress-header">
+            <span style="font-size:.82rem;color:var(--grey-400)">Code de la route</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--white)">78%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-progress="78" style="width:78%"></div>
+          </div>
+        </div>
+
+        <div class="hero-visual-progress-wrap">
+          <div class="hero-visual-progress-header">
+            <span style="font-size:.82rem;color:var(--grey-400)">Formation pratique</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--white)">45%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-progress="45" style="width:45%;background:linear-gradient(90deg,var(--green),var(--green-light))"></div>
+          </div>
+        </div>
+
+        <div class="hero-visual-modules">
+          <div class="hero-visual-module hero-visual-module-done">
+            <div class="hero-visual-module-icon">✅</div>
+            <div style="flex:1">
+              <div style="font-size:.85rem;font-weight:600">Signalisation</div>
+              <div style="font-size:.74rem;color:var(--grey-400)">42/42 questions</div>
+            </div>
+            <div style="font-size:.75rem;color:var(--green-light);font-weight:600">100%</div>
+          </div>
+          <div class="hero-visual-module hero-visual-module-active">
+            <div class="hero-visual-module-icon">📖</div>
+            <div style="flex:1">
+              <div style="font-size:.85rem;font-weight:600">Priorités</div>
+              <div style="font-size:.74rem;color:var(--grey-400)">28/36 questions</div>
+            </div>
+            <div style="font-size:.75rem;color:var(--blue-soft);font-weight:600">78%</div>
+          </div>
+          <div class="hero-visual-module" style="opacity:.5">
+            <div class="hero-visual-module-icon" style="background:rgba(255,255,255,.05)">🔒</div>
+            <div style="flex:1">
+              <div style="font-size:.85rem;font-weight:600">Conduite en ville</div>
+              <div style="font-size:.74rem;color:var(--grey-400)">Prochain module</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-bottom">
+          <div style="display:flex;align-items:center;gap:.75rem;">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-bright));display:flex;align-items:center;justify-content:center;font-size:.85rem">M</div>
+            <div>
+              <div style="font-size:.82rem;font-weight:600">Marie D.</div>
+              <div style="font-size:.72rem;color:var(--grey-400)">Paris, France 🇫🇷</div>
+            </div>
+          </div>
+          <a href="pages/inscription.html" class="btn btn-primary btn-sm">Continuer →</a>
+        </div>
+
+      </div>
+    </div><!-- end hero-visual -->
+
+  </div><!-- end hero-content -->
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" aria-hidden="true">
+    <div class="scroll-mouse"><div class="scroll-mouse-dot"></div></div>
+    <span>Défiler</span>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     TRUST / PARTNERS BAND
+══════════════════════════════════════════════════════ -->
+<section style="padding-block:3rem;border-block:1px solid var(--glass-border);background:rgba(255,255,255,.02);" aria-label="Certifications et partenaires">
+  <div class="container">
+    <div style="text-align:center;font-size:.72rem;color:var(--grey-400);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;">
+      Certifié et reconnu par
+    </div>
+    <div class="partners-row">
+      <div class="partners-track" aria-label="Défilement des partenaires">
+        <!-- Repeated for infinite scroll -->
+        <span class="partner-name">🇪🇺 Union Européenne</span>
+        <span class="partner-name">🇫🇷 Ministère Transports</span>
+        <span class="partner-name">🇩🇪 Kraftfahrtbundesamt</span>
+        <span class="partner-name">🇪🇸 DGT España</span>
+        <span class="partner-name">🇮🇹 MIT Italia</span>
+        <span class="partner-name">🏆 ISO 9001:2015</span>
+        <span class="partner-name">🔒 RGPD Compliant</span>
+        <span class="partner-name">✅ Qualiopi</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="partner-name">🇪🇺 Union Européenne</span>
+        <span class="partner-name">🇫🇷 Ministère Transports</span>
+        <span class="partner-name">🇩🇪 Kraftfahrtbundesamt</span>
+        <span class="partner-name">🇪🇸 DGT España</span>
+        <span class="partner-name">🇮🇹 MIT Italia</span>
+        <span class="partner-name">🏆 ISO 9001:2015</span>
+        <span class="partner-name">🔒 RGPD Compliant</span>
+        <span class="partner-name">✅ Qualiopi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     STATS BAND
+══════════════════════════════════════════════════════ -->
+<section class="section-sm" aria-labelledby="stats-heading">
+  <div class="container">
+    <div class="stats-band reveal">
+      <div class="stats-band-grid">
+        <div class="stats-band-item">
+          <div class="stats-band-value"><span data-count="148000">0</span>+</div>
+          <div class="stats-band-label">Apprenants formés en Europe</div>
+        </div>
+        <div class="stats-band-item">
+          <div class="stats-band-value"><span data-count="94" data-suffix="%">0</span></div>
+          <div class="stats-band-label">Taux de réussite moyen</div>
+        </div>
+        <div class="stats-band-item">
+          <div class="stats-band-value"><span data-count="27">0</span></div>
+          <div class="stats-band-label">Pays membres couverts</div>
+        </div>
+        <div class="stats-band-item">
+          <div class="stats-band-value"><span data-count="850">0</span>+</div>
+          <div class="stats-band-label">Auto-écoles partenaires</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     TYPES DE PERMIS
+══════════════════════════════════════════════════════ -->
+<section class="section" id="types-permis" aria-labelledby="permits-heading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot" aria-hidden="true"></span> Formations disponibles</div>
+      <h2 class="heading-1 reveal delay-1" id="permits-heading">Tous les types de permis<br><span class="text-gradient">européens</span></h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:600px;margin:1.25rem auto 0">
+        Quel que soit le permis dont vous avez besoin, notre plateforme vous accompagne 
+        de A à Z dans un cadre légal et certifié.
+      </p>
+    </div>
+
+    <div class="permits-grid">
+
+      <!-- Permis B -->
+      <article class="permit-card reveal delay-1" onclick="location.href='pages/types-permis.html#permis-b'" role="button" tabindex="0" aria-label="Permis B - Voiture">
+        <div class="permit-img-placeholder" style="background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(37,99,235,.08))">
+          🚗
+        </div>
+        <div class="permit-card-header">
+          <div class="permit-icon permit-icon-b" aria-hidden="true">🚗</div>
+          <div class="permit-category-label">B</div>
+        </div>
+        <h3 class="permit-card-name">Permis Voiture</h3>
+        <p class="permit-card-desc">Le permis de conduire standard pour véhicules légers jusqu'à 3,5 tonnes. Le plus demandé en Europe.</p>
+        <div class="permit-card-meta">
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">⏱️</span> 2–6 semaines</span>
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">🌍</span> 27 pays</span>
+        </div>
+        <div class="permit-card-price">
+          <span class="permit-price-value">À partir de 99€</span>
+        </div>
+        <div class="permit-card-footer">
+          <div class="permit-popularity">
+            <div class="permit-stars" aria-label="4.9 étoiles sur 5">★★★★★</div>
+            <span>4.9 (2 840 avis)</span>
+          </div>
+          <span class="badge badge-green">Populaire</span>
+        </div>
+      </article>
+
+      <!-- Permis A -->
+      <article class="permit-card reveal delay-2" onclick="location.href='pages/types-permis.html#permis-a'" role="button" tabindex="0" aria-label="Permis A - Moto">
+        <div class="permit-img-placeholder" style="background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(239,68,68,.08))">
+          🏍️
+        </div>
+        <div class="permit-card-header">
+          <div class="permit-icon permit-icon-a" aria-hidden="true">🏍️</div>
+          <div class="permit-category-label">A</div>
+        </div>
+        <h3 class="permit-card-name">Permis Moto</h3>
+        <p class="permit-card-desc">Permis moto toutes cylindrées (A2 et A). Formation spécialisée avec instructeurs certifiés.</p>
+        <div class="permit-card-meta">
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">⏱️</span> 3–8 semaines</span>
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">🌍</span> 22 pays</span>
+        </div>
+        <div class="permit-card-price">
+          <span class="permit-price-value">À partir de 149€</span>
+        </div>
+        <div class="permit-card-footer">
+          <div class="permit-popularity">
+            <div class="permit-stars" aria-label="4.8 étoiles sur 5">★★★★★</div>
+            <span>4.8 (1 230 avis)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Permis C -->
+      <article class="permit-card reveal delay-3" onclick="location.href='pages/types-permis.html#permis-c'" role="button" tabindex="0" aria-label="Permis C - Poids lourds">
+        <div class="permit-img-placeholder" style="background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(245,158,11,.08))">
+          🚛
+        </div>
+        <div class="permit-card-header">
+          <div class="permit-icon permit-icon-c" aria-hidden="true">🚛</div>
+          <div class="permit-category-label">C</div>
+        </div>
+        <h3 class="permit-card-name">Permis Poids Lourds</h3>
+        <p class="permit-card-desc">Formation aux véhicules de transport de marchandises de plus de 3,5 tonnes. CQC inclus.</p>
+        <div class="permit-card-meta">
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">⏱️</span> 4–10 semaines</span>
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">💼</span> Pro</span>
+        </div>
+        <div class="permit-card-price">
+          <span class="permit-price-value">À partir de 299€</span>
+        </div>
+        <div class="permit-card-footer">
+          <div class="permit-popularity">
+            <div class="permit-stars" aria-label="4.7 étoiles sur 5">★★★★★</div>
+            <span>4.7 (680 avis)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Permis D -->
+      <article class="permit-card reveal delay-4" onclick="location.href='pages/types-permis.html#permis-d'" role="button" tabindex="0" aria-label="Permis D - Bus">
+        <div class="permit-img-placeholder" style="background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(16,185,129,.08))">
+          🚌
+        </div>
+        <div class="permit-card-header">
+          <div class="permit-icon permit-icon-d" aria-hidden="true">🚌</div>
+          <div class="permit-category-label">D</div>
+        </div>
+        <h3 class="permit-card-name">Permis Bus</h3>
+        <p class="permit-card-desc">Transport de voyageurs — autobus, autocars, navettes. Formation CQC Voyageurs incluse.</p>
+        <div class="permit-card-meta">
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">⏱️</span> 5–12 semaines</span>
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">💼</span> Pro</span>
+        </div>
+        <div class="permit-card-price">
+          <span class="permit-price-value">À partir de 349€</span>
+        </div>
+        <div class="permit-card-footer">
+          <div class="permit-popularity">
+            <div class="permit-stars" aria-label="4.8 étoiles sur 5">★★★★★</div>
+            <span>4.8 (420 avis)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Permis BE -->
+      <article class="permit-card reveal delay-5" onclick="location.href='pages/types-permis.html#permis-be'" role="button" tabindex="0" aria-label="Permis BE - Remorque">
+        <div class="permit-img-placeholder" style="background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(139,92,246,.08))">
+          🚐
+        </div>
+        <div class="permit-card-header">
+          <div class="permit-icon permit-icon-be" aria-hidden="true">🚐</div>
+          <div class="permit-category-label">BE</div>
+        </div>
+        <h3 class="permit-card-name">Permis Remorque</h3>
+        <p class="permit-card-desc">Extension du permis B pour tracter une remorque de plus de 750 kg. Caravane, transport.</p>
+        <div class="permit-card-meta">
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">⏱️</span> 1–3 semaines</span>
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">📋</span> Extension</span>
+        </div>
+        <div class="permit-card-price">
+          <span class="permit-price-value">À partir de 79€</span>
+        </div>
+        <div class="permit-card-footer">
+          <div class="permit-popularity">
+            <div class="permit-stars" aria-label="4.6 étoiles sur 5">★★★★☆</div>
+            <span>4.6 (290 avis)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Permis AM -->
+      <article class="permit-card reveal delay-6" onclick="location.href='pages/types-permis.html#permis-am'" role="button" tabindex="0" aria-label="Permis AM - Cyclomoteur">
+        <div class="permit-img-placeholder" style="background:linear-gradient(135deg,rgba(236,72,153,.25),rgba(236,72,153,.08))">
+          🛵
+        </div>
+        <div class="permit-card-header">
+          <div class="permit-icon" style="background:rgba(236,72,153,.2);box-shadow:0 0 20px rgba(236,72,153,.3)" aria-hidden="true">🛵</div>
+          <div class="permit-category-label">AM</div>
+        </div>
+        <h3 class="permit-card-name">Permis Cyclomoteur</h3>
+        <p class="permit-card-desc">Permis pour scooters et cyclomoteurs jusqu'à 50 cm³. Dès 14 ans avec ASSR2 validé.</p>
+        <div class="permit-card-meta">
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">⏱️</span> 1–2 semaines</span>
+          <span class="permit-meta-item"><span class="permit-meta-icon" aria-hidden="true">🎓</span> Dès 14 ans</span>
+        </div>
+        <div class="permit-card-price">
+          <span class="permit-price-value">À partir de 49€</span>
+        </div>
+        <div class="permit-card-footer">
+          <div class="permit-popularity">
+            <div class="permit-stars" aria-label="4.7 étoiles sur 5">★★★★★</div>
+            <span>4.7 (510 avis)</span>
+          </div>
+          <span class="badge badge-blue">Nouveau</span>
+        </div>
+      </article>
+
+    </div><!-- end permits-grid -->
+
+    <div class="text-center" style="margin-top:2.5rem;">
+      <a href="pages/types-permis.html" class="btn btn-outline btn-lg">
+        Voir tous les types de permis →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════ -->
+<section class="section" style="background:rgba(255,255,255,.015)" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot" aria-hidden="true"></span> Ce que nous offrons</div>
+      <h2 class="heading-1 reveal delay-1" id="services-heading">Des services <span class="text-gradient">complets</span><br>pour votre réussite</h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:560px;margin:1.25rem auto 0">
+        Une plateforme tout-en-un pour vous accompagner à chaque étape de l'obtention de votre permis.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal delay-1">
+        <div class="service-icon" aria-hidden="true">📚</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_code">Cours de code en ligne</h3>
+          <p class="service-desc">Des milliers de questions interactives, vidéos explicatives et leçons structurées pour maîtriser le code de la route.</p>
+        </div>
+        <a href="pages/formation-code.html" class="service-link">En savoir plus →</a>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-icon" aria-hidden="true">🎮</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_sim">Simulateur d'examen</h3>
+          <p class="service-desc">Passez des examens blancs dans les conditions réelles. Analyse détaillée de vos erreurs et recommandations personnalisées.</p>
+        </div>
+        <a href="pages/simulateur.html" class="service-link">Tester maintenant →</a>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-icon" aria-hidden="true">📅</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_exam">Réservation d'examens</h3>
+          <p class="service-desc">Réservez votre examen officiel directement depuis la plateforme. Disponibilité en temps réel dans votre département.</p>
+        </div>
+        <a href="pages/reservation.html" class="service-link">Réserver →</a>
+      </div>
+
+      <div class="service-card reveal delay-4">
+        <div class="service-icon" aria-hidden="true">📋</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_admin">Accompagnement administratif</h3>
+          <p class="service-desc">Constitution de dossier, NEPH, ANTS — nos experts gèrent toutes vos démarches administratives à votre place.</p>
+        </div>
+        <a href="pages/suivi-dossier.html" class="service-link">Voir le service →</a>
+      </div>
+
+      <div class="service-card reveal delay-5">
+        <div class="service-icon" aria-hidden="true">🎯</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_coach">Coaching personnalisé</h3>
+          <p class="service-desc">Un coach dédié analyse votre profil, identifie vos faiblesses et crée un programme sur mesure pour optimiser vos chances.</p>
+        </div>
+        <a href="pages/coaching.html" class="service-link">Découvrir →</a>
+      </div>
+
+      <div class="service-card reveal delay-6">
+        <div class="service-icon" aria-hidden="true">🤝</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_match">Mise en relation auto-écoles</h3>
+          <p class="service-desc">Réseau de 850+ auto-écoles partenaires certifiées. Trouvez l'établissement le plus proche et réservez vos heures en ligne.</p>
+        </div>
+        <a href="pages/partenaires.html" class="service-link">Trouver une auto-école →</a>
+      </div>
+
+      <div class="service-card reveal delay-1">
+        <div class="service-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_fast">Préparation accélérée</h3>
+          <p class="service-desc">Programme intensif 7 jours pour passer l'examen en moins de 3 semaines. Idéal si vous savez déjà conduire.</p>
+        </div>
+        <a href="pages/je-sais-conduire.html" class="service-link">Programme express →</a>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-icon" aria-hidden="true">💻</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_remote">Formation à distance</h3>
+          <p class="service-desc">100% en ligne depuis votre smartphone, tablette ou ordinateur. Apprenez à votre rythme, où que vous soyez en Europe.</p>
+        </div>
+        <a href="pages/formation-distance.html" class="service-link">En savoir plus →</a>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-icon" aria-hidden="true">🌐</div>
+        <div>
+          <h3 class="service-name" data-i18n="services_multi">Assistance multilingue</h3>
+          <p class="service-desc">Support disponible en français, anglais, allemand, espagnol et italien. Notre équipe répond en moins de 2 heures.</p>
+        </div>
+        <a href="pages/support.html" class="service-link">Contacter le support →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════════════════ -->
+<section class="section" id="comment-ca-marche" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot" aria-hidden="true"></span> Simple et efficace</div>
+      <h2 class="heading-1 reveal delay-1" id="how-heading">Comment ça <span class="text-gradient">fonctionne ?</span></h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:540px;margin:1.25rem auto 0">
+        De votre inscription à l'obtention du permis, nous vous guidons à chaque étape.
+      </p>
+    </div>
+
+    <div class="how-steps">
+      <div class="how-step reveal delay-1">
+        <div class="how-step-number" aria-label="Étape 1">1</div>
+        <h3 class="how-step-title">Inscrivez-vous</h3>
+        <p class="how-step-desc">Créez votre compte en 2 minutes. Choisissez votre pays, votre type de permis et votre formule.</p>
+      </div>
+      <div class="how-step reveal delay-2">
+        <div class="how-step-number" aria-label="Étape 2">2</div>
+        <h3 class="how-step-title">Suivez les cours</h3>
+        <p class="how-step-desc">Accédez à l'ensemble des modules de formation en ligne à votre rythme, 24h/24 et 7j/7.</p>
+      </div>
+      <div class="how-step reveal delay-3">
+        <div class="how-step-number" aria-label="Étape 3">3</div>
+        <h3 class="how-step-title">Passez l'examen</h3>
+        <p class="how-step-desc">Réservez votre examen officiel depuis la plateforme. Nos experts constituent votre dossier.</p>
+      </div>
+      <div class="how-step reveal delay-4">
+        <div class="how-step-number" aria-label="Étape 4" style="background:linear-gradient(135deg,var(--green),var(--green-light));box-shadow:0 8px 30px rgba(16,185,129,.4)">4</div>
+        <h3 class="how-step-title">Obtenez votre permis 🎉</h3>
+        <p class="how-step-desc">Récupérez votre permis officiel valable dans toute l'Union Européenne.</p>
+      </div>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="trust-badges reveal" style="margin-top:3rem;" role="list" aria-label="Garanties">
+      <div class="trust-badge" role="listitem">🔒 Données sécurisées</div>
+      <div class="trust-badge" role="listitem">✅ Processus 100% légal</div>
+      <div class="trust-badge" role="listitem">🏆 Certifié ISO 9001</div>
+      <div class="trust-badge" role="listitem">💰 Satisfait ou remboursé</div>
+      <div class="trust-badge" role="listitem">📞 Support 7j/7</div>
+      <div class="trust-badge" role="listitem">🇪🇺 Valable dans 27 pays</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     JE SAIS CONDUIRE — HIGHLIGHT
+══════════════════════════════════════════════════════ -->
+<section class="section-sm" aria-labelledby="jsc-heading">
+  <div class="container">
+    <div class="reveal" style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.1));border:1px solid rgba(16,185,129,.25);border-radius:28px;padding:4rem 3rem;position:relative;overflow:hidden;">
+
+      <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;" class="orb orb-green" aria-hidden="true"></div>
+      <div style="position:absolute;bottom:-60px;left:-60px;width:250px;height:250px;" class="orb orb-blue" aria-hidden="true"></div>
+
+      <div style="position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;" class="jsc-grid">
+        <div>
+          <div class="section-label" style="margin-bottom:1.25rem;background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:var(--green-light);">
+            <span style="width:6px;height:6px;background:var(--green-light);border-radius:50%;animation:blink 2s infinite" aria-hidden="true"></span>
+            Programme Express
+          </div>
+          <h2 class="heading-1" id="jsc-heading" style="margin-bottom:1rem;">
+            Vous savez conduire<br>mais n'avez pas de permis ?
+          </h2>
+          <p class="body-lg text-muted" style="max-width:520px;margin-bottom:2rem;">
+            Notre programme express est fait pour vous. Passez directement à la partie théorique, 
+            constituez votre dossier légalement et obtenez votre permis en 2 à 4 semaines seulement.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem;" role="list">
+            <div class="feature-pill" role="listitem">✅ Dossier constitué pour vous</div>
+            <div class="feature-pill" role="listitem">⚡ 7 jours de préparation intensive</div>
+            <div class="feature-pill" role="listitem">🎯 92% de réussite au premier essai</div>
+          </div>
+          <a href="pages/je-sais-conduire.html" class="btn-cta-hero" style="display:inline-flex;">
+            <span style="font-size:1.1rem" aria-hidden="true">🚗</span>
+            Je sais conduire mais je n'ai pas de permis
+            <span style="opacity:.8" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="hide-mobile" aria-hidden="true" style="font-size:7rem;text-align:center;line-height:1;filter:drop-shadow(0 20px 40px rgba(16,185,129,.4))">
+          🏆
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width:768px) {
+  .jsc-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+
+<!-- ══════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════ -->
+<section class="section" style="background:rgba(255,255,255,.015)" id="temoignages" aria-labelledby="temoignages-heading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot" aria-hidden="true"></span> Ils nous font confiance</div>
+      <h2 class="heading-1 reveal delay-1" id="temoignages-heading">Ce que disent <span class="text-gradient">nos apprenants</span></h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:500px;margin:1.25rem auto 0">
+        Plus de 148 000 permis obtenus légalement à travers l'Europe. Voici leurs témoignages.
+      </p>
+    </div>
+
+    <!-- Overall rating -->
+    <div class="text-center reveal" style="margin-bottom:3rem;">
+      <div style="display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <div style="font-family:var(--font-display);font-size:3.5rem;font-weight:800;line-height:1;">4.9</div>
+        <div class="eu-stars" role="img" aria-label="4.9 étoiles sur 5">★★★★★</div>
+        <div style="font-size:.82rem;color:var(--grey-400)">Basé sur 12 840 avis vérifiés</div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem;">
+          <span style="font-size:.78rem;color:var(--grey-400)">🇫🇷 Trustpilot</span>
+          <span style="font-size:.78rem;color:var(--grey-400)">• 🌍 Google</span>
+          <span style="font-size:.78rem;color:var(--grey-400)">• 📱 App Store</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <article class="testimonial-card reveal delay-1">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          J'avais 38 ans et je conduisais depuis 15 ans sans permis. Avec DriveEU, j'ai obtenu mon permis B en 3 semaines. 
+          Le processus était parfaitement légal et l'équipe m'a accompagné à chaque étape. Je recommande vivement !
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" aria-hidden="true">K</div>
+          <div>
+            <div class="testimonial-name">Karim M.</div>
+            <div class="testimonial-meta">Permis B obtenu · Lyon, France</div>
+          </div>
+          <div class="testimonial-country" aria-label="France">🇫🇷</div>
+        </div>
+        <div class="eu-stars" role="img" aria-label="5 étoiles">★★★★★</div>
+      </article>
+
+      <article class="testimonial-card reveal delay-2">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          The platform is incredibly well-designed. I got my German driving licence in just 4 weeks while working full-time. 
+          The multilingual support was a game changer for me as an expat.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,var(--green),var(--green-light))" aria-hidden="true">S</div>
+          <div>
+            <div class="testimonial-name">Sophie K.</div>
+            <div class="testimonial-meta">Führerschein Klasse B · Berlin, DE</div>
+          </div>
+          <div class="testimonial-country" aria-label="Allemagne">🇩🇪</div>
+        </div>
+        <div class="eu-stars" role="img" aria-label="5 étoiles">★★★★★</div>
+      </article>
+
+      <article class="testimonial-card reveal delay-3">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          Llevaba años conduciendo sin carnet. Gracias a DriveEU regularicé mi situación de forma totalmente legal en España. 
+          El proceso fue rápido y el equipo de soporte fue excelente.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,#dc2626,#ef4444)" aria-hidden="true">A</div>
+          <div>
+            <div class="testimonial-name">Alejandro R.</div>
+            <div class="testimonial-meta">Carnet B obtenido · Madrid, ES</div>
+          </div>
+          <div class="testimonial-country" aria-label="Espagne">🇪🇸</div>
+        </div>
+        <div class="eu-stars" role="img" aria-label="5 étoiles">★★★★★</div>
+      </article>
+
+      <article class="testimonial-card reveal delay-4">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          Le simulateur d'examen est absolument incroyable. J'ai passé 2 semaines à m'entraîner et j'ai eu 
+          38/40 à mon examen du code. La formation pratique avec l'auto-école partenaire était aussi top.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)" aria-hidden="true">N</div>
+          <div>
+            <div class="testimonial-name">Nadia P.</div>
+            <div class="testimonial-meta">Permis B + A2 · Bruxelles, BE</div>
+          </div>
+          <div class="testimonial-country" aria-label="Belgique">🇧🇪</div>
+        </div>
+        <div class="eu-stars" role="img" aria-label="5 étoiles">★★★★★</div>
+      </article>
+
+      <article class="testimonial-card reveal delay-5">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          Ho ottenuto la patente C per camion in 6 settimane. Il coaching personalizzato ha fatto la differenza. 
+          Ora lavoro come autotrasportatore e devo tutto a DriveEU. Servizio impeccabile!
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,#059669,#10b981)" aria-hidden="true">M</div>
+          <div>
+            <div class="testimonial-name">Marco F.</div>
+            <div class="testimonial-meta">Patente C ottenuta · Milano, IT</div>
+          </div>
+          <div class="testimonial-country" aria-label="Italie">🇮🇹</div>
+        </div>
+        <div class="eu-stars" role="img" aria-label="5 étoiles">★★★★★</div>
+      </article>
+
+      <article class="testimonial-card reveal delay-6">
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          J'avais peur que le processus soit compliqué. Finalement tout était très simple. 
+          Mon conseiller dédié m'a guidé du début à la fin. Permis en poche en moins d'un mois !
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)" aria-hidden="true">F</div>
+          <div>
+            <div class="testimonial-name">Fatou D.</div>
+            <div class="testimonial-meta">Permis B obtenu · Paris, France</div>
+          </div>
+          <div class="testimonial-country" aria-label="France">🇫🇷</div>
+        </div>
+        <div class="eu-stars" role="img" aria-label="5 étoiles">★★★★★</div>
+      </article>
+
+    </div>
+
+    <div class="text-center" style="margin-top:2.5rem;">
+      <a href="pages/temoignages.html" class="btn btn-outline btn-lg">Voir tous les témoignages →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════ -->
+<section class="section" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot" aria-hidden="true"></span> Questions fréquentes</div>
+      <h2 class="heading-1 reveal delay-1" id="faq-heading">Tout ce que vous<br><span class="text-gradient">devez savoir</span></h2>
+    </div>
+
+    <div class="faq-list" role="list">
+
+      <div class="faq-item reveal delay-1" role="listitem">
+        <div class="faq-question" role="button" aria-expanded="false" tabindex="0">
+          <span>Est-ce que le processus est vraiment légal ?</span>
+          <div class="faq-icon" aria-hidden="true">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Absolument. DriveEU opère en pleine conformité avec les réglementations européennes relatives au permis de conduire (Directive 2006/126/CE). Nous ne proposons que des formations légales reconnues par les autorités compétentes de chaque pays membre. Aucun raccourci illégal n'est jamais proposé.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-2" role="listitem">
+        <div class="faq-question" role="button" aria-expanded="false" tabindex="0">
+          <span>Je sais déjà conduire, dois-je quand même suivre la formation pratique ?</span>
+          <div class="faq-icon" aria-hidden="true">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Si vous savez conduire, vous devez tout de même passer les examens théoriques (code) et pratiques officiels. Notre programme express vous prépare à ces examens en un minimum de temps. Dans certains pays, un nombre minimal d'heures de conduite avec un moniteur agréé est obligatoire — nous vous mettons en relation avec une auto-école partenaire pour ces heures.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-3" role="listitem">
+        <div class="faq-question" role="button" aria-expanded="false" tabindex="0">
+          <span>Dans quels pays opérez-vous ?</span>
+          <div class="faq-icon" aria-hidden="true">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Nous couvrons 27 pays membres de l'Union Européenne, ainsi que la Suisse, le Royaume-Uni et la Norvège. Chaque pays dispose de son propre module adapté aux réglementations locales. Le permis obtenu est valable dans toute l'UE.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-4" role="listitem">
+        <div class="faq-question" role="button" aria-expanded="false" tabindex="0">
+          <span>Combien de temps faut-il pour obtenir son permis ?</span>
+          <div class="faq-icon" aria-hidden="true">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Les délais varient selon le pays et le type de permis. En moyenne, pour le permis B (voiture), notre programme express prend entre 2 et 6 semaines. Pour les permis professionnels (C, D), comptez 4 à 12 semaines. Ces délais incluent la préparation théorique, la constitution du dossier et les examens officiels.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-5" role="listitem">
+        <div class="faq-question" role="button" aria-expanded="false" tabindex="0">
+          <span>Mes données personnelles sont-elles sécurisées ?</span>
+          <div class="faq-icon" aria-hidden="true">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Oui, totalement. DriveEU est certifié RGPD et toutes vos données sont chiffrées (AES-256). Nous ne vendons jamais vos données à des tiers. Vos documents administratifs sont stockés sur des serveurs sécurisés en Europe. Vous pouvez demander la suppression de votre compte et de vos données à tout moment.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-6" role="listitem">
+        <div class="faq-question" role="button" aria-expanded="false" tabindex="0">
+          <span>Que se passe-t-il si j'échoue à l'examen ?</span>
+          <div class="faq-icon" aria-hidden="true">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            En cas d'échec, nous vous aidons à analyser vos erreurs et planifier une nouvelle session. Avec nos formules Premium et Pro, nous prenons en charge les frais de réinscription à l'examen. Notre taux de réussite est de 94% — les 6% restants réussissent généralement à la deuxième tentative.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center" style="margin-top:2.5rem;">
+      <a href="pages/faq.html" class="btn btn-outline btn-lg">Voir toutes les questions →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg" aria-hidden="true"></div>
+      <div class="cta-content">
+        <div class="section-label" style="margin-bottom:1.5rem;display:inline-flex"><span class="dot" aria-hidden="true"></span> Passez à l'action</div>
+        <h2 class="heading-1" id="cta-heading" style="margin-bottom:1.25rem;">
+          Prêt à obtenir votre<br><span class="text-gradient">permis européen ?</span>
+        </h2>
+        <p class="body-lg text-muted" style="max-width:480px;margin:0 auto 2.5rem;">
+          Rejoignez 148 000+ conducteurs légaux en Europe. 
+          Commencez votre formation gratuitement aujourd'hui.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:2rem;">
+          <a href="pages/inscription.html" class="btn btn-primary btn-xl">
+            🚀 Commencer gratuitement
+          </a>
+          <a href="pages/je-sais-conduire.html" class="btn-cta-hero">
+            <span aria-hidden="true">🚗</span>
+            Je sais conduire mais je n'ai pas de permis
+          </a>
+        </div>
+
+        <div class="trust-badges" role="list" style="justify-content:center">
+          <div class="trust-badge" role="listitem">🆓 Essai gratuit 7 jours</div>
+          <div class="trust-badge" role="listitem">💳 Sans CB requise</div>
+          <div class="trust-badge" role="listitem">↩️ Remboursement 30j</div>
+          <div class="trust-badge" role="listitem">🔒 100% sécurisé</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main><!-- end main -->
+
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon" aria-hidden="true">🚗</div>
+          <div>
+            <div class="footer-brand-name">Drive<span>EU</span></div>
+            <div style="font-size:.7rem;color:var(--grey-400);letter-spacing:.06em;text-transform:uppercase;">Permis européen</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          La plateforme européenne de référence pour l'obtention légale du permis de conduire. 
+          Formation certifiée, accompagnement personnalisé, résultats garantis dans 27 pays.
+        </p>
+        <div class="footer-social" role="list" aria-label="Réseaux sociaux">
+          <a href="#" class="footer-social-link" aria-label="Suivre DriveEU sur Facebook">📘</a>
+          <a href="#" class="footer-social-link" aria-label="Suivre DriveEU sur Instagram">📸</a>
+          <a href="#" class="footer-social-link" aria-label="Suivre DriveEU sur Twitter">🐦</a>
+          <a href="#" class="footer-social-link" aria-label="Suivre DriveEU sur LinkedIn">💼</a>
+          <a href="#" class="footer-social-link" aria-label="Suivre DriveEU sur YouTube">▶️</a>
+        </div>
+        <div class="footer-countries" role="list" style="margin-top:1rem;">
+          <span class="footer-country" role="listitem">🇫🇷 France</span>
+          <span class="footer-country" role="listitem">🇩🇪 Allemagne</span>
+          <span class="footer-country" role="listitem">🇪🇸 Espagne</span>
+          <span class="footer-country" role="listitem">🇮🇹 Italie</span>
+          <span class="footer-country" role="listitem">🇧🇪 Belgique</span>
+          <span class="footer-country" role="listitem">+22 pays</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <nav class="footer-links" aria-label="Services">
+          <a href="pages/formation-code.html" class="footer-link">→ Code de la route</a>
+          <a href="pages/formation-pratique.html" class="footer-link">→ Formation pratique</a>
+          <a href="pages/simulateur.html" class="footer-link">→ Simulateur d'examen</a>
+          <a href="pages/reservation.html" class="footer-link">→ Réservation d'examen</a>
+          <a href="pages/suivi-dossier.html" class="footer-link">→ Suivi de dossier</a>
+          <a href="pages/coaching.html" class="footer-link">→ Coaching personnalisé</a>
+          <a href="pages/formation-distance.html" class="footer-link">→ Formation à distance</a>
+          <a href="pages/je-sais-conduire.html" class="footer-link" style="color:var(--green-light)">→ Je sais conduire…</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Types de permis</div>
+        <nav class="footer-links" aria-label="Types de permis">
+          <a href="pages/types-permis.html#permis-b" class="footer-link">→ Permis B (voiture)</a>
+          <a href="pages/types-permis.html#permis-a" class="footer-link">→ Permis A (moto)</a>
+          <a href="pages/types-permis.html#permis-c" class="footer-link">→ Permis C (camion)</a>
+          <a href="pages/types-permis.html#permis-d" class="footer-link">→ Permis D (bus)</a>
+          <a href="pages/types-permis.html#permis-be" class="footer-link">→ Permis BE (remorque)</a>
+          <a href="pages/types-permis.html#permis-am" class="footer-link">→ Permis AM (scooter)</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Entreprise</div>
+        <nav class="footer-links" aria-label="Entreprise">
+          <a href="pages/a-propos.html" class="footer-link">→ À propos</a>
+          <a href="pages/blog.html" class="footer-link">→ Blog & Conseils</a>
+          <a href="pages/temoignages.html" class="footer-link">→ Témoignages</a>
+          <a href="pages/faq.html" class="footer-link">→ FAQ</a>
+          <a href="pages/contact.html" class="footer-link">→ Contact</a>
+          <a href="pages/tarifs.html" class="footer-link">→ Tarifs</a>
+          <a href="pages/partenaires.html" class="footer-link">→ Partenaires</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.6;margin-bottom:1rem">
+          Conseils, actualités et offres exclusives.
+        </p>
+        <div class="footer-newsletter-form" role="form" aria-label="Abonnement newsletter">
+          <input type="email" class="footer-newsletter-input" placeholder="votre@email.com" aria-label="Adresse email pour la newsletter">
+          <button class="footer-newsletter-btn" type="button" aria-label="S'abonner à la newsletter">→</button>
+        </div>
+        <div class="footer-certs" style="margin-top:1rem;" role="list" aria-label="Certifications">
+          <div class="footer-cert" role="listitem">🔒 RGPD</div>
+          <div class="footer-cert" role="listitem">✅ Certifié EU</div>
+          <div class="footer-cert" role="listitem">🏆 ISO 9001</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        © 2024 DriveEU SAS. Tous droits réservés. Enregistré en Europe.
+      </div>
+      <nav class="footer-bottom-right" aria-label="Liens légaux">
+        <a href="pages/politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="pages/conditions-generales.html" class="footer-bottom-link">CGU</a>
+        <a href="pages/mentions-legales.html" class="footer-bottom-link">Mentions légales</a>
+        <a href="pages/cookies.html" class="footer-bottom-link">Cookies</a>
+        <a href="pages/accessibilite.html" class="footer-bottom-link">Accessibilité</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="js/i18n.js" defer></script>
+<script src="js/main.js" defer></script>
+
+<script>
+  // Hero search button redirect
+  document.getElementById('heroSearchBtn')?.addEventListener('click', function() {
+    const country = document.querySelector('.hero-search select:nth-of-type(1)')?.value;
+    const permit  = document.querySelector('.hero-search select:nth-of-type(2)')?.value;
+    if (!country || !permit) {
+      window.DriveEUToast?.show('Veuillez sélectionner votre pays et le type de permis', 'warning');
+      return;
+    }
+    window.location.href = `pages/types-permis.html?pays=${country}&permis=${permit}`;
+  });
+</script>
+
+</body>
+</html>

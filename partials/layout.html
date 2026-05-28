@@ -1,0 +1,295 @@
+<!-- DRIVEEU — SHARED HEADER COMPONENT -->
+<!-- Paste at top of <body> on every page -->
+
+<!-- ═══════════════════════════════════════════════════════
+     TOP BAR
+══════════════════════════════════════════════════════════ -->
+<div class="topbar" style="background:rgba(37,99,235,.12);border-bottom:1px solid rgba(37,99,235,.2);padding:6px 0;font-size:.76rem;color:var(--grey-200);">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <span>🇪🇺 Plateforme européenne certifiée</span>
+      <span>✅ Processus 100% légal</span>
+      <span>⚡ Résultats en 2-6 semaines</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <span>📞 +33 1 23 45 67 89</span>
+      <span>📧 contact@driveeu.eu</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN NAVIGATION
+══════════════════════════════════════════════════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div>
+        <div class="nav-logo-text">Drive<span>EU</span></div>
+        <span class="nav-logo-tagline">Permis européen</span>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <nav class="nav-links" role="navigation" aria-label="Navigation principale">
+
+      <!-- Formations dropdown -->
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link" aria-haspopup="true">
+          Formations <span style="font-size:.7rem;opacity:.6">▾</span>
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="pages/formation-code.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(37,99,235,.15)">📚</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Code de la route</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">Cours en ligne + simulateur</div>
+            </div>
+          </a>
+          <a href="pages/formation-pratique.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(16,185,129,.15)">🚗</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Formation pratique</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">Auto-écoles partenaires</div>
+            </div>
+          </a>
+          <a href="pages/types-permis.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(245,158,11,.15)">🏍️</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Types de permis</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">B, A, C, D, BE…</div>
+            </div>
+          </a>
+          <a href="pages/formation-distance.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(139,92,246,.15)">💻</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Formation à distance</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">100% en ligne</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <a href="pages/simulateur.html" class="nav-link">Simulateur</a>
+
+      <!-- Services dropdown -->
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link" aria-haspopup="true">
+          Services <span style="font-size:.7rem;opacity:.6">▾</span>
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="pages/reservation.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(37,99,235,.15)">📅</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Réservation d'examen</div>
+            </div>
+          </a>
+          <a href="pages/suivi-dossier.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(16,185,129,.15)">📋</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Suivi de dossier</div>
+            </div>
+          </a>
+          <a href="pages/coaching.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(245,158,11,.15)">🎯</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Coaching personnalisé</div>
+            </div>
+          </a>
+          <a href="pages/support.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(239,68,68,.15)">💬</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Support multilingue</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <a href="pages/tarifs.html" class="nav-link">Tarifs</a>
+      <a href="pages/blog.html" class="nav-link">Blog</a>
+      <a href="pages/a-propos.html" class="nav-link">À propos</a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="nav-right">
+      <!-- Language Selector -->
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn" aria-label="Changer de langue" aria-expanded="false">
+          <span class="lang-flag">🇫🇷</span>
+          <span id="currentLang">FR</span>
+          <span style="font-size:.65rem;opacity:.5">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="listbox">
+          <div class="lang-option active" data-lang="fr" role="option">
+            <span class="lang-flag">🇫🇷</span> Français
+          </div>
+          <div class="lang-option" data-lang="en" role="option">
+            <span class="lang-flag">🇬🇧</span> English
+          </div>
+          <div class="lang-option" data-lang="de" role="option">
+            <span class="lang-flag">🇩🇪</span> Deutsch
+          </div>
+          <div class="lang-option" data-lang="es" role="option">
+            <span class="lang-flag">🇪🇸</span> Español
+          </div>
+          <div class="lang-option" data-lang="it" role="option">
+            <span class="lang-flag">🇮🇹</span> Italiano
+          </div>
+        </div>
+      </div>
+
+      <a href="pages/connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="pages/inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+
+      <!-- Mobile Toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Navigation -->
+<div class="nav-mobile" id="navMobile" aria-hidden="true">
+  <div class="nav-mobile-inner">
+    <a href="index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="pages/types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="pages/formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="pages/formation-pratique.html" class="nav-mobile-link">🏁 Formation pratique</a>
+    <a href="pages/simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="pages/tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <a href="pages/reservation.html" class="nav-mobile-link">📅 Réservation</a>
+    <a href="pages/suivi-dossier.html" class="nav-mobile-link">📋 Suivi dossier</a>
+    <a href="pages/support.html" class="nav-mobile-link">💬 Support</a>
+    <a href="pages/blog.html" class="nav-mobile-link">📝 Blog</a>
+    <a href="pages/a-propos.html" class="nav-mobile-link">ℹ️ À propos</a>
+    <a href="pages/contact.html" class="nav-mobile-link">📞 Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="pages/connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="pages/inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer gratuitement</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<!-- Place before closing </body> tag -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">🚗</div>
+          <div>
+            <div class="footer-brand-name">Drive<span>EU</span></div>
+            <div style="font-size:.7rem;color:var(--grey-400);letter-spacing:.06em;text-transform:uppercase;">Permis européen</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          La plateforme européenne de référence pour l'obtention légale du permis de conduire. 
+          Formation certifiée, accompagnement personnalisé, résultats garantis.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="footer-social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="footer-social-link" aria-label="Twitter/X">🐦</a>
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">💼</a>
+          <a href="#" class="footer-social-link" aria-label="YouTube">▶️</a>
+          <a href="#" class="footer-social-link" aria-label="TikTok">🎵</a>
+        </div>
+        <div class="footer-countries" style="margin-top:1rem;">
+          <span class="footer-country">🇫🇷 France</span>
+          <span class="footer-country">🇩🇪 Allemagne</span>
+          <span class="footer-country">🇪🇸 Espagne</span>
+          <span class="footer-country">🇮🇹 Italie</span>
+          <span class="footer-country">🇧🇪 Belgique</span>
+        </div>
+      </div>
+
+      <!-- Services Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="pages/formation-code.html" class="footer-link">→ Code de la route</a>
+          <a href="pages/formation-pratique.html" class="footer-link">→ Formation pratique</a>
+          <a href="pages/simulateur.html" class="footer-link">→ Simulateur d'examen</a>
+          <a href="pages/reservation.html" class="footer-link">→ Réservation d'examen</a>
+          <a href="pages/suivi-dossier.html" class="footer-link">→ Suivi de dossier</a>
+          <a href="pages/coaching.html" class="footer-link">→ Coaching personnalisé</a>
+          <a href="pages/formation-distance.html" class="footer-link">→ Formation à distance</a>
+          <a href="pages/support.html" class="footer-link">→ Support multilingue</a>
+        </div>
+      </div>
+
+      <!-- Permis Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Types de permis</div>
+        <div class="footer-links">
+          <a href="pages/types-permis.html#permis-b" class="footer-link">→ Permis B (voiture)</a>
+          <a href="pages/types-permis.html#permis-a" class="footer-link">→ Permis A (moto)</a>
+          <a href="pages/types-permis.html#permis-c" class="footer-link">→ Permis C (camion)</a>
+          <a href="pages/types-permis.html#permis-d" class="footer-link">→ Permis D (bus)</a>
+          <a href="pages/types-permis.html#permis-be" class="footer-link">→ Permis BE (remorque)</a>
+          <a href="pages/types-permis.html#permis-am" class="footer-link">→ Permis AM (cyclomoteur)</a>
+        </div>
+      </div>
+
+      <!-- Entreprise Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Entreprise</div>
+        <div class="footer-links">
+          <a href="pages/a-propos.html" class="footer-link">→ À propos</a>
+          <a href="pages/blog.html" class="footer-link">→ Blog & Conseils</a>
+          <a href="pages/temoignages.html" class="footer-link">→ Témoignages</a>
+          <a href="pages/faq.html" class="footer-link">→ FAQ</a>
+          <a href="pages/contact.html" class="footer-link">→ Contact</a>
+          <a href="pages/tarifs.html" class="footer-link">→ Tarifs</a>
+          <a href="pages/partenaires.html" class="footer-link">→ Partenaires</a>
+        </div>
+      </div>
+
+      <!-- Newsletter Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.6;margin-bottom:var(--sp-4)">
+          Recevez nos conseils, actualités réglementaires et offres exclusives.
+        </p>
+        <div class="footer-newsletter-form">
+          <input type="email" class="footer-newsletter-input" placeholder="votre@email.com" aria-label="Adresse email">
+          <button class="footer-newsletter-btn" type="button">→</button>
+        </div>
+        <div class="footer-certs" style="margin-top:1rem;">
+          <div class="footer-cert">🔒 RGPD</div>
+          <div class="footer-cert">✅ Certifié EU</div>
+          <div class="footer-cert">🏆 ISO 9001</div>
+        </div>
+      </div>
+
+    </div><!-- end footer-grid -->
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        © 2024 DriveEU SAS. Tous droits réservés. Société enregistrée en Europe.
+      </div>
+      <div class="footer-bottom-right">
+        <a href="pages/politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="pages/conditions-generales.html" class="footer-bottom-link">CGU</a>
+        <a href="pages/mentions-legales.html" class="footer-bottom-link">Mentions légales</a>
+        <a href="pages/cookies.html" class="footer-bottom-link">Cookies</a>
+        <a href="pages/accessibilite.html" class="footer-bottom-link">Accessibilité</a>
+      </div>
+    </div>
+
+  </div>
+</footer>

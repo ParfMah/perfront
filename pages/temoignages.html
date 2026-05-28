@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Témoignages DriveEU — Plus de 12 840 avis vérifiés d'apprenants qui ont obtenu leur permis légalement en Europe. Note moyenne 4.9/5.">
+  <title>Témoignages &amp; Avis — DriveEU | 12 840 avis vérifiés</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/temoignages.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .rating-overview {
+      display:grid; grid-template-columns:auto 1fr; gap:3rem; align-items:center;
+      padding:3rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+      border:1px solid var(--glass-border); border-radius:var(--radius-xl); margin-bottom:3rem;
+    }
+    @media(max-width:640px){ .rating-overview { grid-template-columns:1fr; gap:2rem; text-align:center; } }
+    .rating-big { font-family:var(--font-display); font-size:6rem; font-weight:800; line-height:1; }
+    .stars-big  { display:flex; gap:.35rem; color:#f59e0b; font-size:1.6rem; }
+    .rating-bar-row { display:flex; align-items:center; gap:.875rem; margin-bottom:.5rem; }
+    .rating-bar-label { font-size:.82rem; color:var(--grey-400); min-width:40px; text-align:right; }
+    .rating-bar-track { flex:1; height:8px; background:rgba(255,255,255,.08); border-radius:4px; overflow:hidden; }
+    .rating-bar-fill  { height:100%; background:linear-gradient(90deg,#f59e0b,#fbbf24); border-radius:4px; transition:width .8s var(--ease-out); }
+    .rating-bar-count { font-size:.78rem; color:var(--grey-400); min-width:55px; }
+    .trust-sources { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.5rem; }
+    .trust-source {
+      display:flex; align-items:center; gap:.6rem; padding:.6rem 1rem;
+      background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-md);
+      font-size:.82rem;
+    }
+    .filter-tabs { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.5rem; }
+    .filter-tab {
+      padding:.45rem 1.1rem; border-radius:999px; font-size:.83rem; font-weight:600;
+      cursor:pointer; border:1.5px solid var(--glass-border); background:transparent;
+      color:var(--grey-400); transition:all var(--dur-mid) var(--ease); font-family:var(--font-display);
+    }
+    .filter-tab:hover, .filter-tab.active { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.25rem; }
+    .testi-card {
+      padding:1.75rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+      border:1px solid var(--glass-border); border-radius:var(--radius-xl);
+      display:flex; flex-direction:column; gap:1rem;
+      transition:all var(--dur-mid) var(--ease);
+    }
+    .testi-card:hover { transform:translateY(-4px); border-color:rgba(37,99,235,.3); box-shadow:var(--shadow-md); }
+    .testi-stars { display:flex; gap:3px; color:#f59e0b; font-size:.9rem; }
+    .testi-text { font-size:.88rem; color:var(--grey-200); line-height:1.7; flex:1; font-style:italic; }
+    .testi-author { display:flex; align-items:center; gap:.875rem; padding-top:.875rem; border-top:1px solid var(--glass-border); }
+    .testi-avatar { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1rem; font-weight:800; flex-shrink:0; border:2px solid var(--glass-border-bright); }
+    .testi-meta { font-size:.75rem; color:var(--grey-400); margin-top:.15rem; }
+    .testi-badge { margin-left:auto; flex-shrink:0; }
+    .verified { display:flex; align-items:center; gap:.3rem; font-size:.7rem; color:var(--green-light); }
+    .video-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.25rem; }
+    .video-card {
+      border-radius:var(--radius-xl); overflow:hidden; position:relative; cursor:pointer;
+      aspect-ratio:16/9; background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(37,99,235,.05));
+      display:flex; align-items:center; justify-content:center; font-size:3.5rem;
+      transition:all var(--dur-mid) var(--ease);
+    }
+    .video-card:hover { transform:scale(1.02); box-shadow:var(--shadow-lg); }
+    .video-play { position:absolute; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.15); backdrop-filter:blur(8px); border:2px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-size:1.4rem; transition:all var(--dur-mid) var(--ease); }
+    .video-card:hover .video-play { background:rgba(37,99,235,.7); transform:scale(1.1); }
+    .video-info { position:absolute; bottom:0; left:0; right:0; padding:1.25rem; background:linear-gradient(0deg,rgba(0,0,0,.7),transparent); }
+    .submit-form { padding:2.5rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-xl); }
+    .star-rating { display:flex; gap:.35rem; cursor:pointer; }
+    .star-btn { font-size:1.8rem; color:rgba(255,255,255,.2); transition:color .1s; cursor:pointer; background:none; border:none; padding:0; }
+    .star-btn.active, .star-btn:hover { color:#f59e0b; }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Permis</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+      <a href="temoignages.html" class="nav-link active">Témoignages</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Permis</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <a href="contact.html" class="nav-mobile-link">📞 Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="page-hero" style="padding-bottom:2rem;">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Avis vérifiés</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Ce que disent nos <span class="text-gradient">148 000+ apprenants</span></h1>
+    <p class="body-lg text-muted reveal delay-2">Des témoignages authentiques de conducteurs légaux à travers toute l'Europe.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+
+    <!-- Rating overview -->
+    <div class="rating-overview reveal">
+      <div style="text-align:center;">
+        <div class="rating-big" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">4.9</div>
+        <div class="stars-big" style="justify-content:center;margin:.5rem 0;">★★★★★</div>
+        <div style="font-size:.85rem;color:var(--grey-400);">12 840 avis vérifiés</div>
+        <div class="trust-sources" style="justify-content:center;margin-top:1.25rem;">
+          <div class="trust-source">⭐ Trustpilot</div>
+          <div class="trust-source">🌍 Google</div>
+          <div class="trust-source">📱 App Store</div>
+        </div>
+      </div>
+      <div style="flex:1;">
+        <div style="margin-bottom:1.25rem;">
+          <div style="font-family:var(--font-display);font-size:.85rem;font-weight:700;color:var(--grey-200);margin-bottom:.875rem;">Distribution des notes</div>
+          <div class="rating-bar-row">
+            <div class="rating-bar-label">5 ★</div>
+            <div class="rating-bar-track"><div class="rating-bar-fill" data-progress="88" style="width:88%"></div></div>
+            <div class="rating-bar-count">11 299 avis</div>
+          </div>
+          <div class="rating-bar-row">
+            <div class="rating-bar-label">4 ★</div>
+            <div class="rating-bar-track"><div class="rating-bar-fill" data-progress="8" style="width:8%;background:linear-gradient(90deg,#a16207,#ca8a04)"></div></div>
+            <div class="rating-bar-count">1 027 avis</div>
+          </div>
+          <div class="rating-bar-row">
+            <div class="rating-bar-label">3 ★</div>
+            <div class="rating-bar-track"><div class="rating-bar-fill" data-progress="2.5" style="width:2.5%;background:linear-gradient(90deg,#92400e,#b45309)"></div></div>
+            <div class="rating-bar-count">321 avis</div>
+          </div>
+          <div class="rating-bar-row">
+            <div class="rating-bar-label">2 ★</div>
+            <div class="rating-bar-track"><div class="rating-bar-fill" data-progress="1" style="width:1%;background:linear-gradient(90deg,#7f1d1d,#991b1b)"></div></div>
+            <div class="rating-bar-count">128 avis</div>
+          </div>
+          <div class="rating-bar-row">
+            <div class="rating-bar-label">1 ★</div>
+            <div class="rating-bar-track"><div class="rating-bar-fill" data-progress="0.5" style="width:0.5%;background:#7f1d1d"></div></div>
+            <div class="rating-bar-count">65 avis</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+          <div style="text-align:center;padding:1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--green-light)">94%</div>
+            <div style="font-size:.72rem;color:var(--grey-400);margin-top:.2rem">Recommandent DriveEU</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--blue-soft)">4.8/5</div>
+            <div style="font-size:.72rem;color:var(--grey-400);margin-top:.2rem">Facilité d'utilisation</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:#fbbf24">4.9/5</div>
+            <div style="font-size:.72rem;color:var(--grey-400);margin-top:.2rem">Qualité du support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-tabs reveal" id="testiFilters">
+      <button class="filter-tab active" data-f="all" onclick="filterTesti(this,'all')">Tous les avis</button>
+      <button class="filter-tab" data-f="fr" onclick="filterTesti(this,'fr')">🇫🇷 France</button>
+      <button class="filter-tab" data-f="de" onclick="filterTesti(this,'de')">🇩🇪 Allemagne</button>
+      <button class="filter-tab" data-f="es" onclick="filterTesti(this,'es')">🇪🇸 Espagne</button>
+      <button class="filter-tab" data-f="it" onclick="filterTesti(this,'it')">🇮🇹 Italie</button>
+      <button class="filter-tab" data-f="be" onclick="filterTesti(this,'be')">🇧🇪 Belgique</button>
+      <button class="filter-tab" data-f="5star" onclick="filterTesti(this,'5star')">⭐ 5 étoiles</button>
+      <button class="filter-tab" data-f="express" onclick="filterTesti(this,'express')">⚡ Programme express</button>
+    </div>
+
+    <!-- Testimonials grid -->
+    <div class="testi-grid" id="testiGrid">
+
+      <div class="testi-card reveal delay-1" data-f="fr express">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Avis vérifié</div>
+        </div>
+        <p class="testi-text">"J'avais 38 ans et je conduisais depuis 15 ans sans permis par peur des démarches. Avec DriveEU, j'ai obtenu mon permis B en 3 semaines exactement. Le processus était parfaitement légal, l'équipe m'a accompagné à chaque étape. Le soulagement est immense !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--blue),var(--blue-bright))">K</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Karim M.</div>
+            <div class="testi-meta">Permis B · Lyon, France 🇫🇷</div>
+            <div class="testi-meta">Programme express · Mars 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-green" style="font-size:.68rem">⚡ Express</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-2" data-f="de">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Verified review</div>
+        </div>
+        <p class="testi-text">"The platform is incredibly well-designed. As a British expat in Berlin, I needed my German Führerschein and DriveEU made it seamless. The multilingual support was exceptional — they answered all my questions in English within 2 hours."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--green),var(--green-light))">S</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Sophie K.</div>
+            <div class="testi-meta">Führerschein B · Berlin 🇩🇪</div>
+            <div class="testi-meta">Formule Premium · Fév. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-blue" style="font-size:.68rem">Premium</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-3" data-f="es express">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Reseña verificada</div>
+        </div>
+        <p class="testi-text">"Llevaba 12 años conduciendo sin carnet en España. Gracias a DriveEU regularicé mi situación en 4 semanas de forma totalmente legal. El equipo de soporte en español fue excelente, siempre disponibles. ¡Muy recomendado!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#dc2626,#f97316)">A</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Alejandro R.</div>
+            <div class="testi-meta">Carnet B · Madrid 🇪🇸</div>
+            <div class="testi-meta">Programme express · Jan. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-green" style="font-size:.68rem">⚡ Express</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-4" data-f="be 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Avis vérifié</div>
+        </div>
+        <p class="testi-text">"Le simulateur d'examen est absolument incroyable. J'ai passé 2 semaines à m'entraîner avec DriveEU et j'ai eu 38/40 à mon examen du code. La formation pratique avec l'auto-école partenaire était aussi très professionnelle. Je recommande à 100% !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)">N</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Nadia P.</div>
+            <div class="testi-meta">Permis B + A2 · Bruxelles 🇧🇪</div>
+            <div class="testi-meta">Formule Premium · Fév. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-blue" style="font-size:.68rem">Premium</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-5" data-f="it 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Recensione verificata</div>
+        </div>
+        <p class="testi-text">"Ho ottenuto la patente C per camion in 6 settimane. Il coaching personalizzato ha fatto la differenza — il mio coach conosceva perfettamente le regole italiane. Ora lavoro come autotrasportatore. Devo tutto a DriveEU. Servizio impeccabile!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#059669,#10b981)">M</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Marco F.</div>
+            <div class="testi-meta">Patente C · Milano 🇮🇹</div>
+            <div class="testi-meta">Formule Pro · Jan. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge" style="background:rgba(245,158,11,.2);color:#fcd34d;border-color:rgba(245,158,11,.3);font-size:.68rem">Pro</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-6" data-f="fr 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Avis vérifié</div>
+        </div>
+        <p class="testi-text">"J'avais peur que le processus soit compliqué ou louche. En fait tout était très transparent et légal. Mon conseiller dédié m'a guidé du début à la fin. Permis en poche en 4 semaines, j'aurais dû faire ça bien plus tôt !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)">F</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Fatou D.</div>
+            <div class="testi-meta">Permis B · Paris 🇫🇷</div>
+            <div class="testi-meta">Formule Premium · Mars 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-blue" style="font-size:.68rem">Premium</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-1" data-f="fr express 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Avis vérifié</div>
+        </div>
+        <p class="testi-text">"En tant que livreur, je conduisais un scooter sans permis depuis 3 ans. Le programme express de DriveEU m'a permis d'obtenir mon permis AM en seulement 10 jours. Service client réactif, process clair, prix très raisonnable."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#dc2626,#f87171)">R</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Rachid B.</div>
+            <div class="testi-meta">Permis AM · Marseille 🇫🇷</div>
+            <div class="testi-meta">Programme express · Mars 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-green" style="font-size:.68rem">⚡ Express</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-2" data-f="de 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Verifizierte Bewertung</div>
+        </div>
+        <p class="testi-text">"Als türkischer Staatsbürger in Deutschland wusste ich nicht, wie ich meinen Führerschein legal erwerben kann. DriveEU hat mir alles auf Türkisch erklärt und den gesamten Papierkram übernommen. Innerhalb von 5 Wochen hatte ich meinen Führerschein."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#dc2626,#f97316)">C</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Can Y.</div>
+            <div class="testi-meta">Führerschein B · Hamburg 🇩🇪</div>
+            <div class="testi-meta">Formule Premium · Fév. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-blue" style="font-size:.68rem">Premium</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-3" data-f="fr">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★☆</div>
+          <div class="verified">✅ Avis vérifié</div>
+        </div>
+        <p class="testi-text">"Très bonne expérience globale. Le seul bémol : j'aurais aimé plus de vidéos pour la partie mécanique. Le reste est parfait : simulateur excellent, support réactif, accompagnement administratif sans faille. J'ai mon permis B et je suis très satisfait."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#059669,#34d399)">L</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Laurent M.</div>
+            <div class="testi-meta">Permis B · Bordeaux 🇫🇷</div>
+            <div class="testi-meta">Formule Premium · Jan. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-blue" style="font-size:.68rem">Premium</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-4" data-f="es 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Reseña verificada</div>
+        </div>
+        <p class="testi-text">"Necesitaba el carnet D para trabajar como conductor de autobús. Con DriveEU y la formación CQC Viajeros obtuve todo en 8 semanas. El coach personal en videoconferencia fue decisivo. Ahora trabajo en una empresa de transporte en Barcelona."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--blue),var(--blue-bright))">P</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Pedro A.</div>
+            <div class="testi-meta">Carnet D · Barcelona 🇪🇸</div>
+            <div class="testi-meta">Formule Pro · Déc. 2023</div>
+          </div>
+          <div class="testi-badge"><span class="badge" style="background:rgba(245,158,11,.2);color:#fcd34d;border-color:rgba(245,158,11,.3);font-size:.68rem">Pro</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-5" data-f="fr 5star express">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Avis vérifié</div>
+        </div>
+        <p class="testi-text">"Mère de famille, je conduisais mes enfants à l'école sans permis depuis des années. DriveEU m'a redonné confiance. Le programme express était adapté à mon emploi du temps de maman. En 3 semaines, j'étais en règle. Merci infiniment à toute l'équipe !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">Y</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Yasmine H.</div>
+            <div class="testi-meta">Permis B · Toulouse 🇫🇷</div>
+            <div class="testi-meta">Programme express · Fév. 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-green" style="font-size:.68rem">⚡ Express</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal delay-6" data-f="it 5star">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="testi-stars">★★★★★</div>
+          <div class="verified">✅ Recensione verificata</div>
+        </div>
+        <p class="testi-text">"Piattaforma eccellente, interfaccia intuitiva, contenuti di qualità. Il simulatore d'esame è identico al vero test. Ho preso 39/40 al primo tentativo. Il supporto in italiano è sempre disponibile e molto competente. Consigliatissimo!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">G</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Giulia R.</div>
+            <div class="testi-meta">Patente B · Roma 🇮🇹</div>
+            <div class="testi-meta">Formule Premium · Mars 2024</div>
+          </div>
+          <div class="testi-badge"><span class="badge badge-blue" style="font-size:.68rem">Premium</span></div>
+        </div>
+      </div>
+
+    </div><!-- end testi-grid -->
+
+    <div class="text-center" style="margin-top:2.5rem;">
+      <button class="btn btn-outline btn-lg" onclick="this.textContent='Chargement…';setTimeout(()=>{this.textContent='Tous les avis chargés ✓';this.disabled=true;this.style.opacity=\'.5\'},1000)">Charger plus d'avis →</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO TESTIMONIALS -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label reveal"><span class="dot"></span> Témoignages vidéo</div>
+      <h2 class="heading-1 reveal delay-1">Ils témoignent <span class="text-gradient">en vidéo</span></h2>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal delay-1">
+        🇫🇷
+        <div class="video-play">▶</div>
+        <div class="video-info">
+          <div style="font-weight:700;font-size:.88rem">Karim — Permis B express</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6)">Lyon, France · 3:24</div>
+        </div>
+      </div>
+      <div class="video-card reveal delay-2">
+        🇩🇪
+        <div class="video-play">▶</div>
+        <div class="video-info">
+          <div style="font-weight:700;font-size:.88rem">Sophie — Führerschein Berlin</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6)">Berlin, Allemagne · 2:58</div>
+        </div>
+      </div>
+      <div class="video-card reveal delay-3">
+        🇮🇹
+        <div class="video-play">▶</div>
+        <div class="video-info">
+          <div style="font-weight:700;font-size:.88rem">Marco — Patente C camion</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6)">Milano, Italie · 4:12</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT REVIEW -->
+<section class="section" id="laisser-avis">
+  <div class="container">
+    <div style="max-width:640px;margin-inline:auto;">
+      <div class="text-center" style="margin-bottom:2.5rem;">
+        <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Partagez votre expérience</div>
+        <h2 class="heading-1 reveal delay-1">Laissez votre <span class="text-gradient">avis</span></h2>
+        <p class="body-lg text-muted reveal delay-2" style="margin-top:1rem;">Vous avez obtenu votre permis avec DriveEU ? Aidez les autres en partageant votre expérience.</p>
+      </div>
+      <div class="submit-form reveal">
+        <div style="margin-bottom:1.5rem;">
+          <div class="form-label" style="margin-bottom:.75rem">Votre note</div>
+          <div class="star-rating" id="starRating">
+            <button class="star-btn" data-star="1" onclick="setRating(1)">★</button>
+            <button class="star-btn" data-star="2" onclick="setRating(2)">★</button>
+            <button class="star-btn" data-star="3" onclick="setRating(3)">★</button>
+            <button class="star-btn" data-star="4" onclick="setRating(4)">★</button>
+            <button class="star-btn" data-star="5" onclick="setRating(5)">★</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input type="text" class="form-input" placeholder="Votre prénom" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pays *</label>
+            <select class="form-select">
+              <option value="fr">🇫🇷 France</option>
+              <option value="de">🇩🇪 Allemagne</option>
+              <option value="es">🇪🇸 Espagne</option>
+              <option value="it">🇮🇹 Italie</option>
+              <option value="be">🇧🇪 Belgique</option>
+              <option value="other">Autre pays EU</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div class="form-group">
+            <label class="form-label">Type de permis obtenu</label>
+            <select class="form-select">
+              <option>Permis B (voiture)</option>
+              <option>Permis A / A2 (moto)</option>
+              <option>Permis C (camion)</option>
+              <option>Permis D (bus)</option>
+              <option>Permis BE (remorque)</option>
+              <option>Permis AM (scooter)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Formule utilisée</label>
+            <select class="form-select">
+              <option>Starter</option>
+              <option selected>Premium</option>
+              <option>Pro</option>
+              <option>Programme express</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1.5rem;">
+          <label class="form-label">Votre témoignage *</label>
+          <textarea class="form-input" rows="4" placeholder="Décrivez votre expérience avec DriveEU…" style="resize:vertical;" required></textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
+          <input type="checkbox" id="consentAvis" style="width:16px;height:16px;accent-color:var(--blue-bright);">
+          <label for="consentAvis" style="font-size:.82rem;color:var(--grey-400);cursor:pointer;">J'accepte que mon avis soit publié sur la plateforme DriveEU</label>
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" onclick="submitReview(this)">Publier mon avis ✓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg"></div>
+      <div class="cta-content">
+        <h2 class="heading-1" style="margin-bottom:1rem;">Rejoignez <span class="text-gradient">148 000+</span> conducteurs légaux</h2>
+        <p class="body-lg text-muted" style="max-width:440px;margin:0 auto 2rem;">Commencez votre formation dès aujourd'hui. 7 jours gratuits, sans carte bancaire.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="inscription.html" class="btn btn-primary btn-xl">🚀 Commencer gratuitement</a>
+          <a href="je-sais-conduire.html" class="btn-cta-hero" style="display:inline-flex;">🚗 Je sais conduire mais je n'ai pas de permis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="faq.html" class="footer-bottom-link">FAQ</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+let rating = 0;
+function setRating(n) {
+  rating = n;
+  document.querySelectorAll('.star-btn').forEach((b,i) => b.classList.toggle('active', i < n));
+}
+function filterTesti(btn, f) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.testi-card').forEach(c => {
+    const cats = c.dataset.f || '';
+    c.style.display = (f === 'all' || cats.includes(f)) ? 'flex' : 'none';
+  });
+}
+function submitReview(btn) {
+  if (!rating) { window.DriveEUToast?.show('Veuillez sélectionner une note', 'warning'); return; }
+  btn.textContent = '⏳ Envoi en cours…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✅ Merci pour votre avis !';
+    btn.style.background = 'var(--green)';
+    window.DriveEUToast?.show('Votre avis a été soumis et sera publié après vérification. Merci !', 'success');
+  }, 1500);
+}
+</script>
+</body>
+</html>

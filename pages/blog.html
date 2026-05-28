@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog DriveEU — Conseils, actualités réglementaires, guides pratiques pour obtenir votre permis de conduire en Europe. Articles experts.">
+  <title>Blog &amp; Conseils — DriveEU | Permis de conduire européen</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/blog.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .filter-tabs { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.5rem; }
+    .filter-tab {
+      padding:.45rem 1.1rem; border-radius:999px; font-size:.83rem; font-weight:600;
+      cursor:pointer; border:1.5px solid var(--glass-border); background:transparent;
+      color:var(--grey-400); transition:all var(--dur-mid) var(--ease);
+      font-family:var(--font-display);
+    }
+    .filter-tab:hover, .filter-tab.active { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; }
+    .blog-featured {
+      display:grid; grid-template-columns:1.6fr 1fr; gap:1.5rem; margin-bottom:3rem;
+    }
+    @media(max-width:900px){ .blog-featured { grid-template-columns:1fr; } }
+    .blog-featured-main {
+      background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+      border:1px solid var(--glass-border); border-radius:var(--radius-xl); overflow:hidden;
+      display:flex; flex-direction:column; cursor:pointer;
+      transition:all var(--dur-mid) var(--ease);
+    }
+    .blog-featured-main:hover { transform:translateY(-4px); border-color:rgba(37,99,235,.3); box-shadow:var(--shadow-lg); }
+    .blog-featured-img {
+      aspect-ratio:16/8; display:flex; align-items:center; justify-content:center;
+      font-size:5rem; position:relative;
+    }
+    .blog-featured-body { padding:2rem; flex:1; display:flex; flex-direction:column; }
+    .blog-side { display:flex; flex-direction:column; gap:1.25rem; }
+    .blog-side-card {
+      display:flex; gap:1rem; align-items:flex-start;
+      padding:1.25rem; background:var(--glass-bg); border:1px solid var(--glass-border);
+      border-radius:var(--radius-lg); cursor:pointer; transition:all var(--dur-mid) var(--ease);
+    }
+    .blog-side-card:hover { border-color:rgba(37,99,235,.3); background:rgba(37,99,235,.06); }
+    .blog-side-thumb {
+      width:72px; height:72px; border-radius:var(--radius-md); flex-shrink:0;
+      display:flex; align-items:center; justify-content:center; font-size:2rem;
+    }
+    .author-avatar {
+      width:32px; height:32px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:.85rem; font-weight:700; flex-shrink:0;
+    }
+    .tag-cloud { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem; }
+    .tag-pill {
+      padding:.3rem .75rem; border-radius:999px; font-size:.75rem; font-weight:500;
+      background:var(--glass-bg); border:1px solid var(--glass-border); color:var(--grey-400);
+      cursor:pointer; transition:all var(--dur-fast) var(--ease);
+    }
+    .tag-pill:hover { background:rgba(37,99,235,.15); color:var(--blue-soft); border-color:rgba(37,99,235,.3); }
+    .blog-layout { display:grid; grid-template-columns:1fr 300px; gap:3rem; }
+    @media(max-width:1024px){ .blog-layout { grid-template-columns:1fr; } .blog-sidebar { display:none; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Permis</a>
+      <a href="formation-code.html" class="nav-link">Code</a>
+      <a href="simulateur.html" class="nav-link">Simulateur</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+      <a href="blog.html" class="nav-link active">Blog</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="page-hero" style="padding-bottom:2rem;">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Conseils &amp; actualités</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Le blog <span class="text-gradient">DriveEU</span></h1>
+    <p class="body-lg text-muted reveal delay-2">Conseils d'experts, actualités réglementaires et guides pratiques pour réussir votre permis en Europe.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+
+    <!-- Filters -->
+    <div class="filter-tabs reveal" id="blogFilters">
+      <button class="filter-tab active" data-cat="all" onclick="filterBlog(this,'all')">Tous les articles</button>
+      <button class="filter-tab" data-cat="conseils" onclick="filterBlog(this,'conseils')">💡 Conseils</button>
+      <button class="filter-tab" data-cat="legislation" onclick="filterBlog(this,'legislation')">⚖️ Législation</button>
+      <button class="filter-tab" data-cat="guides" onclick="filterBlog(this,'guides')">📖 Guides pratiques</button>
+      <button class="filter-tab" data-cat="securite" onclick="filterBlog(this,'securite')">🛡️ Sécurité routière</button>
+      <button class="filter-tab" data-cat="europe" onclick="filterBlog(this,'europe')">🇪🇺 Europe</button>
+    </div>
+
+    <!-- Featured articles -->
+    <div class="blog-featured reveal" id="blogFeatured">
+      <div class="blog-featured-main" onclick="location.href='#article-1'" data-cat="guides">
+        <div class="blog-featured-img" style="background:linear-gradient(135deg,rgba(37,99,235,.3),rgba(37,99,235,.08));">🚗</div>
+        <div class="blog-featured-body">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
+            <span class="badge badge-blue">Guides pratiques</span>
+            <span style="font-size:.78rem;color:var(--grey-400)">🔥 Article vedette</span>
+          </div>
+          <h2 class="heading-2" style="margin-bottom:.875rem;line-height:1.3;">
+            Je sais conduire depuis 10 ans mais je n'ai pas de permis : que faire légalement ?
+          </h2>
+          <p class="body-md text-muted" style="margin-bottom:1.5rem;flex:1;">
+            Des millions d'Européens sont dans cette situation. Ce guide complet vous explique pas à pas comment régulariser votre situation dans le respect total de la loi, en France et dans les 26 autres pays membres de l'UE.
+          </p>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:.6rem;">
+              <div class="author-avatar" style="background:linear-gradient(135deg,var(--blue),var(--blue-bright))">T</div>
+              <span style="font-size:.82rem;font-weight:600">Thomas Leclercq</span>
+            </div>
+            <span style="font-size:.78rem;color:var(--grey-400)">12 mars 2024 · 8 min de lecture</span>
+            <span style="font-size:.78rem;color:var(--grey-400)">👁️ 24 580 vues</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-side">
+        <div class="blog-side-card" onclick="location.href='#article-2'" data-cat="legislation">
+          <div class="blog-side-thumb" style="background:rgba(16,185,129,.2)">⚖️</div>
+          <div>
+            <div class="badge badge-green" style="margin-bottom:.5rem;font-size:.68rem;">Législation</div>
+            <div style="font-weight:600;font-size:.9rem;line-height:1.4;margin-bottom:.4rem;">Nouvelles règles UE 2024 : ce qui change pour le permis de conduire</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">5 mars 2024 · 5 min</div>
+          </div>
+        </div>
+        <div class="blog-side-card" onclick="location.href='#article-3'" data-cat="conseils">
+          <div class="blog-side-thumb" style="background:rgba(245,158,11,.2)">💡</div>
+          <div>
+            <div class="badge badge-white" style="margin-bottom:.5rem;font-size:.68rem;background:rgba(245,158,11,.2);color:#fcd34d;border-color:rgba(245,158,11,.3);">Conseils</div>
+            <div style="font-weight:600;font-size:.9rem;line-height:1.4;margin-bottom:.4rem;">7 astuces pour réussir l'examen du code au premier essai</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">28 fév. 2024 · 4 min</div>
+          </div>
+        </div>
+        <div class="blog-side-card" onclick="location.href='#article-4'" data-cat="europe">
+          <div class="blog-side-thumb" style="background:rgba(139,92,246,.2)">🇪🇺</div>
+          <div>
+            <div class="badge badge-blue" style="margin-bottom:.5rem;font-size:.68rem;">Europe</div>
+            <div style="font-weight:600;font-size:.9rem;line-height:1.4;margin-bottom:.4rem;">Permis étranger : comment le convertir en permis EU ?</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">20 fév. 2024 · 6 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main layout -->
+    <div class="blog-layout">
+      <!-- Articles grid -->
+      <div>
+        <div class="blog-grid" id="blogGrid">
+
+          <article class="blog-card reveal delay-1" data-cat="conseils">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(37,99,235,.05))">💡</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">💡 Conseils</div>
+              <h3 class="blog-card-title">Comment mémoriser les 1 000 panneaux de signalisation en 5 jours ?</h3>
+              <p class="blog-card-excerpt">La technique des flashcards visuelles et de la répétition espacée pour retenir tous les panneaux officiels.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,var(--green),var(--green-light))">A</div>
+                  <span>Amira B.</span>
+                </div>
+                <span>10 mars · 4 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-2" data-cat="securite">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(239,68,68,.05))">🛡️</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">🛡️ Sécurité routière</div>
+              <h3 class="blog-card-title">Les 10 causes d'accidents les plus fréquentes en Europe et comment les éviter</h3>
+              <p class="blog-card-excerpt">Analyse des statistiques européennes de sécurité routière 2023 et conseils pratiques de prévention.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#dc2626,#f97316)">S</div>
+                  <span>Sofia G.</span>
+                </div>
+                <span>8 mars · 7 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-3" data-cat="legislation">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(16,185,129,.05))">⚖️</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">⚖️ Législation</div>
+              <h3 class="blog-card-title">Permis à points en France vs Allemagne vs Espagne : les différences clés</h3>
+              <p class="blog-card-excerpt">Comparaison des systèmes de permis à points des 3 plus grands pays de l'UE. Ce que tout conducteur doit savoir.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#7c3aed,#8b5cf6)">M</div>
+                  <span>Marco R.</span>
+                </div>
+                <span>5 mars · 6 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-4" data-cat="guides">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(139,92,246,.05))">📖</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">📖 Guides pratiques</div>
+              <h3 class="blog-card-title">Dossier NEPH complet : tous les documents à préparer pour votre permis B</h3>
+              <p class="blog-card-excerpt">Le guide exhaustif pour constituer votre dossier en préfecture. Liste de documents, délais, erreurs à éviter.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,var(--blue),var(--blue-bright))">T</div>
+                  <span>Thomas L.</span>
+                </div>
+                <span>2 mars · 9 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-5" data-cat="europe">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(245,158,11,.05))">🇪🇺</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">🇪🇺 Europe</div>
+              <h3 class="blog-card-title">Expatrié en Europe : faut-il repasser son permis ou peut-on le faire valider ?</h3>
+              <p class="blog-card-excerpt">Tout sur l'échange et la validation du permis de conduire pour les expatriés dans les 27 pays de l'UE.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,var(--green),var(--green-light))">A</div>
+                  <span>Amira B.</span>
+                </div>
+                <span>28 fév. · 5 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-6" data-cat="conseils">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(236,72,153,.25),rgba(236,72,153,.05))">🧠</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">💡 Conseils</div>
+              <h3 class="blog-card-title">Stress à l'examen du code : 6 techniques de relaxation qui fonctionnent vraiment</h3>
+              <p class="blog-card-excerpt">Des techniques validées par des psychologues sportifs pour gérer le stress le jour de l'examen.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#dc2626,#f97316)">S</div>
+                  <span>Sofia G.</span>
+                </div>
+                <span>25 fév. · 3 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-1" data-cat="guides">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(37,99,235,.05))">🚛</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">📖 Guides pratiques</div>
+              <h3 class="blog-card-title">Permis C poids lourds : le guide complet pour les aspirants chauffeurs</h3>
+              <p class="blog-card-excerpt">Conditions, formation CQC, débouchés professionnels — tout ce qu'il faut savoir sur le permis C en Europe.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,#7c3aed,#8b5cf6)">M</div>
+                  <span>Marco R.</span>
+                </div>
+                <span>22 fév. · 8 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-2" data-cat="securite">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(16,185,129,.05))">🌧️</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">🛡️ Sécurité routière</div>
+              <h3 class="blog-card-title">Conduire sous la pluie et en conditions difficiles : les règles d'or</h3>
+              <p class="blog-card-excerpt">Distances de freinage, visibilité, aquaplaning — les bons réflexes pour conduire en sécurité par mauvais temps.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,var(--blue),var(--blue-bright))">T</div>
+                  <span>Thomas L.</span>
+                </div>
+                <span>18 fév. · 5 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card reveal delay-3" data-cat="legislation">
+            <div class="blog-card-image" style="background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(245,158,11,.05))">📱</div>
+            <div class="blog-card-body">
+              <div class="blog-card-category">⚖️ Législation</div>
+              <h3 class="blog-card-title">Téléphone au volant : les nouvelles sanctions 2024 dans 5 pays européens</h3>
+              <p class="blog-card-excerpt">France, Allemagne, Espagne, Italie, Belgique — comparatif des amendes et retraits de points en 2024.</p>
+              <div class="blog-card-footer">
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <div class="author-avatar" style="width:24px;height:24px;font-size:.65rem;background:linear-gradient(135deg,var(--green),var(--green-light))">A</div>
+                  <span>Amira B.</span>
+                </div>
+                <span>15 fév. · 4 min</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Load more -->
+        <div class="text-center" style="margin-top:3rem;">
+          <button class="btn btn-outline btn-lg" id="loadMoreBtn" onclick="loadMore()">Charger plus d'articles →</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="blog-sidebar">
+        <!-- Newsletter -->
+        <div style="padding:1.75rem;background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(37,99,235,.05));border:1px solid rgba(37,99,235,.2);border-radius:var(--radius-xl);margin-bottom:2rem;">
+          <div style="font-size:1.5rem;margin-bottom:.75rem">📬</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:.5rem">Newsletter DriveEU</h3>
+          <p style="font-size:.82rem;color:var(--grey-400);margin-bottom:1.25rem;">Nos meilleurs articles et actualités réglementaires chaque semaine.</p>
+          <input type="email" class="form-input" placeholder="votre@email.com" style="margin-bottom:.75rem;">
+          <button class="btn btn-primary" style="width:100%;justify-content:center;">S'abonner gratuitement</button>
+        </div>
+
+        <!-- Popular tags -->
+        <div style="padding:1.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-xl);margin-bottom:2rem;">
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:1rem;">🏷️ Sujets populaires</h3>
+          <div class="tag-cloud">
+            <span class="tag-pill">#PermisB</span>
+            <span class="tag-pill">#CodeRoute</span>
+            <span class="tag-pill">#LégalEU</span>
+            <span class="tag-pill">#ExamenBlanc</span>
+            <span class="tag-pill">#PermisRapide</span>
+            <span class="tag-pill">#Expatrié</span>
+            <span class="tag-pill">#PermisC</span>
+            <span class="tag-pill">#RGPD</span>
+            <span class="tag-pill">#Priorités</span>
+            <span class="tag-pill">#Signalisation</span>
+            <span class="tag-pill">#SécuritéRoutière</span>
+            <span class="tag-pill">#AutoÉcole</span>
+          </div>
+        </div>
+
+        <!-- Most read -->
+        <div style="padding:1.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-xl);">
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:1.25rem;">🔥 Les plus lus</h3>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <a href="#" style="display:flex;gap:.75rem;align-items:flex-start;">
+              <span style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:rgba(255,255,255,.15);min-width:28px;">01</span>
+              <div style="font-size:.82rem;font-weight:600;line-height:1.4;color:var(--grey-200)">Je sais conduire mais je n'ai pas de permis : que faire ?</div>
+            </a>
+            <a href="#" style="display:flex;gap:.75rem;align-items:flex-start;">
+              <span style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:rgba(255,255,255,.15);min-width:28px;">02</span>
+              <div style="font-size:.82rem;font-weight:600;line-height:1.4;color:var(--grey-200)">7 astuces pour réussir l'examen du code au 1er essai</div>
+            </a>
+            <a href="#" style="display:flex;gap:.75rem;align-items:flex-start;">
+              <span style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:rgba(255,255,255,.15);min-width:28px;">03</span>
+              <div style="font-size:.82rem;font-weight:600;line-height:1.4;color:var(--grey-200)">Dossier NEPH complet : tous les documents à préparer</div>
+            </a>
+            <a href="#" style="display:flex;gap:.75rem;align-items:flex-start;">
+              <span style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:rgba(255,255,255,.15);min-width:28px;">04</span>
+              <div style="font-size:.82rem;font-weight:600;line-height:1.4;color:var(--grey-200)">Expatrié : faut-il repasser son permis en changeant de pays UE ?</div>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div style="padding:3rem 2rem;background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(16,185,129,.08));border:1px solid rgba(37,99,235,.2);border-radius:var(--radius-xl);text-align:center;" class="reveal">
+      <h2 class="heading-2" style="margin-bottom:.75rem">Prêt à passer à l'action ?</h2>
+      <p class="body-lg text-muted" style="max-width:440px;margin:0 auto 2rem;">Commencez votre formation avec DriveEU et rejoignez 148 000 conducteurs légaux.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+        <a href="inscription.html" class="btn btn-primary btn-lg">🚀 Commencer gratuitement</a>
+        <a href="je-sais-conduire.html" class="btn-cta-hero" style="display:inline-flex;">🚗 Je sais conduire mais je n'ai pas de permis</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="types-permis.html" class="footer-bottom-link">Permis</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+function filterBlog(btn, cat) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#blogGrid .blog-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+function loadMore() {
+  const btn = document.getElementById('loadMoreBtn');
+  btn.textContent = '⏳ Chargement…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Plus d\'articles disponibles';
+    btn.disabled = true;
+    btn.style.opacity = '.5';
+  }, 1200);
+}
+</script>
+</body>
+</html>

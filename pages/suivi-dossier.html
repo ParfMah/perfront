@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Suivi de dossier — DriveEU</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .dossier-layout { display:grid; grid-template-columns:1fr 320px; gap:2rem; }
+    @media(max-width:900px){ .dossier-layout { grid-template-columns:1fr; } }
+
+    .tracker-step {
+      display:flex; align-items:flex-start; gap:1.25rem; position:relative; padding-bottom:2rem;
+    }
+    .tracker-step:last-child { padding-bottom:0; }
+    .tracker-left { display:flex; flex-direction:column; align-items:center; gap:0; flex-shrink:0; }
+    .tracker-dot {
+      width:44px; height:44px; border-radius:50%; display:flex; align-items:center;
+      justify-content:center; font-size:1.1rem; z-index:1; flex-shrink:0;
+      border:2px solid var(--glass-border); color:var(--grey-600);
+      transition:all .3s;
+    }
+    .tracker-dot.done    { background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 0 20px rgba(16,185,129,.3); }
+    .tracker-dot.active  { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; box-shadow:0 0 20px rgba(37,99,235,.35); animation:blink 2s infinite; }
+    .tracker-dot.pending { background:rgba(245,158,11,.2); border-color:rgba(245,158,11,.4); color:#fcd34d; }
+    .tracker-line {
+      width:2px; flex:1; min-height:40px; margin-top:4px;
+      background:var(--glass-border); transition:background .5s;
+    }
+    .tracker-line.done { background:linear-gradient(180deg,var(--green),rgba(16,185,129,.3)); }
+    .tracker-body { flex:1; padding-bottom:.5rem; }
+    .tracker-title { font-family:var(--font-display); font-weight:700; font-size:.95rem; margin-bottom:.3rem; }
+    .tracker-desc  { font-size:.82rem; color:var(--grey-400); line-height:1.6; margin-bottom:.625rem; }
+    .tracker-date  { font-size:.72rem; color:var(--grey-600); }
+    .tracker-action { margin-top:.75rem; }
+
+    .doc-card {
+      display:flex; align-items:center; gap:.875rem; padding:1rem 1.25rem;
+      background:var(--glass-bg); border:1px solid var(--glass-border);
+      border-radius:var(--radius-md); margin-bottom:.5rem; transition:all .15s;
+    }
+    .doc-card:hover { border-color:rgba(37,99,235,.25); background:rgba(37,99,235,.05); }
+    .doc-icon { width:40px; height:40px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .doc-status { margin-left:auto; flex-shrink:0; }
+
+    .upload-zone {
+      border:2px dashed var(--glass-border); border-radius:var(--radius-xl);
+      padding:2rem; text-align:center; cursor:pointer; transition:all .2s;
+    }
+    .upload-zone:hover { border-color:var(--blue-bright); background:rgba(37,99,235,.05); }
+    .upload-zone.dragover { border-color:var(--blue-bright); background:rgba(37,99,235,.1); }
+
+    .neph-display {
+      padding:1.5rem; background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(16,185,129,.05));
+      border:1px solid rgba(16,185,129,.25); border-radius:var(--radius-xl); text-align:center;
+    }
+    .neph-code { font-family:monospace; font-size:1.5rem; font-weight:800; letter-spacing:.15em; color:var(--white); margin:.5rem 0; }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link">← Mon espace</a>
+      <a href="reservation.html" class="nav-link">Réservation</a>
+      <a href="suivi-dossier.html" class="nav-link active">Mon dossier</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="dashboard.html" class="btn btn-outline btn-sm hide-mobile">Mon espace</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="dashboard.html" class="nav-mobile-link">🏠 Mon espace</a>
+    <a href="reservation.html" class="nav-mobile-link">📅 Réservation</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="dashboard.html" class="btn btn-outline" style="width:100%;justify-content:center">Mon espace</a>
+    </div>
+  </div>
+</div>
+
+<main style="padding-top:var(--nav-height);">
+<section style="padding-block:3rem 2rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:.5rem;">
+      <h1 class="heading-1">Mon dossier <span class="text-gradient">permis B</span></h1>
+      <div class="badge badge-green" style="font-size:.8rem;padding:.4rem 1rem;">✅ Dossier validé</div>
+    </div>
+    <p class="body-md text-muted" style="margin-bottom:2rem;">Référence dossier : <strong style="color:var(--white);font-family:monospace">DRIVEEU-2026-FR-48291</strong> · Suivi en temps réel</p>
+
+    <!-- Global progress -->
+    <div style="padding:1.75rem;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--glass-border);border-radius:var(--radius-xl);margin-bottom:2.5rem;">
+      <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem;">
+        <span style="font-family:var(--font-display);font-weight:700;">Avancement global du dossier</span>
+        <span style="color:var(--blue-soft);font-weight:700;">75%</span>
+      </div>
+      <div class="progress-track" style="height:10px;margin-bottom:1rem;">
+        <div class="progress-fill" data-progress="75" style="width:75%"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.875rem;text-align:center;flex-wrap:wrap;">
+        <div><div style="font-size:1.1rem;margin-bottom:.3rem">✅</div><div style="font-size:.72rem;color:var(--grey-400)">Documents</div></div>
+        <div><div style="font-size:1.1rem;margin-bottom:.3rem">✅</div><div style="font-size:.72rem;color:var(--grey-400)">NEPH créé</div></div>
+        <div><div style="font-size:1.1rem;margin-bottom:.3rem">✅</div><div style="font-size:.72rem;color:var(--grey-400)">Examen réservé</div></div>
+        <div><div style="font-size:1.1rem;margin-bottom:.3rem">⏳</div><div style="font-size:.72rem;color:var(--grey-400)">Permis obtenu</div></div>
+      </div>
+    </div>
+
+    <div class="dossier-layout">
+      <!-- Tracker -->
+      <div>
+        <h2 class="heading-2" style="margin-bottom:2rem;">Étapes du dossier</h2>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot done">✓</div><div class="tracker-line done"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title">📋 Constitution du dossier</div>
+            <div class="tracker-desc">Tous vos documents ont été vérifiés et validés par notre équipe. Pièce d'identité, justificatif de domicile, photo conforme aux normes.</div>
+            <div class="tracker-date">✅ Validé le 14 mai 2026</div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot done">✓</div><div class="tracker-line done"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title">🔢 Création du numéro NEPH</div>
+            <div class="tracker-desc">Votre Numéro d'Enregistrement Préfectoral Harmonisé a été créé et enregistré auprès de l'ANTS (Agence Nationale des Titres Sécurisés).</div>
+            <div class="tracker-date">✅ Créé le 15 mai 2026</div>
+            <div class="neph-display" style="margin-top:1rem;">
+              <div style="font-size:.72rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.08em">Votre numéro NEPH</div>
+              <div class="neph-code">261 847 392 FR</div>
+              <button onclick="copyNEPH()" class="btn btn-outline btn-sm" style="margin-top:.5rem;">📋 Copier</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot done">✓</div><div class="tracker-line done"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title">📅 Inscription à l'examen du code</div>
+            <div class="tracker-desc">Votre inscription à l'Épreuve Théorique Générale (ETG) a été enregistrée auprès du centre agréé. Votre convocation sera envoyée 5 jours avant.</div>
+            <div class="tracker-date">✅ Inscrit le 16 mai 2026</div>
+            <div style="margin-top:.875rem;padding:.875rem 1rem;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);border-radius:var(--radius-md);font-size:.82rem;">
+              📅 <strong>Examen prévu :</strong> Vendredi 12 juin 2026 à 9h00<br>
+              📍 <strong>Lieu :</strong> Centre Paris 11e — 142 Bd Voltaire
+            </div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot active">→</div><div class="tracker-line"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title">🎓 Formation &amp; préparation</div>
+            <div class="tracker-desc">Votre formation est en cours. Continuez vos révisions sur la plateforme et entraînez-vous avec le simulateur d'examen. Objectif : ≥ 35/40.</div>
+            <div class="tracker-date">⏳ En cours · Examen dans 18 jours</div>
+            <div class="tracker-action">
+              <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+                <a href="formation-code.html" class="btn btn-primary btn-sm">📚 Continuer la formation</a>
+                <a href="simulateur.html" class="btn btn-outline btn-sm">🎮 Simulateur</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot pending">4</div><div class="tracker-line"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title">📝 Passage de l'examen du code</div>
+            <div class="tracker-desc">Le jour J, présentez-vous avec votre pièce d'identité et votre convocation. L'examen dure 40 minutes (40 questions, score minimum 35/40).</div>
+            <div class="tracker-date">⏳ Prévu le 12 juin 2026</div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot" style="opacity:.4;">5</div><div class="tracker-line"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title" style="opacity:.5;">🚗 Formation pratique</div>
+            <div class="tracker-desc" style="opacity:.5;">Après l'obtention du code, mise en relation avec votre auto-école partenaire pour les heures de conduite obligatoires.</div>
+            <div class="tracker-date" style="opacity:.4;">À venir après le code</div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot" style="opacity:.4;">6</div><div class="tracker-line"></div></div>
+          <div class="tracker-body">
+            <div class="tracker-title" style="opacity:.5;">🏁 Examen pratique</div>
+            <div class="tracker-desc" style="opacity:.5;">Passage de l'épreuve de conduite (environ 35 minutes). Évaluation sur 29 compétences officielles.</div>
+            <div class="tracker-date" style="opacity:.4;">À venir</div>
+          </div>
+        </div>
+
+        <div class="tracker-step">
+          <div class="tracker-left"><div class="tracker-dot" style="opacity:.4;border-color:rgba(16,185,129,.3);color:rgba(16,185,129,.4);">🏆</div></div>
+          <div class="tracker-body">
+            <div class="tracker-title" style="opacity:.5;">🎉 Réception du permis de conduire</div>
+            <div class="tracker-desc" style="opacity:.5;">Votre permis de conduire officiel vous sera remis ou envoyé à votre domicile. Valable dans 27 pays de l'UE.</div>
+            <div class="tracker-date" style="opacity:.4;">Objectif : juillet 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+        <!-- Documents -->
+        <div style="padding:1.75rem;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--glass-border);border-radius:var(--radius-xl);">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:1.25rem;">📄 Mes documents</div>
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(16,185,129,.15)">🪪</div>
+            <div><div style="font-weight:600;font-size:.85rem">Pièce d'identité</div><div style="font-size:.72rem;color:var(--grey-400)">CNI — Validée</div></div>
+            <div class="doc-status"><span class="badge badge-green" style="font-size:.65rem">✓</span></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(16,185,129,.15)">🏠</div>
+            <div><div style="font-weight:600;font-size:.85rem">Justificatif de domicile</div><div style="font-size:.72rem;color:var(--grey-400)">Facture EDF — Validé</div></div>
+            <div class="doc-status"><span class="badge badge-green" style="font-size:.65rem">✓</span></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(16,185,129,.15)">📸</div>
+            <div><div style="font-weight:600;font-size:.85rem">Photo d'identité</div><div style="font-size:.72rem;color:var(--grey-400)">Format conforme — Validée</div></div>
+            <div class="doc-status"><span class="badge badge-green" style="font-size:.65rem">✓</span></div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(37,99,235,.15)">📋</div>
+            <div><div style="font-weight:600;font-size:.85rem">Convocation examen</div><div style="font-size:.72rem;color:var(--grey-400)">Envoyée le 7 juin</div></div>
+            <div class="doc-status"><span class="badge badge-blue" style="font-size:.65rem">PDF</span></div>
+          </div>
+
+          <!-- Upload zone -->
+          <div class="upload-zone" style="margin-top:1rem;" onclick="document.getElementById('fileInput').click()" ondragover="this.classList.add('dragover');event.preventDefault();" ondragleave="this.classList.remove('dragover');" ondrop="this.classList.remove('dragover');event.preventDefault();">
+            <input type="file" id="fileInput" style="display:none" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleUpload(this)">
+            <div style="font-size:1.5rem;margin-bottom:.5rem">📤</div>
+            <div style="font-weight:600;font-size:.85rem;margin-bottom:.25rem">Ajouter un document</div>
+            <div style="font-size:.75rem;color:var(--grey-400)">PDF, JPG, PNG · Max 5 Mo</div>
+          </div>
+        </div>
+
+        <!-- Contact conseiller -->
+        <div style="padding:1.75rem;background:linear-gradient(145deg,rgba(37,99,235,.12),rgba(37,99,235,.05));border:1px solid rgba(37,99,235,.2);border-radius:var(--radius-xl);">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:1rem;">👤 Votre conseiller</div>
+          <div style="display:flex;align-items:center;gap:.875rem;margin-bottom:1rem;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-light));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0;">A</div>
+            <div>
+              <div style="font-weight:600;font-size:.9rem">Amira Benali</div>
+              <div style="font-size:.75rem;color:var(--grey-400)">Conseillère dédiée 🇫🇷</div>
+              <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:var(--green-light);margin-top:.2rem;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green-light);display:inline-block;"></span>En ligne</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:.625rem;flex-wrap:wrap;">
+            <a href="support.html" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;min-width:100px;">💬 Chat</a>
+            <a href="mailto:amira.b@driveeu.eu" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;min-width:100px;">📧 Email</a>
+          </div>
+        </div>
+
+        <!-- Timeline summary -->
+        <div style="padding:1.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-xl);">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:1rem;">📅 Dates clés</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;font-size:.82rem;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">Dossier créé</span><span style="font-weight:600">12 mai 2026</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">NEPH créé</span><span style="font-weight:600;color:var(--green-light)">15 mai ✓</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">Examen code</span><span style="font-weight:600;color:var(--blue-soft)">12 juin 2026</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">Objectif permis</span><span style="font-weight:600;color:var(--grey-400)">Juillet 2026</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--navy-mid);border-top:1px solid var(--glass-border);padding:2rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <div style="font-size:.78rem;color:var(--grey-400)">© 2024 DriveEU SAS · <a href="politique-confidentialite.html" style="color:var(--grey-400)">Confidentialité</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+function copyNEPH() {
+  navigator.clipboard?.writeText('261847392FR').then(() => window.DriveEUToast?.show('Numéro NEPH copié !','success'));
+}
+function handleUpload(input) {
+  const files = [...input.files];
+  if (files.length) window.DriveEUToast?.show(`${files.length} document(s) uploadé(s) avec succès ✅`,'success');
+}
+</script>
+</body>
+</html>

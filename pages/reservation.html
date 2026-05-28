@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Réservation — DriveEU</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .res-layout { display:grid; grid-template-columns:1fr 360px; gap:2rem; }
+    @media(max-width:900px){ .res-layout { grid-template-columns:1fr; } }
+
+    .booking-type-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; margin-bottom:2rem; }
+    .booking-type-card {
+      padding:1.5rem; border-radius:var(--radius-xl); border:2px solid var(--glass-border);
+      cursor:pointer; transition:all var(--dur-mid) var(--ease); text-align:center;
+      background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    }
+    .booking-type-card:hover { border-color:rgba(37,99,235,.4); transform:translateY(-3px); }
+    .booking-type-card.selected { border-color:var(--blue-bright); background:rgba(37,99,235,.12); box-shadow:0 0 0 3px rgba(37,99,235,.2); }
+    .booking-type-icon { font-size:2.2rem; margin-bottom:.75rem; }
+
+    /* Calendar */
+    .cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }
+    .cal-nav { width:36px; height:36px; border-radius:var(--radius-sm); background:var(--glass-bg); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .15s; }
+    .cal-nav:hover { background:var(--glass-bg-mid); }
+    .cal-month { font-family:var(--font-display); font-weight:700; font-size:1rem; }
+    .full-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; }
+    .full-cal-header { text-align:center; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--grey-600); padding:.5rem 0; }
+    .full-cal-day {
+      aspect-ratio:1; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center;
+      font-size:.82rem; cursor:pointer; transition:all .15s; border:1.5px solid transparent;
+      position:relative;
+    }
+    .full-cal-day:hover:not(.disabled):not(.other-month) { background:var(--glass-bg-mid); border-color:rgba(37,99,235,.3); }
+    .full-cal-day.today { font-weight:700; color:var(--blue-soft); }
+    .full-cal-day.selected { background:var(--blue-bright); color:#fff; font-weight:700; border-radius:50%; border-color:var(--blue-bright); }
+    .full-cal-day.has-slots::after { content:''; position:absolute; bottom:3px; left:50%; transform:translateX(-50%); width:4px; height:4px; border-radius:50%; background:var(--green-light); }
+    .full-cal-day.disabled { opacity:.25; cursor:not-allowed; }
+    .full-cal-day.other-month { opacity:.2; cursor:not-allowed; }
+    .full-cal-day.exam-booked { background:rgba(239,68,68,.2); border-color:rgba(239,68,68,.4); color:#fca5a5; }
+
+    /* Time slots */
+    .slots-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:.5rem; }
+    .slot {
+      padding:.6rem; text-align:center; border-radius:var(--radius-md);
+      border:1.5px solid var(--glass-border); font-size:.82rem; font-weight:600;
+      cursor:pointer; transition:all .15s;
+    }
+    .slot:hover { border-color:var(--blue-bright); background:rgba(37,99,235,.1); }
+    .slot.selected { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; }
+    .slot.taken { opacity:.3; cursor:not-allowed; text-decoration:line-through; }
+    .slot.fast { border-color:rgba(16,185,129,.4); color:var(--green-light); }
+
+    /* Summary card */
+    .summary-card { padding:1.75rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-xl); position:sticky; top:6rem; }
+    .summary-line { display:flex; justify-content:space-between; padding:.625rem 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:.85rem; }
+    .summary-line:last-of-type { border-bottom:none; }
+    .summary-total { display:flex; justify-content:space-between; padding:.875rem 0; font-family:var(--font-display); font-weight:700; font-size:1rem; border-top:1px solid var(--glass-border); margin-top:.5rem; }
+
+    .step-wizard { display:flex; align-items:center; gap:.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .wiz-step { display:flex; align-items:center; gap:.5rem; font-size:.82rem; font-weight:600; color:var(--grey-600); }
+    .wiz-step.active { color:var(--white); }
+    .wiz-step.done { color:var(--green-light); }
+    .wiz-dot { width:26px; height:26px; border-radius:50%; border:2px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:.7rem; flex-shrink:0; transition:all .3s; }
+    .wiz-step.active .wiz-dot { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; }
+    .wiz-step.done .wiz-dot  { background:var(--green); border-color:var(--green); color:#fff; }
+    .wiz-sep { width:2rem; height:2px; background:var(--glass-border); flex-shrink:0; }
+    .wiz-sep.done { background:var(--green); }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link">← Mon espace</a>
+      <a href="formation-code.html" class="nav-link">Code</a>
+      <a href="simulateur.html" class="nav-link">Simulateur</a>
+      <a href="reservation.html" class="nav-link active">Réservation</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="dashboard.html" class="btn btn-outline btn-sm hide-mobile">Mon espace</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="dashboard.html" class="nav-mobile-link">🏠 Mon espace</a>
+    <a href="formation-code.html" class="nav-mobile-link">📚 Code</a>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="dashboard.html" class="btn btn-outline" style="width:100%;justify-content:center">Mon espace</a>
+    </div>
+  </div>
+</div>
+
+<main style="padding-top:var(--nav-height);">
+<section style="padding-block:3rem 2rem;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(37,99,235,.12),transparent 70%);pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1rem;"><span class="dot"></span> Disponibilités en temps réel</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:.75rem;">Réservez votre <span class="text-gradient">session</span></h1>
+    <p class="body-lg text-muted reveal delay-2" style="max-width:500px;margin:0 auto;">Examen officiel, cours pratique ou session coaching — réservez en quelques clics.</p>
+  </div>
+</section>
+
+<section style="padding-bottom:5rem;">
+  <div class="container">
+
+    <!-- Wizard -->
+    <div class="step-wizard reveal" id="wizard">
+      <div class="wiz-step done" id="wiz1"><div class="wiz-dot">✓</div><span>Type</span></div>
+      <div class="wiz-sep done"></div>
+      <div class="wiz-step active" id="wiz2"><div class="wiz-dot">2</div><span>Date &amp; heure</span></div>
+      <div class="wiz-sep" id="wizSep2"></div>
+      <div class="wiz-step" id="wiz3"><div class="wiz-dot">3</div><span>Confirmer</span></div>
+    </div>
+
+    <!-- Type selection -->
+    <div id="stepType">
+      <h2 class="heading-2" style="margin-bottom:1.5rem;">Que souhaitez-vous réserver ?</h2>
+      <div class="booking-type-grid">
+        <div class="booking-type-card selected" data-type="exam-code" onclick="selectType(this)">
+          <div class="booking-type-icon">📝</div>
+          <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">Examen du code</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Épreuve théorique officielle</div>
+          <div class="badge badge-green" style="margin-top:.75rem;display:inline-flex;">Disponible</div>
+        </div>
+        <div class="booking-type-card" data-type="exam-pratique" onclick="selectType(this)">
+          <div class="booking-type-icon">🚗</div>
+          <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">Examen pratique</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Épreuve de conduite</div>
+          <div class="badge badge-blue" style="margin-top:.75rem;display:inline-flex;">3 créneaux</div>
+        </div>
+        <div class="booking-type-card" data-type="cours" onclick="selectType(this)">
+          <div class="booking-type-icon">🎓</div>
+          <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">Heure de conduite</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Auto-école partenaire</div>
+          <div class="badge badge-green" style="margin-top:.75rem;display:inline-flex;">Disponible</div>
+        </div>
+        <div class="booking-type-card" data-type="coaching" onclick="selectType(this)">
+          <div class="booking-type-icon">🎯</div>
+          <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">Session coaching</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Visio avec votre coach</div>
+          <div class="badge badge-blue" style="margin-top:.75rem;display:inline-flex;">Premium+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-layout">
+      <!-- Calendar + slots -->
+      <div>
+        <div style="padding:2rem;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--glass-border);border-radius:var(--radius-xl);margin-bottom:1.5rem;">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="changeMonth(-1)">←</button>
+            <div class="cal-month" id="calMonth">Juin 2026</div>
+            <button class="cal-nav" onclick="changeMonth(1)">→</button>
+          </div>
+          <div class="full-cal-grid" id="calGrid"></div>
+        </div>
+
+        <!-- Time slots -->
+        <div style="padding:2rem;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--glass-border);border-radius:var(--radius-xl);margin-bottom:1.5rem;" id="slotsSection">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem;">
+            <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem">Créneaux disponibles — <span id="selectedDateLabel" style="color:var(--blue-soft)">Sélectionnez une date</span></div>
+            <div style="display:flex;gap:.5rem;font-size:.72rem;flex-wrap:wrap;">
+              <span style="color:var(--green-light)">● Disponible</span>
+              <span style="color:var(--grey-600)">● Pris</span>
+              <span style="color:var(--green-light);border:1px solid rgba(16,185,129,.3);padding:.1rem .4rem;border-radius:4px;">⚡ Express</span>
+            </div>
+          </div>
+          <div class="slots-grid" id="slotsGrid">
+            <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--grey-400);font-size:.85rem;">
+              👆 Sélectionnez une date pour voir les créneaux disponibles
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div style="padding:1.75rem;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--glass-border);border-radius:var(--radius-xl);">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:1.25rem">📍 Lieu</div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label">Département / Ville</label>
+            <input type="text" class="form-input" placeholder="Paris, Lyon, Marseille…" id="locationInput">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.625rem;" id="centerList">
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem 1rem;background:rgba(37,99,235,.08);border:1.5px solid rgba(37,99,235,.3);border-radius:var(--radius-md);cursor:pointer;">
+              <span style="font-size:1.1rem">📍</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:.88rem">Centre Paris 11e — Voltaire</div><div style="font-size:.75rem;color:var(--grey-400)">142 Bd Voltaire, 75011 Paris · 0.8 km</div></div>
+              <div class="badge badge-blue">Sélectionné</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem 1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);cursor:pointer;" onclick="selectCenter(this)">
+              <span style="font-size:1.1rem">📍</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:.88rem">Centre Paris 20e — Nation</div><div style="font-size:.75rem;color:var(--grey-400)">85 Cours de Vincennes, 75020 Paris · 2.4 km</div></div>
+              <div class="badge badge-white">Disponible</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem 1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);cursor:pointer;" onclick="selectCenter(this)">
+              <span style="font-size:1.1rem">📍</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:.88rem">Centre Paris 13e — Italie</div><div style="font-size:.75rem;color:var(--grey-400)">35 Av. d'Italie, 75013 Paris · 3.1 km</div></div>
+              <div class="badge badge-white">Disponible</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div>
+        <div class="summary-card">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:1.5rem;">📋 Récapitulatif</div>
+          <div class="summary-line"><span style="color:var(--grey-400)">Type</span><span id="sumType" style="font-weight:600">Examen du code</span></div>
+          <div class="summary-line"><span style="color:var(--grey-400)">Date</span><span id="sumDate" style="font-weight:600">—</span></div>
+          <div class="summary-line"><span style="color:var(--grey-400)">Heure</span><span id="sumTime" style="font-weight:600">—</span></div>
+          <div class="summary-line"><span style="color:var(--grey-400)">Lieu</span><span id="sumLoc" style="font-weight:600;font-size:.82rem;text-align:right;max-width:160px">Centre Paris 11e</span></div>
+          <div class="summary-line"><span style="color:var(--grey-400)">Candidat</span><span style="font-weight:600">Marie Dupont</span></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="sumPrice" style="color:var(--green-light)">Inclus Premium</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1rem;" id="bookBtn" onclick="confirmBooking()" disabled>
+            Confirmer la réservation →
+          </button>
+          <div style="text-align:center;font-size:.72rem;color:var(--grey-600);margin-top:.75rem;">Annulation gratuite jusqu'à 48h avant</div>
+
+          <!-- Already booked -->
+          <div style="margin-top:1.5rem;padding:1.25rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-md);">
+            <div style="font-weight:700;font-size:.85rem;margin-bottom:.5rem;color:var(--green-light)">✅ Réservation en cours</div>
+            <div style="font-size:.78rem;color:var(--grey-400);line-height:1.6;">Examen du code<br>📅 12 juin 2026 · 9h00<br>📍 Centre Paris 11e</div>
+            <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:.875rem;" onclick="cancelBooking()">Annuler cette réservation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--navy-mid);border-top:1px solid var(--glass-border);padding:2rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <div style="font-size:.78rem;color:var(--grey-400)">© 2024 DriveEU SAS · <a href="politique-confidentialite.html" style="color:var(--grey-400)">Confidentialité</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DAYS   = ['L','M','M','J','V','S','D'];
+let viewYear = 2026, viewMonth = 5; // June
+let selectedDate = null, selectedSlot = null;
+
+function buildCal() {
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  DAYS.forEach(d => { const h=document.createElement('div'); h.className='full-cal-header'; h.textContent=d; grid.appendChild(h); });
+  const first = new Date(viewYear, viewMonth, 1).getDay();
+  const offset = (first === 0) ? 6 : first - 1;
+  const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
+  const today = new Date();
+  for (let i=0; i<offset; i++) { const d=document.createElement('div'); d.className='full-cal-day other-month'; grid.appendChild(d); }
+  for (let d=1; d<=daysInMonth; d++) {
+    const div = document.createElement('div');
+    const date = new Date(viewYear, viewMonth, d);
+    div.className = 'full-cal-day';
+    div.textContent = d;
+    const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isSun = date.getDay() === 0;
+    if (isPast || isSun) { div.classList.add('disabled'); }
+    else {
+      if (d === today.getDate() && viewMonth === today.getMonth() && viewYear === today.getFullYear()) div.classList.add('today');
+      if ([3,5,8,10,12,15,17,19,22].includes(d)) div.classList.add('has-slots');
+      if (d === 12 && viewMonth === 5) div.classList.add('exam-booked');
+      div.onclick = () => selectDay(d, div);
+    }
+    grid.appendChild(div);
+  }
+  document.getElementById('calMonth').textContent = `${MONTHS[viewMonth]} ${viewYear}`;
+}
+
+function changeMonth(dir) {
+  viewMonth += dir;
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  if (viewMonth < 0)  { viewMonth = 11; viewYear--; }
+  buildCal();
+}
+
+function selectDay(d, el) {
+  document.querySelectorAll('.full-cal-day').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDate = `${d} ${MONTHS[viewMonth]} ${viewYear}`;
+  document.getElementById('selectedDateLabel').textContent = selectedDate;
+  document.getElementById('sumDate').textContent = selectedDate;
+  renderSlots(d);
+}
+
+function renderSlots(d) {
+  const grid = document.getElementById('slotsGrid');
+  grid.innerHTML = '';
+  const allSlots = ['8h00','8h30','9h00','9h30','10h00','10h30','11h00','11h30','13h00','13h30','14h00','14h30','15h00','15h30','16h00'];
+  const takenIdx = [2,5,8,11];
+  const fastIdx  = [0,1];
+  allSlots.forEach((s,i) => {
+    const div = document.createElement('div');
+    div.className = 'slot';
+    div.textContent = s;
+    if (takenIdx.includes(i)) { div.classList.add('taken'); div.title='Complet'; }
+    else if (fastIdx.includes(i)) div.classList.add('fast');
+    if (!div.classList.contains('taken')) {
+      div.onclick = () => {
+        document.querySelectorAll('.slot:not(.taken)').forEach(sl => sl.classList.remove('selected'));
+        div.classList.add('selected');
+        selectedSlot = s;
+        document.getElementById('sumTime').textContent = s;
+        document.getElementById('bookBtn').disabled = false;
+      };
+    }
+    grid.appendChild(div);
+  });
+}
+
+function selectType(el) {
+  document.querySelectorAll('.booking-type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const types = { 'exam-code':'Examen du code','exam-pratique':'Examen pratique','cours':'Heure de conduite','coaching':'Session coaching' };
+  document.getElementById('sumType').textContent = types[el.dataset.type] || el.dataset.type;
+}
+
+function selectCenter(row) {
+  document.querySelectorAll('#centerList > div').forEach(r => {
+    r.style.background = 'var(--glass-bg)';
+    r.style.borderColor = 'var(--glass-border)';
+    r.style.borderWidth = '1px';
+    r.querySelector('.badge').className = 'badge badge-white';
+    r.querySelector('.badge').textContent = 'Disponible';
+  });
+  row.style.background = 'rgba(37,99,235,.08)';
+  row.style.borderColor = 'rgba(37,99,235,.3)';
+  row.style.borderWidth = '1.5px';
+  const badge = row.querySelector('.badge');
+  badge.className = 'badge badge-blue'; badge.textContent = 'Sélectionné';
+  document.getElementById('sumLoc').textContent = row.querySelector('.font-weight-600, [style*="font-weight:600"]')?.textContent || 'Centre sélectionné';
+}
+
+function confirmBooking() {
+  if (!selectedDate || !selectedSlot) return;
+  const btn = document.getElementById('bookBtn');
+  btn.textContent = '⏳ Confirmation…'; btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✅ Réservé !'; btn.style.background = 'var(--green)';
+    window.DriveEUToast?.show(`Réservation confirmée — ${selectedDate} à ${selectedSlot} 📅`, 'success');
+    setTimeout(() => window.location.href = 'suivi-dossier.html', 2000);
+  }, 1500);
+}
+
+function cancelBooking() {
+  if (confirm('Annuler la réservation du 12 juin 2026 à 9h00 ?')) {
+    window.DriveEUToast?.show('Réservation annulée. Aucun frais appliqué.', 'info');
+  }
+}
+
+buildCal();
+</script>
+</body>
+</html>

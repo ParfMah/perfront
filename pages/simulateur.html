@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulateur d'examen code de la route gratuit — 40 questions dans les conditions réelles. Entraînez-vous avec DriveEU avant votre examen officiel.">
+  <title>Simulateur d'examen code de la route — DriveEU</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/simulateur.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* ── Simulator UI ── */
+    #simStart, #simActive, #simResult { display:none; }
+    #simStart.visible, #simActive.visible, #simResult.visible { display:block; }
+
+    .sim-wrapper {
+      max-width: 780px;
+      margin-inline: auto;
+      padding-inline: var(--sp-4);
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--glass-bg-mid);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-timer {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .sim-timer.warning { color: #f59e0b; }
+    .sim-timer.danger  { color: #ef4444; animation: blink 1s infinite; }
+
+    .sim-progress-bar {
+      flex: 1;
+      max-width: 260px;
+    }
+
+    .q-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-number {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--blue-glow);
+      margin-bottom: 1rem;
+    }
+
+    .q-image-placeholder {
+      width: 100%;
+      aspect-ratio: 16/7;
+      background: linear-gradient(135deg, rgba(37,99,235,.2), rgba(37,99,235,.05));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+    }
+
+    .q-options { display: flex; flex-direction: column; gap: .6rem; }
+
+    .q-option {
+      display: flex;
+      align-items: center;
+      gap: .875rem;
+      padding: .875rem 1.125rem;
+      background: rgba(255,255,255,.05);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all .15s var(--ease);
+      user-select: none;
+      -webkit-user-select: none;
+      font-size: .92rem;
+    }
+    .q-option:hover:not(.revealed) { border-color: var(--blue-bright); background: rgba(37,99,235,.1); }
+    .q-option.selected { border-color: var(--blue-bright); background: rgba(37,99,235,.12); }
+    .q-option.correct  { border-color: var(--green); background: rgba(16,185,129,.12); }
+    .q-option.wrong    { border-color: #ef4444; background: rgba(239,68,68,.1); }
+    .q-option.revealed-correct { border-color: var(--green); background: rgba(16,185,129,.08); opacity:.6; }
+
+    .q-letter {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .8rem;
+      flex-shrink: 0;
+      transition: all .15s;
+    }
+    .q-option.selected .q-letter  { background: var(--blue-bright); border-color: var(--blue-bright); color:#fff; }
+    .q-option.correct .q-letter   { background: var(--green); border-color: var(--green); color:#fff; }
+    .q-option.wrong .q-letter     { background: #ef4444; border-color: #ef4444; color:#fff; }
+
+    .q-explanation {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: .85rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .q-explanation.correct { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.25); color: var(--green-light); }
+    .q-explanation.wrong   { background: rgba(239,68,68,.1);   border: 1px solid rgba(239,68,68,.25);   color: #fca5a5; }
+
+    .sim-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Question dots */
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.5rem;
+    }
+    .q-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--grey-400);
+    }
+    .q-dot.current  { border-color: var(--blue-bright); background: var(--blue-bright); color:#fff; }
+    .q-dot.answered { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: var(--white); }
+    .q-dot.correct  { border-color: var(--green); background: rgba(16,185,129,.2); color: var(--green-light); }
+    .q-dot.wrong    { border-color: #ef4444; background: rgba(239,68,68,.2); color: #fca5a5; }
+
+    /* Result card */
+    .result-score {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+    .result-pass { color: var(--green-light); }
+    .result-fail { color: #f87171; }
+
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    @media(max-width:480px){ .result-breakdown { grid-template-columns: 1fr; } }
+
+    .result-item {
+      padding: 1.25rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    /* Mode cards */
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+    .mode-card {
+      padding: 1.75rem;
+      background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+      transition: all var(--dur-mid) var(--ease);
+      text-align: center;
+    }
+    .mode-card:hover, .mode-card.selected { border-color: var(--blue-bright); background: rgba(37,99,235,.1); }
+    .mode-card.selected { box-shadow: 0 0 0 3px rgba(37,99,235,.25); }
+    .mode-icon { font-size: 2.5rem; margin-bottom: .875rem; }
+
+    /* History rows */
+    .history-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .875rem 1.25rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      margin-bottom: .5rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Permis</a>
+      <a href="formation-code.html" class="nav-link">Code</a>
+      <a href="simulateur.html" class="nav-link active">Simulateur</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main style="padding-top: var(--nav-height);">
+
+<!-- PAGE INTRO -->
+<section style="padding-block:4rem 2rem;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(37,99,235,.15),transparent 70%);pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Gratuit &amp; sans inscription</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Simulateur <span class="text-gradient">d'examen</span></h1>
+    <p class="body-lg text-muted reveal delay-2" style="max-width:540px;margin:0 auto 2rem;">
+      40 questions dans les conditions réelles de l'ETG. Minuterie, analyse détaillée, 
+      corrections expliquées. Identique à l'examen officiel.
+    </p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;" class="reveal delay-3">
+      <span class="feature-pill">🎯 40 questions</span>
+      <span class="feature-pill">⏱️ 40 minutes</span>
+      <span class="feature-pill">✅ Corrections expliquées</span>
+      <span class="feature-pill">📊 Analyse détaillée</span>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section style="padding-bottom:5rem;">
+  <div class="sim-wrapper">
+
+    <!-- ═══ START SCREEN ═══ -->
+    <div id="simStart" class="visible">
+      <div style="padding:2.5rem;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--glass-border);border-radius:var(--radius-xl);margin-bottom:2rem;">
+        <h2 class="heading-2" style="margin-bottom:.5rem;">Choisissez votre mode</h2>
+        <p class="body-sm text-muted" style="margin-bottom:2rem;">Sélectionnez le type de simulation pour commencer.</p>
+        <div class="mode-grid" id="modeGrid">
+          <div class="mode-card selected" data-mode="exam" onclick="selectMode(this)">
+            <div class="mode-icon">🎯</div>
+            <div style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">Examen blanc</div>
+            <div style="font-size:.8rem;color:var(--grey-400)">40 questions · 40 min · Toutes thématiques</div>
+          </div>
+          <div class="mode-card" data-mode="theme" onclick="selectMode(this)">
+            <div class="mode-icon">📚</div>
+            <div style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">Par thème</div>
+            <div style="font-size:.8rem;color:var(--grey-400)">20 questions · 1 thème au choix</div>
+          </div>
+          <div class="mode-card" data-mode="quick" onclick="selectMode(this)">
+            <div class="mode-icon">⚡</div>
+            <div style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">Entraînement rapide</div>
+            <div style="font-size:.8rem;color:var(--grey-400)">10 questions · Sans minuterie</div>
+          </div>
+          <div class="mode-card" data-mode="weak" onclick="selectMode(this)">
+            <div class="mode-icon">🧠</div>
+            <div style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">Mes points faibles</div>
+            <div style="font-size:.8rem;color:var(--grey-400)">IA · Questions ratées précédemment</div>
+          </div>
+        </div>
+
+        <div id="themeSelector" style="display:none;margin-bottom:1.5rem;">
+          <select class="form-select" id="themeSelect" style="width:100%;max-width:400px;">
+            <option value="sig">🚦 Signalisation</option>
+            <option value="pri">⚠️ Priorités</option>
+            <option value="vit">⚡ Vitesse &amp; distances</option>
+            <option value="alc">🍺 Alcool &amp; stupéfiants</option>
+            <option value="sec">🚨 Premiers secours</option>
+            <option value="mec">🔧 Mécanique</option>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" onclick="startSim()" id="startBtn">
+            🚀 Commencer l'examen
+          </button>
+          <span style="font-size:.82rem;color:var(--grey-400)">Aucune inscription requise</span>
+        </div>
+      </div>
+
+      <!-- Past sessions -->
+      <div style="margin-bottom:2rem;">
+        <h3 class="heading-3" style="margin-bottom:1rem;">📈 Vos dernières sessions</h3>
+        <div class="history-row">
+          <span style="font-size:1.1rem">🏆</span>
+          <div style="flex:1"><div style="font-weight:600;font-size:.88rem">Examen blanc</div><div style="font-size:.75rem;color:var(--grey-400)">Il y a 2 jours</div></div>
+          <div style="font-family:var(--font-display);font-weight:800;color:var(--green-light)">38/40</div>
+          <div class="badge badge-green">Reçu ✓</div>
+        </div>
+        <div class="history-row">
+          <span style="font-size:1.1rem">📚</span>
+          <div style="flex:1"><div style="font-weight:600;font-size:.88rem">Thème : Priorités</div><div style="font-size:.75rem;color:var(--grey-400)">Il y a 4 jours</div></div>
+          <div style="font-family:var(--font-display);font-weight:800;color:var(--blue-soft)">16/20</div>
+          <div class="badge badge-blue">80%</div>
+        </div>
+        <div class="history-row">
+          <span style="font-size:1.1rem">⚡</span>
+          <div style="flex:1"><div style="font-weight:600;font-size:.88render.88rem">Entraînement rapide</div><div style="font-size:.75rem;color:var(--grey-400)">Il y a 5 jours</div></div>
+          <div style="font-family:var(--font-display);font-weight:800;color:#f87171">7/10</div>
+          <div class="badge" style="background:rgba(239,68,68,.2);color:#fca5a5;border-color:rgba(239,68,68,.3);">70%</div>
+        </div>
+      </div>
+
+      <!-- Stats band -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+        <div style="padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);text-align:center;">
+          <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;">12</div>
+          <div style="font-size:.78rem;color:var(--grey-400);margin-top:.25rem">Sessions</div>
+        </div>
+        <div style="padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);text-align:center;">
+          <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--green-light);">83%</div>
+          <div style="font-size:.78rem;color:var(--grey-400);margin-top:.25rem">Moy. générale</div>
+        </div>
+        <div style="padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);text-align:center;">
+          <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--blue-soft);">480</div>
+          <div style="font-size:.78rem;color:var(--grey-400);margin-top:.25rem">Questions vues</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ACTIVE SIMULATOR ═══ -->
+    <div id="simActive">
+      <div class="sim-header">
+        <div class="sim-timer" id="simTimer">⏱️ 40:00</div>
+        <div class="sim-progress-bar">
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--grey-400);margin-bottom:.35rem;">
+            <span>Question <span id="qCurrentNum">1</span>/40</span>
+            <span id="qScore">0 ✓</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="qProgressFill" style="width:2.5%"></div>
+          </div>
+        </div>
+        <button onclick="confirmQuit()" class="btn btn-outline btn-sm">✕ Quitter</button>
+      </div>
+
+      <!-- Question dots -->
+      <div class="q-dots" id="qDots"></div>
+
+      <!-- Question card -->
+      <div class="q-card" id="qCard">
+        <div class="q-number" id="qNumber">Question 1 · Signalisation</div>
+        <div class="q-image-placeholder" id="qImage">🚦</div>
+        <div class="q-text" id="qText">Chargement…</div>
+        <div class="q-options" id="qOptions"></div>
+        <div class="q-explanation" id="qExplanation"></div>
+      </div>
+
+      <div class="sim-actions">
+        <button class="btn btn-outline" onclick="skipQuestion()" id="btnSkip">Passer →</button>
+        <div style="display:flex;gap:.75rem;">
+          <button class="btn btn-outline" onclick="prevQuestion()" id="btnPrev" disabled>← Précédent</button>
+          <button class="btn btn-primary btn-lg" onclick="nextQuestion()" id="btnNext" disabled>Suivant →</button>
+          <button class="btn btn-green btn-lg" onclick="finishSim()" id="btnFinish" style="display:none;">🏁 Terminer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ RESULT SCREEN ═══ -->
+    <div id="simResult">
+      <div style="text-align:center;padding:3rem 2rem;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--glass-border);border-radius:var(--radius-xl);margin-bottom:2rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(16,185,129,.15),transparent 70%);pointer-events:none;" id="resultBg"></div>
+        <div style="position:relative;z-index:1;">
+          <div style="font-size:4rem;margin-bottom:1rem;" id="resultEmoji">🏆</div>
+          <div class="result-score" id="resultScore">38/40</div>
+          <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin:.5rem 0;" id="resultTitle">Félicitations, vous êtes reçu !</div>
+          <p class="body-md text-muted" id="resultMsg" style="max-width:440px;margin:.75rem auto 0;">Excellent résultat. Avec ce score, vous êtes largement prêt pour l'examen officiel.</p>
+        </div>
+      </div>
+
+      <div class="result-breakdown" id="resultBreakdown">
+        <div class="result-item">
+          <div style="font-size:1.5rem;margin-bottom:.4rem">✅</div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;" id="resCorrect">—</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Bonnes réponses</div>
+        </div>
+        <div class="result-item">
+          <div style="font-size:1.5rem;margin-bottom:.4rem">❌</div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;" id="resWrong">—</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Erreurs</div>
+        </div>
+        <div class="result-item">
+          <div style="font-size:1.5rem;margin-bottom:.4rem">⏱️</div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;" id="resTime">—</div>
+          <div style="font-size:.78rem;color:var(--grey-400)">Temps utilisé</div>
+        </div>
+      </div>
+
+      <!-- Wrong answers review -->
+      <div id="reviewSection">
+        <h3 class="heading-3" style="margin-bottom:1rem;">📋 Révision des erreurs</h3>
+        <div id="reviewList"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem;">
+        <button class="btn btn-primary btn-lg" onclick="restartSim()">🔄 Recommencer</button>
+        <a href="formation-code.html" class="btn btn-outline btn-lg">📚 Réviser les cours</a>
+        <a href="inscription.html" class="btn btn-green btn-lg">🚀 S'inscrire pour plus</a>
+      </div>
+    </div>
+
+  </div><!-- end sim-wrapper -->
+</section>
+
+<!-- INFO SECTION -->
+<section class="section" style="background:rgba(255,255,255,.015);padding-top:3rem;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;">
+      <div class="card" style="padding:1.75rem;">
+        <div style="font-size:1.8rem;margin-bottom:.875rem">🎯</div>
+        <h3 class="heading-3" style="margin-bottom:.5rem;">Comme le vrai examen</h3>
+        <p class="body-sm text-muted">40 questions tirées aléatoirement, 40 minutes, même interface. Votre score doit être ≥ 35/40 pour réussir.</p>
+      </div>
+      <div class="card" style="padding:1.75rem;">
+        <div style="font-size:1.8rem;margin-bottom:.875rem">📊</div>
+        <h3 class="heading-3" style="margin-bottom:.5rem;">Analyse détaillée</h3>
+        <p class="body-sm text-muted">Chaque erreur est expliquée avec la règle de droit correspondante. Apprenez de vos fautes immédiatement.</p>
+      </div>
+      <div class="card" style="padding:1.75rem;">
+        <div style="font-size:1.8rem;margin-bottom:.875rem">🔄</div>
+        <h3 class="heading-3" style="margin-bottom:.5rem;">Illimité en Premium</h3>
+        <p class="body-sm text-muted">Entraîneur illimité, accès aux 3 500 questions, suivi de progression et plan personnalisé avec la formule Premium.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;">
+        <div class="footer-logo-icon">🚗</div>
+        <div class="footer-brand-name">Drive<span>EU</span></div>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="formation-code.html" class="footer-bottom-link">Code</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+/* ═══════════════════════════════════════════════════
+   SIMULATOR ENGINE
+═══════════════════════════════════════════════════ */
+const QUESTIONS = [
+  { id:1, theme:'Signalisation', emoji:'🚦',
+    text:'Que signifie un panneau rond rouge avec une barre horizontale blanche ?',
+    options:['Sens interdit','Stationnement interdit','Arrêt interdit','Circulation interdite aux piétons'],
+    correct:0, explanation:'Le panneau B1 (sens interdit) est un disque rouge avec barre blanche horizontale. Il interdit tout véhicule de circuler dans ce sens.' },
+  { id:2, theme:'Priorités', emoji:'⚠️',
+    text:'À un croisement sans signalisation particulière, vous devez laisser la priorité :',
+    options:['Aux véhicules venant de gauche','Aux véhicules venant de droite','Aux véhicules les plus rapides','Aux véhicules les plus lourds'],
+    correct:1, explanation:'La règle de priorité à droite s\'applique. Tout véhicule venant de votre droite est prioritaire, sauf indication contraire.' },
+  { id:3, theme:'Vitesse', emoji:'⚡',
+    text:'Quelle est la vitesse maximale autorisée sur autoroute par temps sec en France ?',
+    options:['110 km/h','120 km/h','130 km/h','150 km/h'],
+    correct:2, explanation:'Sur autoroute par temps sec, la vitesse maximale est de 130 km/h pour les véhicules légers. Elle est réduite à 110 km/h par temps de pluie.' },
+  { id:4, theme:'Alcool', emoji:'🍺',
+    text:'Quel est le taux d\'alcool maximal autorisé dans le sang pour un conducteur expérimenté en France ?',
+    options:['0,2 g/L','0,5 g/L','0,8 g/L','1,0 g/L'],
+    correct:1, explanation:'Le taux légal est de 0,5 g/L de sang (0,25 mg/L d\'air expiré) pour un conducteur expérimenté. Pour les conducteurs en période probatoire : 0,2 g/L.' },
+  { id:5, theme:'Signalisation', emoji:'🚧',
+    text:'Un feu tricolore rouge clignotant signifie :',
+    options:['Arrêt absolu obligatoire','Céder le passage à tous','Ralentir prudemment','Priorité aux piétons uniquement'],
+    correct:1, explanation:'Un feu rouge clignotant équivaut à un panneau Stop — vous devez marquer l\'arrêt et céder le passage à tous les usagers.' },
+  { id:6, theme:'Sécurité', emoji:'🚨',
+    text:'En cas d\'accident avec des blessés, quelle est la bonne démarche VDAB ?',
+    options:['Voir, Dégager, Alerter, Baliser','Vérifier, Dégager, Alerter, Baliser','Voir, Déplacer, Appeler, Baliser','Vérifier, Déposer, Alerter, Barrer'],
+    correct:1, explanation:'VDAB = Vérifier (les risques), Dégager (si danger immédiat), Alerter (secours : 15, 17, 18 ou 112), Baliser (sécuriser la zone).' },
+  { id:7, theme:'Priorités', emoji:'🔄',
+    text:'Sur un rond-point, qui est prioritaire ?',
+    options:['Les véhicules entrant dans le rond-point','Les véhicules déjà engagés dans le rond-point','Les véhicules venant de droite','Les véhicules les plus rapides'],
+    correct:1, explanation:'Depuis 1984, les véhicules déjà engagés dans un rond-point sont prioritaires. Les entrants doivent céder le passage.' },
+  { id:8, theme:'Vitesse', emoji:'🏙️',
+    text:'En agglomération, quelle est la vitesse maximale par défaut ?',
+    options:['30 km/h','50 km/h','70 km/h','80 km/h'],
+    correct:1, explanation:'En agglomération, la vitesse est limitée à 50 km/h par défaut, sauf signalisation contraire (zones 30, zones de rencontre à 20 km/h).' },
+  { id:9, theme:'Mécanique', emoji:'🔧',
+    text:'La pression des pneumatiques doit être vérifiée :',
+    options:['Une fois par an','Avant chaque long trajet et mensuellement','Uniquement lors du contrôle technique','Seulement quand le voyant s\'allume'],
+    correct:1, explanation:'La pression des pneus doit être contrôlée mensuellement et avant chaque long trajet, à froid (véhicule arrêté depuis 3h ou après moins de 3 km).' },
+  { id:10, theme:'Signalisation', emoji:'🛑',
+    text:'Un panneau triangulaire rouge à fond blanc indique :',
+    options:['Une interdiction','Un danger','Une obligation','Une fin de limitation'],
+    correct:1, explanation:'Les panneaux de danger sont triangulaires à fond blanc avec liseré rouge. Ils signalent un danger à venir et invitent à la prudence.' },
+];
+
+let state = {
+  mode: 'exam',
+  questions: [],
+  current: 0,
+  answers: {},
+  startTime: null,
+  timerInterval: null,
+  timeLeft: 2400,
+  revealed: false,
+  score: 0
+};
+
+function selectMode(el) {
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.mode = el.dataset.mode;
+  const themeEl = document.getElementById('themeSelector');
+  themeEl.style.display = state.mode === 'theme' ? 'block' : 'none';
+  const btn = document.getElementById('startBtn');
+  const labels = { exam:'🚀 Commencer l\'examen blanc', theme:'🚀 Commencer par thème', quick:'⚡ Entraînement rapide', weak:'🧠 Travailler mes lacunes' };
+  btn.textContent = labels[state.mode] || '🚀 Commencer';
+}
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+
+function startSim() {
+  const pool = shuffle(QUESTIONS);
+  const count = state.mode === 'exam' ? Math.min(10, pool.length) : state.mode === 'quick' ? Math.min(5, pool.length) : Math.min(8, pool.length);
+  state.questions = pool.slice(0, count);
+  state.current = 0;
+  state.answers = {};
+  state.score = 0;
+  state.revealed = false;
+  state.timeLeft = state.mode === 'quick' ? 0 : state.mode === 'exam' ? 2400 : 1200;
+  state.startTime = Date.now();
+
+  show('simActive');
+  buildDots();
+  renderQuestion();
+  if (state.timeLeft > 0) startTimer();
+}
+
+function buildDots() {
+  const container = document.getElementById('qDots');
+  container.innerHTML = '';
+  state.questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i === 0 ? ' current' : '');
+    d.textContent = i + 1;
+    d.onclick = () => jumpTo(i);
+    container.appendChild(d);
+  });
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('.q-dot');
+  dots.forEach((d, i) => {
+    d.className = 'q-dot';
+    if (i === state.current) d.classList.add('current');
+    else if (state.answers[i] !== undefined) {
+      const q = state.questions[i];
+      d.classList.add(state.answers[i] === q.correct ? 'correct' : 'wrong');
+    }
+  });
+}
+
+function renderQuestion() {
+  const q = state.questions[state.current];
+  if (!q) return;
+
+  document.getElementById('qNumber').textContent = `Question ${state.current + 1} · ${q.theme}`;
+  document.getElementById('qImage').textContent = q.emoji;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qCurrentNum').textContent = state.current + 1;
+  document.getElementById('qProgressFill').style.width = `${((state.current + 1) / state.questions.length) * 100}%`;
+
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-option';
+    if (state.answers[state.current] !== undefined) div.classList.add('revealed');
+    div.innerHTML = `<div class="q-letter">${letters[i]}</div><span>${opt}</span>`;
+    div.onclick = () => selectAnswer(i);
+
+    if (state.answers[state.current] !== undefined) {
+      if (i === q.correct) div.classList.add('revealed-correct');
+      if (i === state.answers[state.current]) {
+        div.classList.add(state.answers[state.current] === q.correct ? 'correct' : 'wrong');
+      }
+    }
+    opts.appendChild(div);
+  });
+
+  // Explanation
+  const expl = document.getElementById('qExplanation');
+  expl.style.display = 'none';
+  expl.className = 'q-explanation';
+  if (state.answers[state.current] !== undefined) {
+    const ok = state.answers[state.current] === q.correct;
+    expl.className = `q-explanation ${ok ? 'correct' : 'wrong'}`;
+    expl.innerHTML = `<strong>${ok ? '✅ Bonne réponse !' : '❌ Mauvaise réponse.'}</strong> ${q.explanation}`;
+    expl.style.display = 'block';
+  }
+
+  // Buttons
+  document.getElementById('btnNext').disabled = state.answers[state.current] === undefined;
+  document.getElementById('btnPrev').disabled = state.current === 0;
+  const isLast = state.current === state.questions.length - 1;
+  document.getElementById('btnNext').style.display = isLast ? 'none' : 'inline-flex';
+  document.getElementById('btnFinish').style.display = isLast && state.answers[state.current] !== undefined ? 'inline-flex' : 'none';
+  document.getElementById('btnSkip').style.display = state.answers[state.current] !== undefined ? 'none' : 'inline-flex';
+
+  updateDots();
+  document.getElementById('qScore').textContent = `${state.score} ✓`;
+}
+
+function selectAnswer(idx) {
+  if (state.answers[state.current] !== undefined) return;
+  const q = state.questions[state.current];
+  state.answers[state.current] = idx;
+  if (idx === q.correct) state.score++;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+}
+function prevQuestion() {
+  if (state.current > 0) { state.current--; renderQuestion(); }
+}
+function jumpTo(i) { state.current = i; renderQuestion(); }
+function skipQuestion() { nextQuestion(); }
+
+function startTimer() {
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimerDisplay();
+    if (state.timeLeft <= 0) { clearInterval(state.timerInterval); finishSim(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('simTimer');
+  const m = Math.floor(state.timeLeft / 60);
+  const s = state.timeLeft % 60;
+  el.textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'sim-timer';
+  if (state.timeLeft < 300) el.classList.add('warning');
+  if (state.timeLeft < 60)  el.classList.add('danger');
+}
+
+function finishSim() {
+  clearInterval(state.timerInterval);
+  const total = state.questions.length;
+  const correct = state.score;
+  const wrong = total - correct;
+  const pct = Math.round((correct / total) * 100);
+  const elapsed = Math.round((Date.now() - state.startTime) / 1000);
+  const em = Math.floor(elapsed / 60);
+  const es = elapsed % 60;
+  const pass = pct >= 87;
+
+  document.getElementById('resultScore').textContent = `${correct}/${total}`;
+  document.getElementById('resultScore').className = `result-score ${pass ? 'result-pass' : 'result-fail'}`;
+  document.getElementById('resultEmoji').textContent = pass ? '🏆' : '📚';
+  document.getElementById('resultTitle').textContent = pass ? 'Félicitations, vous êtes reçu !' : 'Continuez vos révisions';
+  document.getElementById('resultMsg').textContent = pass
+    ? `Excellent ! ${pct}% de bonnes réponses. Vous êtes prêt pour l'examen officiel.`
+    : `${pct}% de bonnes réponses. Il faut ≥ 87% (35/40) pour réussir. Révisez les points manqués.`;
+  document.getElementById('resultBg').style.background = pass
+    ? 'radial-gradient(ellipse 60% 60% at 50% 0%,rgba(16,185,129,.18),transparent 70%)'
+    : 'radial-gradient(ellipse 60% 60% at 50% 0%,rgba(239,68,68,.15),transparent 70%)';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resTime').textContent = `${String(em).padStart(2,'0')}:${String(es).padStart(2,'0')}`;
+
+  // Review wrong answers
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  state.questions.forEach((q, i) => {
+    if (state.answers[i] !== q.correct) {
+      const div = document.createElement('div');
+      div.style.cssText = 'padding:1rem 1.25rem;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:12px;margin-bottom:.75rem;';
+      div.innerHTML = `<div style="font-weight:600;font-size:.88rem;margin-bottom:.3rem;">❌ Q${i+1} · ${q.theme}</div>
+        <div style="font-size:.85rem;color:var(--grey-200);margin-bottom:.3rem;">${q.text}</div>
+        <div style="font-size:.8rem;"><span style="color:#fca5a5">Votre réponse : ${q.options[state.answers[i]] ?? '(passée)'}</span> · <span style="color:var(--green-light)">Correct : ${q.options[q.correct]}</span></div>
+        <div style="font-size:.78rem;color:var(--grey-400);margin-top:.4rem">${q.explanation}</div>`;
+      list.appendChild(div);
+    }
+  });
+  if (list.innerHTML === '') {
+    document.getElementById('reviewSection').innerHTML = '<div style="text-align:center;padding:2rem;color:var(--green-light);font-weight:700;font-size:1.1rem;">🎉 Aucune erreur — Score parfait !</div>';
+  }
+
+  show('simResult');
+}
+
+function restartSim() { show('simStart'); }
+
+function confirmQuit() {
+  if (confirm('Quitter le simulateur ? Votre progression sera perdue.')) { clearInterval(state.timerInterval); show('simStart'); }
+}
+
+function show(id) {
+  ['simStart','simActive','simResult'].forEach(s => {
+    const el = document.getElementById(s);
+    el.classList.remove('visible');
+    el.style.display = 'none';
+  });
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  el.classList.add('visible');
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+</script>
+</body>
+</html>

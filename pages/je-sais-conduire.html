@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vous savez conduire mais n'avez pas de permis ? DriveEU vous accompagne légalement pour obtenir votre permis en 2 à 4 semaines. Programme express certifié EU.">
+  <meta name="keywords" content="je sais conduire sans permis, régularisation permis, permis express, obtenir permis légalement, programme accéléré">
+  <title>Je sais conduire mais je n'ai pas de permis — DriveEU Programme Express</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/je-sais-conduire.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Est-ce légal de suivre le programme express DriveEU ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, absolument. Le programme express DriveEU est 100% légal et conforme à la Directive européenne 2006/126/CE. Nous préparons les candidats aux examens officiels obligatoires." } },
+      { "@type": "Question", "name": "Combien de temps faut-il pour obtenir son permis avec le programme express ?", "acceptedAnswer": { "@type": "Answer", "text": "En moyenne 2 à 4 semaines, selon les disponibilités des centres d'examen dans votre région." } }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .express-hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; padding-top:var(--nav-height); }
+    .express-bg {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 50%, rgba(16,185,129,.2) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 30%, rgba(37,99,235,.15) 0%, transparent 55%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+      z-index:0;
+    }
+    .express-grid-overlay {
+      position:absolute; inset:0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:80px 80px; z-index:0;
+    }
+    .profile-cards { display:flex; flex-wrap:wrap; gap:.75rem; margin:2rem 0; }
+    .profile-card {
+      display:flex; align-items:center; gap:.75rem; padding:.875rem 1.25rem;
+      background:rgba(255,255,255,.07); border:1px solid var(--glass-border);
+      border-radius:var(--radius-lg); font-size:.82rem; cursor:pointer;
+      transition:all var(--dur-mid) var(--ease); flex:1; min-width:180px;
+    }
+    .profile-card:hover { background:rgba(16,185,129,.1); border-color:rgba(16,185,129,.3); transform:translateY(-2px); }
+    .profile-card.selected { background:rgba(16,185,129,.15); border-color:rgba(16,185,129,.4); }
+    .profile-icon { font-size:1.5rem; flex-shrink:0; }
+
+    .program-steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.5rem; margin-bottom:3rem; }
+    .program-step { padding:2rem; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid var(--glass-border); border-radius:var(--radius-xl); position:relative; overflow:hidden; }
+    .program-step-num { position:absolute; top:1.5rem; right:1.5rem; font-family:var(--font-display); font-size:3.5rem; font-weight:800; color:rgba(255,255,255,.04); line-height:1; }
+    .step-day-badge { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .75rem; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.25); border-radius:999px; font-size:.7rem; font-weight:700; color:var(--green-light); text-transform:uppercase; letter-spacing:.06em; margin-bottom:1rem; }
+
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem; }
+    .why-card { padding:1.75rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-xl); transition:all var(--dur-mid) var(--ease); }
+    .why-card:hover { transform:translateY(-4px); border-color:rgba(16,185,129,.3); }
+
+    .risk-section { padding:3rem; background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(239,68,68,.04)); border:1px solid rgba(239,68,68,.2); border-radius:var(--radius-xl); margin-bottom:3rem; }
+
+    .comparison-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    @media(max-width:640px){ .comparison-grid { grid-template-columns:1fr; } }
+    .comp-card { padding:2rem; border-radius:var(--radius-xl); }
+    .comp-row { display:flex; align-items:center; gap:.75rem; padding:.625rem 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:.85rem; }
+    .comp-row:last-child { border-bottom:none; }
+
+    .counter-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; padding:2.5rem; background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(37,99,235,.08)); border:1px solid rgba(16,185,129,.2); border-radius:var(--radius-xl); text-align:center; margin-bottom:3rem; }
+    @media(max-width:640px){ .counter-strip { grid-template-columns:repeat(2,1fr); } }
+
+    .cta-express { background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(16,185,129,.06)); border:1px solid rgba(16,185,129,.3); }
+    .pulse-ring { position:absolute; border-radius:50%; border:2px solid rgba(16,185,129,.3); animation:ring-pulse 2.5s infinite; pointer-events:none; }
+    @keyframes ring-pulse { 0%{ transform:scale(1); opacity:.8; } 100%{ transform:scale(2.5); opacity:0; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Permis</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html?level=driver" class="btn btn-green btn-sm hide-mobile">Programme express</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <a href="faq.html" class="nav-mobile-link">❓ FAQ</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html?level=driver" class="btn btn-green" style="width:100%;justify-content:center">⚡ Programme express</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO EXPRESS -->
+<section class="express-hero">
+  <div class="express-bg"></div>
+  <div class="express-grid-overlay"></div>
+  <div class="orb orb-green" style="width:600px;height:600px;top:-100px;left:-200px;opacity:.5" aria-hidden="true"></div>
+  <div class="orb orb-blue"  style="width:400px;height:400px;bottom:0;right:-100px;opacity:.4" aria-hidden="true"></div>
+
+  <div style="position:relative;z-index:1;width:100%;max-width:var(--max-width);margin-inline:auto;padding-inline:var(--sp-6);padding-block:5rem;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;" class="express-hero-grid">
+      <div>
+        <!-- Badge urgent -->
+        <div style="display:inline-flex;align-items:center;gap:.625rem;padding:.5rem 1rem;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:999px;margin-bottom:1.75rem;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;animation:blink 1s infinite;flex-shrink:0;"></span>
+          <span style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fca5a5;">⚠️ Situation irrégulière — Régularisez-vous légalement</span>
+        </div>
+
+        <h1 style="font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem;">
+          Je sais conduire<br>
+          <span style="background:linear-gradient(135deg,var(--green-light),#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">mais je n'ai pas<br>de permis</span>
+        </h1>
+
+        <p style="font-size:1.1rem;color:var(--grey-200);line-height:1.7;margin-bottom:2rem;max-width:500px;">
+          Des millions d'Européens sont dans votre situation. DriveEU vous permet de 
+          <strong style="color:var(--white)">régulariser votre situation légalement</strong> en 2 à 4 semaines, 
+          sans complication, dans le respect total de la loi.
+        </p>
+
+        <!-- Who is this for -->
+        <div style="margin-bottom:2rem;">
+          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);margin-bottom:.875rem;">Ce programme est fait pour vous si :</div>
+          <div class="profile-cards" id="profileCards">
+            <div class="profile-card selected" data-p="driver" onclick="selectProfile(this)">
+              <div class="profile-icon">🚗</div>
+              <div><div style="font-weight:700;font-size:.82rem">Je conduis depuis des années</div><div style="font-size:.72rem;color:var(--grey-400)">sans permis officiel</div></div>
+            </div>
+            <div class="profile-card" data-p="foreign" onclick="selectProfile(this)">
+              <div class="profile-icon">🌍</div>
+              <div><div style="font-weight:700;font-size:.82rem">J'ai un permis étranger</div><div style="font-size:.72rem;color:var(--grey-400)">non reconnu en UE</div></div>
+            </div>
+            <div class="profile-card" data-p="expired" onclick="selectProfile(this)">
+              <div class="profile-icon">📋</div>
+              <div><div style="font-weight:700;font-size:.82rem">Mon permis a été retiré</div><div style="font-size:.72rem;color:var(--grey-400)">et je dois le repasser</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main CTA -->
+        <div style="position:relative;display:inline-block;margin-bottom:1.5rem;">
+          <div class="pulse-ring" style="width:60px;height:60px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+          <a href="inscription.html?level=driver&plan=premium" class="btn-cta-hero" style="display:inline-flex;">
+            <span style="font-size:1.2rem">🚗</span>
+            Je sais conduire mais je n'ai pas de permis
+            <span style="opacity:.8">→</span>
+          </a>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:1.5rem;">
+          <span class="feature-pill">✅ 100% légal</span>
+          <span class="feature-pill">⚡ 2–4 semaines</span>
+          <span class="feature-pill">🏆 92% de réussite</span>
+          <span class="feature-pill">🇪🇺 27 pays EU</span>
+        </div>
+
+        <div style="font-size:.8rem;color:var(--grey-400);">
+          🆓 Essai gratuit 7 jours · Sans carte bancaire · Annulation en 1 clic
+        </div>
+      </div>
+
+      <!-- Visual card -->
+      <div class="hide-mobile">
+        <div style="padding:2.5rem;background:linear-gradient(145deg,rgba(16,185,129,.12),rgba(16,185,129,.04));border:1px solid rgba(16,185,129,.25);border-radius:var(--radius-xl);box-shadow:0 20px 60px rgba(16,185,129,.15);">
+          <div style="text-align:center;margin-bottom:2rem;">
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--green-light);margin-bottom:.5rem">Programme Express</div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;">Permis B en</div>
+            <div style="font-family:var(--font-display);font-size:4rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--green-light),#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">14<span style="font-size:2rem">–28</span></div>
+            <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--green-light);">jours</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem;">
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem;background:rgba(255,255,255,.06);border-radius:var(--radius-md);">
+              <span style="color:var(--green-light);font-size:1rem">✓</span>
+              <div><div style="font-weight:600;font-size:.88rem">Cours de code intensif</div><div style="font-size:.72rem;color:var(--grey-400)">7 jours · Format accéléré</div></div>
+              <div style="margin-left:auto;font-size:.72rem;color:var(--green-light)">J1–J7</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem;background:rgba(255,255,255,.06);border-radius:var(--radius-md);">
+              <span style="color:var(--green-light);font-size:1rem">✓</span>
+              <div><div style="font-weight:600;font-size:.88rem">Dossier NEPH constitué</div><div style="font-size:.72rem;color:var(--grey-400)">Par nos experts admin</div></div>
+              <div style="margin-left:auto;font-size:.72rem;color:var(--green-light)">J3–J5</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem;background:rgba(255,255,255,.06);border-radius:var(--radius-md);">
+              <span style="color:var(--green-light);font-size:1rem">✓</span>
+              <div><div style="font-weight:600;font-size:.88rem">Examen du code réservé</div><div style="font-size:.72rem;color:var(--grey-400)">Créneau prioritaire</div></div>
+              <div style="margin-left:auto;font-size:.72rem;color:var(--green-light)">J7–J14</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.875rem;padding:.875rem;background:rgba(255,255,255,.06);border-radius:var(--radius-md);">
+              <span style="color:var(--green-light);font-size:1rem">✓</span>
+              <div><div style="font-weight:600;font-size:.88rem">Examen pratique</div><div style="font-size:.72rem;color:var(--grey-400)">Auto-école partenaire</div></div>
+              <div style="margin-left:auto;font-size:.72rem;color:var(--green-light)">J14–J28</div>
+            </div>
+          </div>
+          <a href="inscription.html?level=driver&plan=premium" class="btn btn-green btn-lg" style="width:100%;justify-content:center;">
+            🚀 Commencer maintenant
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:900px){.express-hero-grid{grid-template-columns:1fr!important;gap:2rem!important}}</style>
+
+<!-- COUNTER STRIP -->
+<section style="padding-block:3rem;border-block:1px solid var(--glass-border);background:rgba(255,255,255,.02);">
+  <div class="container">
+    <div class="counter-strip reveal">
+      <div><div style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;line-height:1;" data-count="4200000">0</div><div style="font-size:.78rem;color:var(--grey-400);margin-top:.35rem">Européens sans permis en France seule</div></div>
+      <div><div style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;line-height:1;color:var(--green-light);" data-count="92" data-suffix="%">0%</div><div style="font-size:.78rem;color:var(--grey-400);margin-top:.35rem">Taux de réussite programme express</div></div>
+      <div><div style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;line-height:1;" data-count="21">0</div><div style="font-size:.78rem;color:var(--grey-400);margin-top:.35rem">Jours en moyenne pour le permis</div></div>
+      <div><div style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;line-height:1;color:var(--blue-soft);">100%</div><div style="font-size:.78rem;color:var(--grey-400);margin-top:.35rem">Légal et conforme Directive EU</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS section -->
+<section class="section">
+  <div class="container">
+    <div class="risk-section reveal">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;" class="risk-grid">
+        <div>
+          <div style="font-family:var(--font-display);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#f87171;margin-bottom:1rem;">⚠️ Les risques de conduire sans permis</div>
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:1.25rem;">Ne tardez pas à régulariser votre situation</h2>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:#ef4444;font-size:1rem;flex-shrink:0">❌</span><div><strong>Amende jusqu'à 15 000 €</strong> en France pour conduite sans permis</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:#ef4444;font-size:1rem;flex-shrink:0">❌</span><div><strong>Jusqu'à 1 an d'emprisonnement</strong> (article L221-2 Code de la route)</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:#ef4444;font-size:1rem;flex-shrink:0">❌</span><div><strong>Véhicule immobilisé ou confisqué</strong> sur décision du procureur</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:#ef4444;font-size:1rem;flex-shrink:0">❌</span><div><strong>Assurance invalide</strong> en cas d'accident — vous êtes personnellement responsable</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:#ef4444;font-size:1rem;flex-shrink:0">❌</span><div><strong>Casier judiciaire</strong> pouvant impacter votre emploi et votre vie professionnelle</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green-light);margin-bottom:1rem;">✅ Avec DriveEU — La solution légale</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:var(--green-light);font-size:1rem;flex-shrink:0">✅</span><div><strong>Permis officiel EU</strong> valable dans 27 pays membres</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:var(--green-light);font-size:1rem;flex-shrink:0">✅</span><div><strong>Assurance valide</strong> dès l'obtention du permis</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:var(--green-light);font-size:1rem;flex-shrink:0">✅</span><div><strong>Liberté totale</strong> de circuler en toute légalité</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:var(--green-light);font-size:1rem;flex-shrink:0">✅</span><div><strong>Tranquillité d'esprit</strong> — fini le stress des contrôles</div></div>
+            <div style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;"><span style="color:var(--green-light);font-size:1rem;flex-shrink:0">✅</span><div><strong>En seulement 2 à 4 semaines</strong> avec notre programme express</div></div>
+          </div>
+          <a href="inscription.html?level=driver&plan=premium" class="btn btn-green btn-lg" style="margin-top:1.75rem;display:inline-flex;">⚡ Commencer le programme express →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:768px){.risk-grid{grid-template-columns:1fr!important;gap:2rem!important}}</style>
+
+<!-- PROGRAMME DÉTAILLÉ -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> Programme détaillé</div>
+      <h2 class="heading-1 reveal delay-1">Votre permis en <span class="text-gradient">4 phases</span></h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:540px;margin:1.25rem auto 0">Programme spécialement conçu pour les personnes qui savent déjà conduire. Format intensif et légal.</p>
+    </div>
+    <div class="program-steps">
+      <div class="program-step reveal delay-1">
+        <div class="program-step-num">1</div>
+        <div class="step-day-badge">⚡ J1 – J7</div>
+        <div style="font-size:2rem;margin-bottom:.875rem">📚</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:.75rem">Préparation intensive du code</h3>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.65;margin-bottom:1rem">Programme de révision accéléré sur 7 jours. 3h/jour sur notre plateforme IA adaptative. Focus sur vos lacunes spécifiques.</p>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;">
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> 3 500+ questions officielles</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Simulateur illimité</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Coaching IA quotidien</div>
+        </div>
+      </div>
+      <div class="program-step reveal delay-2">
+        <div class="program-step-num">2</div>
+        <div class="step-day-badge">📋 J3 – J5</div>
+        <div style="font-size:2rem;margin-bottom:.875rem">📄</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:.75rem">Constitution du dossier</h3>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.65;margin-bottom:1rem">Nos experts administratifs s'occupent de tout : NEPH, pièces, photos, dossier ANTS. Vous n'avez qu'à fournir vos documents.</p>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;">
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> NEPH créé en 48h</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Vérification documents</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Suivi en temps réel</div>
+        </div>
+      </div>
+      <div class="program-step reveal delay-3">
+        <div class="program-step-num">3</div>
+        <div class="step-day-badge">📝 J7 – J14</div>
+        <div style="font-size:2rem;margin-bottom:.875rem">📝</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:.75rem">Examen du code</h3>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.65;margin-bottom:1rem">Inscription prioritaire à l'ETG. Créneau garanti sous 7 jours. 40 questions, 40 minutes. Taux de réussite de nos apprenants express : 92%.</p>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;">
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Créneau prioritaire</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Convocation gérée</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> 92% de réussite</div>
+        </div>
+      </div>
+      <div class="program-step reveal delay-4">
+        <div class="program-step-num">4</div>
+        <div class="step-day-badge">🏁 J14 – J28</div>
+        <div style="font-size:2rem;margin-bottom:.875rem">🚗</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:.75rem">Examen pratique</h3>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.65;margin-bottom:1rem">10 à 15 heures de conduite avec un moniteur certifié de notre réseau partenaire. Spécialement adapté pour les conducteurs expérimentés.</p>
+        <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;">
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> 10–15h seulement</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Moniteur dédié</div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--grey-200)"><span style="color:var(--green-light)">●</span> Permis officiel EU 🏆</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS EXPRESS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label reveal"><span class="dot"></span> Ils l'ont fait</div>
+      <h2 class="heading-1 reveal delay-1">Ils ont <span class="text-gradient">régularisé</span> leur situation</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;">
+      <div class="testimonial-card reveal delay-1">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">J'avais 38 ans et je conduisais ma famille depuis 12 ans sans permis. Grâce au programme express DriveEU, j'ai régularisé ma situation en 3 semaines. Légal, propre, et enfin libéré de cette peur constante !</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder">K</div>
+          <div><div class="testimonial-name">Karim M.</div><div class="testimonial-meta">Permis B · Lyon 🇫🇷 · 3 semaines</div></div>
+          <div class="testimonial-country">🇫🇷</div>
+        </div>
+        <div style="display:flex;gap:2px;color:#f59e0b;font-size:.85rem;">★★★★★</div>
+      </div>
+      <div class="testimonial-card reveal delay-2">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Livreur sans permis, c'était un risque quotidien. En 18 jours avec DriveEU, j'ai mon permis AM en poche. Le coaching intensif était parfait pour mon niveau. Je recommande à tous ceux dans ma situation !</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,#dc2626,#f87171)">R</div>
+          <div><div class="testimonial-name">Rachid B.</div><div class="testimonial-meta">Permis AM · Marseille 🇫🇷 · 18 jours</div></div>
+          <div class="testimonial-country">🇫🇷</div>
+        </div>
+        <div style="display:flex;gap:2px;color:#f59e0b;font-size:.85rem;">★★★★★</div>
+      </div>
+      <div class="testimonial-card reveal delay-3">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Maman de 3 enfants, je conduisais à l'école tous les jours sans permis depuis 8 ans. Le programme express DriveEU a changé ma vie. 3 semaines et je suis enfin en règle. Merci infiniment à toute l'équipe !</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar-placeholder" style="background:linear-gradient(135deg,#ec4899,#f472b6)">Y</div>
+          <div><div class="testimonial-name">Yasmine H.</div><div class="testimonial-meta">Permis B · Toulouse 🇫🇷 · 3 semaines</div></div>
+          <div class="testimonial-country">🇫🇷</div>
+        </div>
+        <div style="display:flex;gap:2px;color:#f59e0b;font-size:.85rem;">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ EXPRESS -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <h2 class="heading-1 reveal delay-1">Questions <span class="text-gradient">fréquentes</span></h2>
+    </div>
+    <div class="faq-list" style="max-width:720px;margin-inline:auto;">
+      <div class="faq-item reveal delay-1">
+        <div class="faq-question"><span>Est-ce que c'est vraiment légal ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Absolument. DriveEU ne propose que des formations légales conformes à la Directive 2006/126/CE. Vous passez les mêmes examens officiels (ETG + pratique) que n'importe quel candidat au permis. La différence : notre programme est optimisé pour les personnes qui savent déjà conduire, ce qui réduit considérablement le temps de préparation.</div></div>
+      </div>
+      <div class="faq-item reveal delay-2">
+        <div class="faq-question"><span>Dois-je quand même passer des examens ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Oui, les examens officiels (code et pratique) sont obligatoires par la loi dans tous les pays de l'UE. Aucune plateforme légale ne peut vous en dispenser. Notre rôle est de vous préparer efficacement à ces examens et de gérer toutes les démarches administratives. Avec 92% de réussite pour nos apprenants express, vous avez toutes les chances de votre côté.</div></div>
+      </div>
+      <div class="faq-item reveal delay-3">
+        <div class="faq-question"><span>Combien d'heures de conduite avec un moniteur sont nécessaires ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Puisque vous savez déjà conduire, vous avez besoin de beaucoup moins d'heures que les débutants. En France, il n'y a pas de minimum légal d'heures — votre moniteur valide votre niveau. En pratique, nos apprenants express font en moyenne 10 à 15 heures avec un moniteur, contre 25 à 30 heures pour un débutant.</div></div>
+      </div>
+      <div class="faq-item reveal delay-4">
+        <div class="faq-question"><span>Que se passe-t-il si j'échoue à l'examen ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">En cas d'échec, nous analysons vos erreurs et planifions une nouvelle session sans frais supplémentaires (formule Premium et Pro). Notre taux de réussite est de 92% au premier essai pour le programme express. Les rares échecs réussissent généralement au second essai, que nous gérons également.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg cta-express"></div>
+      <div class="cta-content">
+        <div class="section-label" style="display:inline-flex;margin-bottom:1.5rem;background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:var(--green-light);">
+          <span class="dot" style="background:var(--green-light)"></span> Programme express
+        </div>
+        <h2 class="heading-1" style="margin-bottom:1rem;">
+          Régularisez votre situation<br><span style="background:linear-gradient(135deg,var(--green-light),#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">dès aujourd'hui</span>
+        </h2>
+        <p class="body-lg text-muted" style="max-width:480px;margin:0 auto 2.5rem">
+          Rejoignez les milliers d'Européens qui ont légalisé leur situation avec DriveEU. 
+          Programme express, 7 jours d'essai gratuits, accompagnement complet.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1.75rem;">
+          <a href="inscription.html?level=driver&plan=premium" class="btn-cta-hero" style="display:inline-flex;">
+            <span style="font-size:1.2rem">🚗</span>
+            Je sais conduire mais je n'ai pas de permis
+            <span style="opacity:.8">→</span>
+          </a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;font-size:.8rem;color:var(--grey-400);">
+          <span>✅ 100% légal</span>
+          <span>·</span>
+          <span>⚡ 2–4 semaines</span>
+          <span>·</span>
+          <span>🆓 Essai gratuit 7j</span>
+          <span>·</span>
+          <span>🔒 Sans engagement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="types-permis.html" class="footer-bottom-link">Permis</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="faq.html" class="footer-bottom-link">FAQ</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="politique-confidentialite.html#cgu" class="footer-bottom-link">CGU</a>
+        <a href="politique-confidentialite.html#mentions" class="footer-bottom-link">Mentions légales</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+function selectProfile(el) {
+  document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+</script>
+</body>
+</html>

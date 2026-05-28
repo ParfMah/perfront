@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="À propos de DriveEU — Notre mission, notre équipe et nos valeurs. La plateforme européenne certifiée pour l'obtention légale du permis de conduire.">
+  <title>À propos — DriveEU | Permis de conduire européen</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/a-propos.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .team-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem; }
+    .team-card { padding:2rem; text-align:center; }
+    .team-avatar { width:80px; height:80px; border-radius:50%; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-size:2rem; font-family:var(--font-display); font-weight:800; border:2px solid var(--glass-border-bright); }
+    .value-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+    .timeline { display:flex; flex-direction:column; gap:0; max-width:700px; margin-inline:auto; }
+    .timeline-item { display:grid; grid-template-columns:auto 1fr; gap:1.5rem; position:relative; padding-bottom:2.5rem; }
+    .timeline-item:last-child { padding-bottom:0; }
+    .timeline-left { display:flex; flex-direction:column; align-items:center; gap:0; }
+    .timeline-dot { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue-bright)); display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; box-shadow:0 0 20px rgba(37,99,235,.35); z-index:1; }
+    .timeline-line { flex:1; width:2px; background:linear-gradient(180deg,rgba(37,99,235,.4),rgba(37,99,235,.05)); margin-top:4px; }
+    .timeline-item:last-child .timeline-line { display:none; }
+    .timeline-year { font-family:var(--font-display); font-size:.75rem; font-weight:700; color:var(--blue-glow); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Types de permis</a>
+      <a href="formation-code.html" class="nav-link">Code</a>
+      <a href="simulateur.html" class="nav-link">Simulateur</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+      <a href="a-propos.html" class="nav-link active">À propos</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="margin-bottom:1.25rem;display:inline-flex"><span class="dot"></span> Notre histoire</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Nous démocratisons l'accès<br><span class="text-gradient">au permis en Europe</span></h1>
+    <p class="body-lg text-muted reveal delay-2">
+      DriveEU est né d'un constat simple : des millions d'Européens savent conduire 
+      mais n'ont pas de permis. Notre mission est de les accompagner légalement.
+    </p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;" class="about-grid">
+      <div class="reveal-left">
+        <div class="section-label" style="margin-bottom:1.25rem;display:inline-flex"><span class="dot"></span> Notre mission</div>
+        <h2 class="heading-1" style="margin-bottom:1.5rem;">Une Europe où chacun peut conduire <span class="text-gradient">légalement</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Fondée en 2019 à Paris, DriveEU est la première plateforme paneuropéenne dédiée 
+          à l'accompagnement légal à l'obtention du permis de conduire.
+        </p>
+        <p class="body-md text-muted" style="margin-bottom:2rem;">
+          Nous avons réalisé qu'il existait un vide énorme : des millions de personnes qui 
+          conduisent quotidiennement sans permis, souvent par manque d'accès à une formation 
+          adaptée ou par méconnaissance des processus légaux. Notre réponse : une plateforme 
+          technologique, multilingue et accessible, qui simplifie chaque étape.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;align-items:center;gap:.75rem;"><span style="color:var(--green-light);font-size:1.1rem">✅</span><span>Processus 100% conformes aux directives EU 2006/126/CE</span></div>
+          <div style="display:flex;align-items:center;gap:.75rem;"><span style="color:var(--green-light);font-size:1.1rem">✅</span><span>Partenariats officiels avec les autorités de 27 pays</span></div>
+          <div style="display:flex;align-items:center;gap:.75rem;"><span style="color:var(--green-light);font-size:1.1rem">✅</span><span>Certifié Qualiopi et ISO 9001:2015</span></div>
+          <div style="display:flex;align-items:center;gap:.75rem;"><span style="color:var(--green-light);font-size:1.1rem">✅</span><span>Plus de 148 000 permis obtenus depuis 2019</span></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="card" style="padding:1.75rem;text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:.5rem;">🚗</div>
+            <div class="stat-number" style="font-size:2rem;">148k+</div>
+            <div class="body-sm text-muted">Permis obtenus</div>
+          </div>
+          <div class="card" style="padding:1.75rem;text-align:center;margin-top:1.5rem;">
+            <div style="font-size:2.5rem;margin-bottom:.5rem;">🌍</div>
+            <div class="stat-number" style="font-size:2rem;">27</div>
+            <div class="body-sm text-muted">Pays couverts</div>
+          </div>
+          <div class="card" style="padding:1.75rem;text-align:center;margin-top:-1rem;">
+            <div style="font-size:2.5rem;margin-bottom:.5rem;">🏆</div>
+            <div class="stat-number" style="font-size:2rem;">94%</div>
+            <div class="body-sm text-muted">Taux de réussite</div>
+          </div>
+          <div class="card" style="padding:1.75rem;text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:.5rem;">👥</div>
+            <div class="stat-number" style="font-size:2rem;">85+</div>
+            <div class="body-sm text-muted">Collaborateurs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+@media(max-width:900px){.about-grid{grid-template-columns:1fr!important;gap:3rem!important}}
+</style>
+
+<!-- TIMELINE -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> Notre parcours</div>
+      <h2 class="heading-1 reveal delay-1">Une croissance <span class="text-gradient">remarquable</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal delay-1">
+        <div class="timeline-left"><div class="timeline-dot">🚀</div><div class="timeline-line"></div></div>
+        <div>
+          <div class="timeline-year">2019</div>
+          <h3 class="heading-3" style="margin-bottom:.5rem;">Fondation de DriveEU</h3>
+          <p class="body-sm text-muted">Création à Paris par une équipe de 4 anciens moniteurs d'auto-école et développeurs passionnés. Lancement en France avec 50 premiers apprenants.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-2">
+        <div class="timeline-left"><div class="timeline-dot">🌍</div><div class="timeline-line"></div></div>
+        <div>
+          <div class="timeline-year">2020</div>
+          <h3 class="heading-3" style="margin-bottom:.5rem;">Expansion européenne</h3>
+          <p class="body-sm text-muted">Extension en Allemagne, Espagne et Belgique. Premier tour de financement de 2,5M€. Lancement de l'application mobile. 5 000 apprenants formés.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-3">
+        <div class="timeline-left"><div class="timeline-dot">⚡</div><div class="timeline-line"></div></div>
+        <div>
+          <div class="timeline-year">2021</div>
+          <h3 class="heading-3" style="margin-bottom:.5rem;">Simulateur IA lancé</h3>
+          <p class="body-sm text-muted">Lancement du simulateur d'examen adaptatif basé sur l'IA. Certification Qualiopi obtenue. Réseau de 200 auto-écoles partenaires. 25 000 apprenants.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-4">
+        <div class="timeline-left"><div class="timeline-dot">🏆</div><div class="timeline-line"></div></div>
+        <div>
+          <div class="timeline-year">2022</div>
+          <h3 class="heading-3" style="margin-bottom:.5rem;">Leader européen</h3>
+          <p class="body-sm text-muted">Couverture de 15 pays EU. Levée de fonds Série A de 12M€. Prix EduTech Innovation Award. 70 000 permis délivrés. 500+ auto-écoles partenaires.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-5">
+        <div class="timeline-left"><div class="timeline-dot">🌟</div><div class="timeline-line"></div></div>
+        <div>
+          <div class="timeline-year">2023</div>
+          <h3 class="heading-3" style="margin-bottom:.5rem;">27 pays, 148k permis</h3>
+          <p class="body-sm text-muted">Couverture des 27 États membres de l'UE + Suisse et Norvège. 148 000+ permis obtenus. 850+ auto-écoles partenaires. Lancement du coaching IA personnalisé.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal delay-6">
+        <div class="timeline-left"><div class="timeline-dot" style="background:linear-gradient(135deg,var(--green),var(--green-light))">🔮</div></div>
+        <div>
+          <div class="timeline-year">2024 →</div>
+          <h3 class="heading-3" style="margin-bottom:.5rem;">L'avenir de la mobilité</h3>
+          <p class="body-sm text-muted">Lancement des formations permis moto et poids lourds améliorées. Intégration de la réalité augmentée dans la formation. Objectif : 500 000 apprenants d'ici 2026.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> Nos engagements</div>
+      <h2 class="heading-1 reveal delay-1">Ce qui nous <span class="text-gradient">guide</span></h2>
+    </div>
+    <div class="value-grid">
+      <div class="card reveal delay-1" style="padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem">⚖️</div>
+        <h3 class="heading-3" style="margin-bottom:.75rem">Légalité absolue</h3>
+        <p class="body-sm text-muted">Nous ne proposons que des formations et démarches 100% conformes aux lois européennes. Aucun raccourci, aucune zone grise. La légalité n'est pas négociable.</p>
+      </div>
+      <div class="card reveal delay-2" style="padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🎯</div>
+        <h3 class="heading-3" style="margin-bottom:.75rem">Excellence pédagogique</h3>
+        <p class="body-sm text-muted">Nos contenus sont créés par des experts certifiés et mis à jour en temps réel selon les nouvelles réglementations. Qualité Qualiopi garantie.</p>
+      </div>
+      <div class="card reveal delay-3" style="padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🤝</div>
+        <h3 class="heading-3" style="margin-bottom:.75rem">Accessibilité pour tous</h3>
+        <p class="body-sm text-muted">Tarifs accessibles, interface multilingue, support 7j/7 dans 5 langues. Nous croyons que le droit à la mobilité est universel.</p>
+      </div>
+      <div class="card reveal delay-4" style="padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🔒</div>
+        <h3 class="heading-3" style="margin-bottom:.75rem">Confidentialité totale</h3>
+        <p class="body-sm text-muted">Vos données sont votre propriété. Chiffrement de bout en bout, conformité RGPD stricte, stockage exclusivement sur serveurs européens.</p>
+      </div>
+      <div class="card reveal delay-5" style="padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem">⚡</div>
+        <h3 class="heading-3" style="margin-bottom:.75rem">Innovation continue</h3>
+        <p class="body-sm text-muted">Simulateur IA adaptatif, coaching personnalisé, interface mobile-first. Nous investissons 20% de notre CA en R&D pour toujours proposer le meilleur.</p>
+      </div>
+      <div class="card reveal delay-6" style="padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🌱</div>
+        <h3 class="heading-3" style="margin-bottom:.75rem">Responsabilité sociale</h3>
+        <p class="body-sm text-muted">Programme de bourses pour les personnes à faibles revenus. Partenariats avec les services sociaux de 8 pays. La mobilité ne doit pas être un luxe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3.5rem;">
+      <div class="section-label reveal"><span class="dot"></span> L'équipe dirigeante</div>
+      <h2 class="heading-1 reveal delay-1">Les visages de <span class="text-gradient">DriveEU</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card card reveal delay-1">
+        <div class="team-avatar" style="background:linear-gradient(135deg,var(--blue),var(--blue-bright))">T</div>
+        <h3 class="heading-3" style="margin-bottom:.25rem">Thomas Leclercq</h3>
+        <div style="font-size:.8rem;color:var(--blue-glow);font-weight:600;margin-bottom:.75rem">CEO & Co-fondateur</div>
+        <p class="body-sm text-muted">Ex-moniteur d'auto-école, 15 ans d'expérience. Diplômé HEC Paris. Visionnaire de la mobilité européenne.</p>
+        <div style="display:flex;justify-content:center;gap:.75rem;margin-top:1rem">
+          <a href="#" style="color:var(--grey-400);font-size:.9rem">💼</a>
+          <a href="#" style="color:var(--grey-400);font-size:.9rem">🐦</a>
+        </div>
+      </div>
+      <div class="team-card card reveal delay-2">
+        <div class="team-avatar" style="background:linear-gradient(135deg,var(--green),var(--green-light))">A</div>
+        <h3 class="heading-3" style="margin-bottom:.25rem">Amira Benali</h3>
+        <div style="font-size:.8rem;color:var(--blue-glow);font-weight:600;margin-bottom:.75rem">CTO & Co-fondatrice</div>
+        <p class="body-sm text-muted">Ingénieure Polytechnique. Experte en IA et pédagogie numérique. Architecte de notre simulateur adaptatif.</p>
+        <div style="display:flex;justify-content:center;gap:.75rem;margin-top:1rem">
+          <a href="#" style="color:var(--grey-400);font-size:.9rem">💼</a>
+          <a href="#" style="color:var(--grey-400);font-size:.9rem">🐦</a>
+        </div>
+      </div>
+      <div class="team-card card reveal delay-3">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)">M</div>
+        <h3 class="heading-3" style="margin-bottom:.25rem">Marco Ricci</h3>
+        <div style="font-size:.8rem;color:var(--blue-glow);font-weight:600;margin-bottom:.75rem">Directeur Expansion EU</div>
+        <p class="body-sm text-muted">Juriste spécialisé droit routier européen. A négocié les partenariats dans 27 pays membres de l'UE.</p>
+        <div style="display:flex;justify-content:center;gap:.75rem;margin-top:1rem">
+          <a href="#" style="color:var(--grey-400);font-size:.9rem">💼</a>
+        </div>
+      </div>
+      <div class="team-card card reveal delay-4">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#dc2626,#f97316)">S</div>
+        <h3 class="heading-3" style="margin-bottom:.25rem">Sofia García</h3>
+        <div style="font-size:.8rem;color:var(--blue-glow);font-weight:600;margin-bottom:.75rem">Directrice Pédagogique</div>
+        <p class="body-sm text-muted">Docteure en sciences de l'éducation. A conçu les programmes de formation dans 5 langues pour 27 législations différentes.</p>
+        <div style="display:flex;justify-content:center;gap:.75rem;margin-top:1rem">
+          <a href="#" style="color:var(--grey-400);font-size:.9rem">💼</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg"></div>
+      <div class="cta-content">
+        <h2 class="heading-1" style="margin-bottom:1rem;">Rejoignez l'aventure <span class="text-gradient">DriveEU</span></h2>
+        <p class="body-lg text-muted" style="margin-inline:auto;max-width:460px;margin-bottom:2rem;">
+          148 000+ conducteurs légaux nous font déjà confiance. Commencez votre formation aujourd'hui.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="inscription.html" class="btn btn-primary btn-xl">🚀 Commencer gratuitement</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Nous contacter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" class="footer-logo" style="display:flex;align-items:center;gap:.75rem;">
+        <div class="footer-logo-icon">🚗</div>
+        <div class="footer-brand-name">Drive<span>EU</span></div>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="types-permis.html" class="footer-bottom-link">Permis</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="blog.html" class="footer-bottom-link">Blog</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+        <a href="mentions-legales.html" class="footer-bottom-link">Mentions légales</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

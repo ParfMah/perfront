@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tarifs DriveEU — Formules Starter, Premium et Pro pour obtenir votre permis en Europe. À partir de 29€/mois. Essai gratuit 7 jours.">
+  <title>Tarifs — DriveEU | Formules permis de conduire européen</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/tarifs.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: .35rem;
+      margin-bottom: 3.5rem;
+    }
+    .billing-btn {
+      padding: .45rem 1.25rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--dur-mid) var(--ease);
+      color: var(--grey-400);
+      border: none;
+      background: none;
+      font-family: var(--font-display);
+    }
+    .billing-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .save-badge {
+      padding: .2rem .6rem;
+      background: rgba(16,185,129,.2);
+      border: 1px solid rgba(16,185,129,.3);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--green-light);
+      letter-spacing: .04em;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .compare-table th {
+      padding: 1.25rem 1rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .88rem;
+      text-align: center;
+      background: rgba(255,255,255,.04);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .compare-table th:first-child { text-align: left; }
+    .compare-table td {
+      padding: .875rem 1rem;
+      font-size: .875rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .compare-table td:first-child {
+      text-align: left;
+      color: var(--grey-200);
+      padding-left: 1.25rem;
+    }
+    .compare-table tr:hover td { background: rgba(255,255,255,.02); }
+    .compare-table .highlight-col { background: rgba(37,99,235,.06); }
+    .compare-table .section-row td {
+      padding: .6rem 1rem;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--grey-600);
+      background: rgba(255,255,255,.02);
+    }
+    .check-yes { color: var(--green-light); font-size: 1rem; }
+    .check-no  { color: var(--grey-600);    font-size: 1rem; }
+    .check-val { color: var(--white); font-weight: 600; font-size: .88rem; }
+    .faq-mini-list { max-width: 660px; margin-inline: auto; }
+    .addon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .addon-card {
+      padding: 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: all var(--dur-mid) var(--ease);
+    }
+    .addon-card:hover { border-color: rgba(37,99,235,.3); background: rgba(37,99,235,.06); }
+    .guarantee-band {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, rgba(37,99,235,.1), rgba(16,185,129,.08));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-xl);
+    }
+    .guarantee-pill {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .88rem;
+      color: var(--grey-200);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link">Permis</a>
+      <a href="formation-code.html" class="nav-link">Code</a>
+      <a href="simulateur.html" class="nav-link">Simulateur</a>
+      <a href="tarifs.html" class="nav-link active">Tarifs</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Essai gratuit 7 jours</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Transparent &amp; sans surprises</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Des formules <span class="text-gradient">pour chaque besoin</span></h1>
+    <p class="body-lg text-muted reveal delay-2">
+      Commencez gratuitement. Choisissez votre formule selon votre situation. 
+      Annulation à tout moment, remboursement sous 30 jours.
+    </p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <!-- Billing toggle -->
+    <div class="text-center">
+      <div class="billing-toggle" id="billingToggle">
+        <button class="billing-btn active" id="btnMonthly" onclick="setBilling('monthly')">Mensuel</button>
+        <button class="billing-btn" id="btnAnnual" onclick="setBilling('annual')">
+          Annuel <span class="save-badge" style="margin-left:.4rem">−30%</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pricing cards -->
+    <div class="pricing-grid" style="margin-bottom:4rem;">
+
+      <!-- STARTER -->
+      <div class="pricing-card reveal delay-1">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">€</span>
+          <span class="pricing-amount" id="price-starter">0</span>
+          <span class="pricing-period">/mois</span>
+        </div>
+        <p class="pricing-desc">Idéal pour tester la plateforme et commencer vos révisions de code.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>200 questions du code</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>5 examens blancs / mois</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Fiches de révision PDF</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Application mobile</div>
+          <div class="pricing-feature disabled"><div class="pricing-feature-icon" style="background:rgba(255,255,255,.05);color:var(--grey-600)">✗</div>Simulateur illimité</div>
+          <div class="pricing-feature disabled"><div class="pricing-feature-icon" style="background:rgba(255,255,255,.05);color:var(--grey-600)">✗</div>Coaching IA</div>
+          <div class="pricing-feature disabled"><div class="pricing-feature-icon" style="background:rgba(255,255,255,.05);color:var(--grey-600)">✗</div>Accompagnement administratif</div>
+          <div class="pricing-feature disabled"><div class="pricing-feature-icon" style="background:rgba(255,255,255,.05);color:var(--grey-600)">✗</div>Mise en relation auto-écoles</div>
+        </div>
+        <a href="inscription.html?plan=starter" class="btn btn-outline" style="width:100%;justify-content:center;">Commencer gratuitement</a>
+        <p style="text-align:center;font-size:.75rem;color:var(--grey-600);margin-top:.75rem;">Sans carte bancaire</p>
+      </div>
+
+      <!-- PREMIUM — featured -->
+      <div class="pricing-card featured reveal delay-2" id="premiumCard">
+        <div class="pricing-badge">⭐ Le plus populaire</div>
+        <div class="pricing-plan">Premium</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">€</span>
+          <span class="pricing-amount" id="price-premium">29</span>
+          <span class="pricing-period">/mois</span>
+        </div>
+        <p class="pricing-desc">Tout ce qu'il faut pour obtenir votre permis rapidement et légalement.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>3 500+ questions officielles</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Simulateur d'examen illimité</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>200+ vidéos pédagogiques</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Coaching IA personnalisé</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Accompagnement administratif</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Réservation d'examen</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Mise en relation auto-écoles</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Support prioritaire 7j/7</div>
+        </div>
+        <a href="inscription.html?plan=premium" class="btn btn-primary" style="width:100%;justify-content:center;">Commencer — 7 jours gratuits</a>
+        <p style="text-align:center;font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.75rem;">Sans engagement · Annulation facile</p>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card reveal delay-3">
+        <div class="pricing-plan">Pro</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">€</span>
+          <span class="pricing-amount" id="price-pro">59</span>
+          <span class="pricing-period">/mois</span>
+        </div>
+        <p class="pricing-desc">Pour les permis professionnels (C, D) et les formations accélérées intensives.</p>
+        <div class="pricing-features">
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Tout Premium inclus</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Formation permis C, D, CE</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>CQC Marchandises + Voyageurs</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Coach dédié (visio)</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Préparation accélérée 7 jours</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Remboursement si échec examen</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Suivi jusqu'à l'obtention</div>
+          <div class="pricing-feature"><div class="pricing-feature-icon">✓</div>Assistance téléphonique directe</div>
+        </div>
+        <a href="inscription.html?plan=pro" class="btn btn-outline" style="width:100%;justify-content:center;">Choisir Pro</a>
+        <p style="text-align:center;font-size:.75rem;color:var(--grey-600);margin-top:.75rem;">Idéal pour les pros du transport</p>
+      </div>
+
+    </div>
+
+    <!-- Guarantee band -->
+    <div class="guarantee-band reveal">
+      <div class="guarantee-pill">🔒 Paiement 100% sécurisé</div>
+      <div class="guarantee-pill">↩️ Remboursement sous 30 jours</div>
+      <div class="guarantee-pill">🆓 7 jours d'essai gratuits</div>
+      <div class="guarantee-pill">🚫 Sans engagement</div>
+      <div class="guarantee-pill">💳 CB, PayPal, virement</div>
+      <div class="guarantee-pill">🇪🇺 Facturation européenne</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAISON DÉTAILLÉE -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label reveal"><span class="dot"></span> Tout comparer</div>
+      <h2 class="heading-1 reveal delay-1">Comparatif <span class="text-gradient">détaillé</span></h2>
+    </div>
+    <div class="reveal" style="overflow-x:auto;border-radius:var(--radius-xl);border:1px solid var(--glass-border);">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:35%">Fonctionnalité</th>
+            <th>Starter<br><span style="font-weight:400;font-size:.78rem;color:var(--grey-400)">Gratuit</span></th>
+            <th class="highlight-col" style="color:var(--blue-soft)">Premium<br><span style="font-weight:400;font-size:.78rem;color:var(--grey-400)">29€/mois</span></th>
+            <th>Pro<br><span style="font-weight:400;font-size:.78rem;color:var(--grey-400)">59€/mois</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row"><td colspan="4">📚 Formation théorique</td></tr>
+          <tr><td>Questions du code</td><td><span class="check-val">200</span></td><td class="highlight-col"><span class="check-val">3 500+</span></td><td><span class="check-val">3 500+</span></td></tr>
+          <tr><td>Examens blancs / mois</td><td><span class="check-val">5</span></td><td class="highlight-col"><span class="check-val">Illimité</span></td><td><span class="check-val">Illimité</span></td></tr>
+          <tr><td>Vidéos pédagogiques</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-val">200+</span></td><td><span class="check-val">200+</span></td></tr>
+          <tr><td>Fiches PDF</td><td><span class="check-yes">✓</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Coaching IA adaptatif</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="4">🚗 Formation pratique</td></tr>
+          <tr><td>Mise en relation auto-écoles</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Réservation en ligne</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Suivi pédagogique</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Préparation accélérée 7j</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="4">📋 Administratif</td></tr>
+          <tr><td>Accompagnement dossier NEPH</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Réservation examen officiel</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Suivi de dossier en ligne</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="4">💼 Permis professionnels</td></tr>
+          <tr><td>Formation permis C / D</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>CQC Marchandises (35h)</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Coach dédié (visio)</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Remboursement si échec</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="4">🌐 Support</td></tr>
+          <tr><td>Support email</td><td><span class="check-yes">✓</span></td><td class="highlight-col"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Chat en ligne</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-yes">✓ Prioritaire</span></td><td><span class="check-yes">✓ Dédié</span></td></tr>
+          <tr><td>Support téléphonique</td><td><span class="check-no">—</span></td><td class="highlight-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Langues disponibles</td><td><span class="check-val">FR</span></td><td class="highlight-col"><span class="check-val">5 langues</span></td><td><span class="check-val">5 langues</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label reveal"><span class="dot"></span> Options à la carte</div>
+      <h2 class="heading-1 reveal delay-1">Services <span class="text-gradient">additionnels</span></h2>
+      <p class="body-lg text-muted reveal delay-2" style="max-width:500px;margin:1rem auto 0">En complément de votre formule, ajoutez les services dont vous avez besoin.</p>
+    </div>
+    <div class="addon-grid">
+      <div class="addon-card reveal delay-1">
+        <span style="font-size:1.8rem;flex-shrink:0">📅</span>
+        <div>
+          <div style="font-weight:700;margin-bottom:.25rem">Réservation examen express</div>
+          <div class="body-sm text-muted" style="margin-bottom:.5rem">Créneau prioritaire dans les 2 semaines</div>
+          <div style="font-family:var(--font-display);font-weight:800;color:var(--white)">49 €</div>
+        </div>
+      </div>
+      <div class="addon-card reveal delay-2">
+        <span style="font-size:1.8rem;flex-shrink:0">👤</span>
+        <div>
+          <div style="font-weight:700;margin-bottom:.25rem">Session coaching individuel</div>
+          <div class="body-sm text-muted" style="margin-bottom:.5rem">1h en visio avec un expert certifié</div>
+          <div style="font-family:var(--font-display);font-weight:800;color:var(--white)">35 €</div>
+        </div>
+      </div>
+      <div class="addon-card reveal delay-3">
+        <span style="font-size:1.8rem;flex-shrink:0">📋</span>
+        <div>
+          <div style="font-weight:700;margin-bottom:.25rem">Constitution dossier complète</div>
+          <div class="body-sm text-muted" style="margin-bottom:.5rem">NEPH, ANTS, vérification documents</div>
+          <div style="font-family:var(--font-display);font-weight:800;color:var(--white)">39 €</div>
+        </div>
+      </div>
+      <div class="addon-card reveal delay-4">
+        <span style="font-size:1.8rem;flex-shrink:0">🌍</span>
+        <div>
+          <div style="font-weight:700;margin-bottom:.25rem">Transfert permis étranger</div>
+          <div class="body-sm text-muted" style="margin-bottom:.5rem">Échange permis non-EU en permis EU</div>
+          <div style="font-family:var(--font-display);font-weight:800;color:var(--white)">89 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ TARIFS -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <h2 class="heading-1 reveal delay-1">Questions sur <span class="text-gradient">les tarifs</span></h2>
+    </div>
+    <div class="faq-list faq-mini-list">
+      <div class="faq-item reveal delay-1">
+        <div class="faq-question"><span>Y a-t-il vraiment un essai gratuit sans carte bancaire ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Oui, totalement. Les 7 premiers jours sont gratuits sans renseigner de carte bancaire. Vous entrez votre CB uniquement si vous souhaitez continuer après l'essai.</div></div>
+      </div>
+      <div class="faq-item reveal delay-2">
+        <div class="faq-question"><span>Puis-je changer de formule en cours de route ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Oui. Vous pouvez upgrader ou downgrader à tout moment. Le changement est immédiat et la facturation est au prorata du mois en cours.</div></div>
+      </div>
+      <div class="faq-item reveal delay-3">
+        <div class="faq-question"><span>Comment fonctionne le remboursement 30 jours ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Si vous n'êtes pas satisfait dans les 30 jours suivant votre premier paiement, nous vous remboursons intégralement sans question. Un simple email à support@driveeu.eu suffit.</div></div>
+      </div>
+      <div class="faq-item reveal delay-4">
+        <div class="faq-question"><span>Les heures de conduite en auto-école sont-elles incluses ?</span><div class="faq-icon">+</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Non. Nos formules couvrent la préparation théorique, l'accompagnement administratif et la mise en relation avec les auto-écoles. Les heures de conduite sont facturées directement par l'auto-école partenaire, à tarifs préférentiels grâce à notre réseau (−15% en moyenne).</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg"></div>
+      <div class="cta-content">
+        <h2 class="heading-1" style="margin-bottom:1rem;">Commencez <span class="text-gradient">gratuitement</span></h2>
+        <p class="body-lg text-muted" style="max-width:440px;margin:0 auto 2rem;">7 jours d'essai, sans carte, sans engagement. Rejoignez 148 000 conducteurs légaux.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="inscription.html?plan=premium" class="btn btn-primary btn-xl">🚀 Essai gratuit 7 jours</a>
+          <a href="je-sais-conduire.html" class="btn-cta-hero" style="display:inline-flex;">🚗 Je sais conduire mais je n'ai pas de permis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="types-permis.html" class="footer-bottom-link">Permis</a>
+        <a href="faq.html" class="footer-bottom-link">FAQ</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés. TVA incluse.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+const PRICES = {
+  monthly: { starter: 0,  premium: 29,  pro: 59  },
+  annual:  { starter: 0,  premium: 20,  pro: 41  }
+};
+let billing = 'monthly';
+
+function setBilling(mode) {
+  billing = mode;
+  document.getElementById('btnMonthly').classList.toggle('active', mode === 'monthly');
+  document.getElementById('btnAnnual').classList.toggle('active',  mode === 'annual');
+  const p = PRICES[mode];
+  document.getElementById('price-starter').textContent = p.starter === 0 ? 'Gratuit' : p.starter;
+  document.getElementById('price-premium').textContent = p.premium;
+  document.getElementById('price-pro').textContent     = p.pro;
+  // Reset display for starter
+  const starterEl = document.getElementById('price-starter').closest('.pricing-amount') || document.getElementById('price-starter');
+  if (p.starter === 0) {
+    document.querySelector('.pricing-card:first-child .pricing-price').innerHTML =
+      '<span style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;">Gratuit</span>';
+  } else {
+    document.querySelector('.pricing-card:first-child .pricing-price').innerHTML =
+      `<span class="pricing-currency">€</span><span class="pricing-amount" id="price-starter">${p.starter}</span><span class="pricing-period">/mois</span>`;
+  }
+}
+setBilling('monthly');
+</script>
+</body>
+</html>

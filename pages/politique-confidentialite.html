@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Politique de confidentialité DriveEU — Protection de vos données personnelles, RGPD, droits des utilisateurs.">
+  <title>Politique de confidentialité — DriveEU</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/politique-confidentialite.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .legal-layout { display:grid; grid-template-columns:240px 1fr; gap:3.5rem; align-items:start; }
+    @media(max-width:900px){ .legal-layout { grid-template-columns:1fr; } .legal-toc { display:none; } }
+    .legal-toc { position:sticky; top:calc(var(--nav-height)+2rem); }
+    .toc-title { font-family:var(--font-display); font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--grey-400); margin-bottom:1rem; }
+    .toc-link { display:block; padding:.45rem .75rem; font-size:.82rem; color:var(--grey-400); border-left:2px solid var(--glass-border); text-decoration:none; transition:all .15s; margin-bottom:.15rem; }
+    .toc-link:hover, .toc-link.active { color:var(--white); border-left-color:var(--blue-bright); }
+    .legal-content h2 { font-family:var(--font-display); font-size:1.2rem; font-weight:700; margin:2.5rem 0 1rem; padding-top:2rem; border-top:1px solid var(--glass-border); }
+    .legal-content h2:first-child { border-top:none; padding-top:0; margin-top:0; }
+    .legal-content h3 { font-family:var(--font-display); font-size:1rem; font-weight:600; margin:1.5rem 0 .75rem; color:var(--grey-200); }
+    .legal-content p { font-size:.9rem; color:var(--grey-200); line-height:1.75; margin-bottom:1rem; }
+    .legal-content ul { margin-bottom:1rem; padding-left:1.5rem; }
+    .legal-content ul li { font-size:.9rem; color:var(--grey-200); line-height:1.7; margin-bottom:.4rem; list-style:disc; }
+    .legal-content a { color:var(--blue-glow); }
+    .legal-content a:hover { text-decoration:underline; }
+    .legal-highlight { padding:1rem 1.25rem; background:rgba(37,99,235,.08); border-left:3px solid var(--blue-bright); border-radius:0 var(--radius-md) var(--radius-md) 0; margin-bottom:1rem; font-size:.88rem; color:var(--grey-200); }
+    .legal-tabs { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:3rem; }
+    .legal-tab { padding:.5rem 1.1rem; border-radius:999px; font-size:.83rem; font-weight:600; cursor:pointer; border:1.5px solid var(--glass-border); background:transparent; color:var(--grey-400); transition:all .15s; font-family:var(--font-display); text-decoration:none; display:inline-flex; }
+    .legal-tab:hover, .legal-tab.active { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; }
+    .legal-section { display:none; }
+    .legal-section.active { display:block; }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="contact.html" class="nav-mobile-link">📞 Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="page-hero" style="padding-bottom:2rem;">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1.25rem;"><span class="dot"></span> Documents légaux</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Informations <span class="text-gradient">légales</span></h1>
+    <p class="body-lg text-muted reveal delay-2">Politique de confidentialité, CGU et Mentions légales de DriveEU.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+
+    <!-- Page tabs -->
+    <div class="legal-tabs">
+      <a href="#" class="legal-tab active" onclick="showSection('privacy',this);return false;">🔒 Confidentialité</a>
+      <a href="#" class="legal-tab" onclick="showSection('cgu',this);return false;">📋 CGU</a>
+      <a href="#" class="legal-tab" onclick="showSection('mentions',this);return false;">ℹ️ Mentions légales</a>
+      <a href="#" class="legal-tab" onclick="showSection('cookies',this);return false;">🍪 Cookies</a>
+    </div>
+
+    <!-- PRIVACY -->
+    <div class="legal-section active" id="sec-privacy">
+      <div class="legal-layout">
+        <aside class="legal-toc">
+          <div class="toc-title">Sommaire</div>
+          <a href="#priv-1" class="toc-link active">1. Responsable du traitement</a>
+          <a href="#priv-2" class="toc-link">2. Données collectées</a>
+          <a href="#priv-3" class="toc-link">3. Finalités</a>
+          <a href="#priv-4" class="toc-link">4. Bases légales</a>
+          <a href="#priv-5" class="toc-link">5. Conservation</a>
+          <a href="#priv-6" class="toc-link">6. Vos droits</a>
+          <a href="#priv-7" class="toc-link">7. Sécurité</a>
+          <a href="#priv-8" class="toc-link">8. Transferts</a>
+          <a href="#priv-9" class="toc-link">9. Contact DPO</a>
+        </aside>
+        <div class="legal-content">
+          <div class="legal-highlight">
+            📅 Dernière mise à jour : 1er janvier 2024 · Applicable à partir du 1er janvier 2024
+          </div>
+          <h2 id="priv-1">1. Responsable du traitement</h2>
+          <p>DriveEU SAS, société par actions simplifiée au capital de 150 000 €, immatriculée au Registre du Commerce et des Sociétés de Paris sous le numéro 123 456 789, dont le siège social est situé au 42 Rue de la Mobilité, 75011 Paris, France (ci-après « DriveEU », « nous »).</p>
+          <p>Numéro de TVA intracommunautaire : FR12 123456789<br>Email du Délégué à la Protection des Données (DPO) : <a href="mailto:dpo@driveeu.eu">dpo@driveeu.eu</a></p>
+
+          <h2 id="priv-2">2. Données personnelles collectées</h2>
+          <h3>2.1 Données fournies par l'utilisateur</h3>
+          <ul>
+            <li><strong>Données d'identité :</strong> Prénom, nom, date de naissance, nationalité</li>
+            <li><strong>Données de contact :</strong> Adresse email, numéro de téléphone, adresse postale</li>
+            <li><strong>Documents officiels :</strong> Pièce d'identité, justificatif de domicile, photo d'identité (uniquement pour les dossiers de permis)</li>
+            <li><strong>Données de paiement :</strong> Informations bancaires (traitées par Stripe, non stockées par DriveEU)</li>
+            <li><strong>Données de formation :</strong> Résultats des tests, progression, temps passé sur la plateforme</li>
+          </ul>
+          <h3>2.2 Données collectées automatiquement</h3>
+          <ul>
+            <li>Adresse IP, type de navigateur, système d'exploitation</li>
+            <li>Pages consultées, durée des sessions, clics</li>
+            <li>Données de géolocalisation approximative (pays, région)</li>
+            <li>Identifiants de cookies (voir section Cookies)</li>
+          </ul>
+
+          <h2 id="priv-3">3. Finalités du traitement</h2>
+          <ul>
+            <li><strong>Exécution du contrat :</strong> Fourniture des services de formation, gestion des dossiers, réservation d'examens</li>
+            <li><strong>Gestion du compte :</strong> Création et maintenance de votre espace personnel</li>
+            <li><strong>Paiements :</strong> Traitement sécurisé des transactions financières</li>
+            <li><strong>Communication :</strong> Envoi de notifications relatives à votre formation et dossier</li>
+            <li><strong>Amélioration du service :</strong> Analyses statistiques anonymisées, développement de nouvelles fonctionnalités</li>
+            <li><strong>Marketing (avec consentement) :</strong> Newsletter, offres promotionnelles, communications commerciales</li>
+            <li><strong>Obligations légales :</strong> Conservation des données de facturation, conformité réglementaire</li>
+          </ul>
+
+          <h2 id="priv-4">4. Bases légales</h2>
+          <ul>
+            <li><strong>Exécution du contrat</strong> — pour la fourniture des services souscrits</li>
+            <li><strong>Consentement</strong> — pour les communications marketing et les cookies non-essentiels</li>
+            <li><strong>Intérêt légitime</strong> — pour la sécurité de la plateforme et l'amélioration des services</li>
+            <li><strong>Obligation légale</strong> — pour la conservation des données de facturation (10 ans)</li>
+          </ul>
+
+          <h2 id="priv-5">5. Durées de conservation</h2>
+          <ul>
+            <li><strong>Données de compte actif :</strong> Durée de l'abonnement + 3 ans</li>
+            <li><strong>Documents d'identité :</strong> 6 mois après l'obtention du permis</li>
+            <li><strong>Données de facturation :</strong> 10 ans (obligation légale)</li>
+            <li><strong>Données de navigation (cookies) :</strong> 13 mois maximum</li>
+            <li><strong>Après suppression du compte :</strong> 30 jours pour l'effacement complet</li>
+          </ul>
+
+          <h2 id="priv-6">6. Vos droits (RGPD)</h2>
+          <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez des droits suivants :</p>
+          <ul>
+            <li><strong>Droit d'accès :</strong> Obtenir une copie de vos données personnelles</li>
+            <li><strong>Droit de rectification :</strong> Corriger des données inexactes</li>
+            <li><strong>Droit à l'effacement :</strong> Demander la suppression de vos données (« droit à l'oubli »)</li>
+            <li><strong>Droit à la portabilité :</strong> Récupérer vos données dans un format structuré</li>
+            <li><strong>Droit d'opposition :</strong> Vous opposer au traitement de vos données à des fins marketing</li>
+            <li><strong>Droit à la limitation :</strong> Demander la suspension temporaire du traitement</li>
+          </ul>
+          <p>Pour exercer ces droits : <a href="mailto:rgpd@driveeu.eu">rgpd@driveeu.eu</a> ou depuis votre espace client (Paramètres → Données personnelles). Réponse sous 30 jours maximum.</p>
+          <p>Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>
+
+          <h2 id="priv-7">7. Sécurité des données</h2>
+          <ul>
+            <li>Chiffrement des données en transit (TLS 1.3) et au repos (AES-256)</li>
+            <li>Serveurs hébergés en Europe (OVH, certifiés ISO 27001)</li>
+            <li>Authentification à deux facteurs disponible</li>
+            <li>Audits de sécurité réguliers par des tiers indépendants</li>
+            <li>Formation de l'équipe aux bonnes pratiques de sécurité</li>
+            <li>Politique de gestion des incidents de sécurité</li>
+          </ul>
+
+          <h2 id="priv-8">8. Transferts de données</h2>
+          <p>DriveEU traite vos données exclusivement au sein de l'Union Européenne et de l'Espace Économique Européen. Nos sous-traitants principaux sont :</p>
+          <ul>
+            <li><strong>Stripe</strong> (paiements) — USA, Clauses Contractuelles Types</li>
+            <li><strong>OVH</strong> (hébergement) — France, UE</li>
+            <li><strong>Mailchimp</strong> (emails marketing) — USA, Clauses Contractuelles Types</li>
+            <li><strong>Intercom</strong> (chat support) — USA, Clauses Contractuelles Types</li>
+          </ul>
+
+          <h2 id="priv-9">9. Contact DPO</h2>
+          <p>Notre Délégué à la Protection des Données est joignable à :</p>
+          <ul>
+            <li>Email : <a href="mailto:dpo@driveeu.eu">dpo@driveeu.eu</a></li>
+            <li>Courrier : DriveEU SAS — DPO, 42 Rue de la Mobilité, 75011 Paris, France</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CGU -->
+    <div class="legal-section" id="sec-cgu">
+      <div class="legal-content" style="max-width:760px;">
+        <div class="legal-highlight">📅 Dernière mise à jour : 1er janvier 2024 · Version 3.2</div>
+
+        <h2>1. Objet et acceptation</h2>
+        <p>Les présentes Conditions Générales d'Utilisation (CGU) régissent l'accès et l'utilisation de la plateforme DriveEU, accessible à l'adresse <a href="https://driveeu.eu">driveeu.eu</a> et via les applications mobiles iOS et Android. En créant un compte ou en utilisant les services DriveEU, vous acceptez sans réserve les présentes CGU dans leur intégralité.</p>
+
+        <h2>2. Description des services</h2>
+        <p>DriveEU propose une plateforme d'accompagnement légal à l'obtention du permis de conduire en Europe, comprenant notamment :</p>
+        <ul>
+          <li>Cours de code de la route en ligne (3 500+ questions officielles)</li>
+          <li>Simulateur d'examen théorique</li>
+          <li>Accompagnement à la constitution de dossier administratif</li>
+          <li>Mise en relation avec des auto-écoles partenaires agréées</li>
+          <li>Réservation d'examens officiels</li>
+          <li>Coaching pédagogique personnalisé</li>
+          <li>Suivi de progression et tableau de bord utilisateur</li>
+        </ul>
+        <p><strong>Important :</strong> DriveEU est un service d'accompagnement et de formation. L'obtention du permis de conduire reste soumise aux réglementations officielles du pays concerné et requiert le passage d'examens officiels. DriveEU ne peut garantir l'obtention du permis.</p>
+
+        <h2>3. Inscription et compte utilisateur</h2>
+        <p>L'inscription est ouverte à toute personne physique majeure (ou mineure avec autorisation parentale pour le permis AM). L'utilisateur s'engage à fournir des informations exactes, complètes et à les maintenir à jour. Tout compte créé avec de fausses informations pourra être immédiatement suspendu.</p>
+        <p>L'utilisateur est responsable de la confidentialité de ses identifiants. Toute utilisation du compte est réputée effectuée par l'utilisateur inscrit.</p>
+
+        <h2>4. Conditions financières</h2>
+        <p>Les prix des formules sont indiqués TTC (TVA applicable selon le pays de résidence). La facturation est mensuelle ou annuelle selon la formule choisie. Les paiements sont traités par Stripe, prestataire certifié PCI DSS.</p>
+        <p>Politique de remboursement : l'utilisateur dispose d'un droit de rétractation de 14 jours à compter de la souscription (conformément à l'article L221-18 du Code de la consommation). Au-delà, aucun remboursement partiel n'est accordé sauf dans le cadre des garanties spécifiques des formules Premium et Pro.</p>
+
+        <h2>5. Obligations de l'utilisateur</h2>
+        <p>L'utilisateur s'engage à :</p>
+        <ul>
+          <li>Utiliser la plateforme conformément à sa destination légale</li>
+          <li>Ne pas tenter de contourner les mesures de sécurité</li>
+          <li>Ne pas reproduire ou distribuer les contenus de formation sans autorisation</li>
+          <li>Ne pas partager ses identifiants avec des tiers</li>
+          <li>Ne pas utiliser la plateforme à des fins illicites ou contraires à l'ordre public</li>
+        </ul>
+
+        <h2>6. Propriété intellectuelle</h2>
+        <p>L'ensemble des contenus de la plateforme (textes, vidéos, questions, illustrations, logiciels) est protégé par les droits de propriété intellectuelle. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation préalable écrite de DriveEU est interdite.</p>
+
+        <h2>7. Responsabilité</h2>
+        <p>DriveEU s'engage à mettre en œuvre tous les moyens raisonnables pour assurer la disponibilité et le bon fonctionnement de la plateforme. DriveEU ne pourra être tenu responsable des préjudices résultant d'une interruption ou dégradation du service indépendante de sa volonté, d'un usage non conforme de la plateforme, ou de l'échec à un examen officiel.</p>
+
+        <h2>8. Résiliation</h2>
+        <p>L'utilisateur peut résilier son abonnement à tout moment depuis son espace client. La résiliation prend effet à la fin de la période de facturation en cours. DriveEU se réserve le droit de suspendre ou résilier un compte en cas de violation des présentes CGU.</p>
+
+        <h2>9. Droit applicable</h2>
+        <p>Les présentes CGU sont soumises au droit français. En cas de litige, les parties s'efforceront de trouver une solution amiable. À défaut, compétence exclusive est attribuée aux tribunaux de Paris.</p>
+      </div>
+    </div>
+
+    <!-- MENTIONS LÉGALES -->
+    <div class="legal-section" id="sec-mentions">
+      <div class="legal-content" style="max-width:760px;">
+        <h2 style="border-top:none;padding-top:0;margin-top:0;">Éditeur du site</h2>
+        <ul>
+          <li><strong>Raison sociale :</strong> DriveEU SAS</li>
+          <li><strong>Forme juridique :</strong> Société par Actions Simplifiée (SAS)</li>
+          <li><strong>Capital social :</strong> 150 000 €</li>
+          <li><strong>Siège social :</strong> 42 Rue de la Mobilité, 75011 Paris, France</li>
+          <li><strong>RCS :</strong> Paris B 123 456 789</li>
+          <li><strong>N° TVA :</strong> FR12 123456789</li>
+          <li><strong>N° SIREN :</strong> 123 456 789</li>
+          <li><strong>Directeur de publication :</strong> Thomas Leclercq (CEO)</li>
+          <li><strong>Email :</strong> <a href="mailto:contact@driveeu.eu">contact@driveeu.eu</a></li>
+          <li><strong>Téléphone :</strong> +33 1 23 45 67 89</li>
+        </ul>
+
+        <h2>Certifications et agréments</h2>
+        <ul>
+          <li>Organisme de formation enregistré sous le n° 11 75 XXXXX 75</li>
+          <li>Certifié <strong>Qualiopi</strong> — Action de formation (Décision du 15/01/2022)</li>
+          <li>Certifié <strong>ISO 9001:2015</strong></li>
+          <li>Enregistré sur <strong>Mon Compte Formation</strong> (CPF)</li>
+          <li>Référencé <strong>DataDock</strong></li>
+        </ul>
+
+        <h2>Hébergement</h2>
+        <ul>
+          <li><strong>Hébergeur principal :</strong> OVH SAS, 2 rue Kellermann, 59100 Roubaix, France</li>
+          <li><strong>CDN :</strong> Cloudflare, Inc.</li>
+          <li><strong>Paiements :</strong> Stripe Payments Europe, Ltd.</li>
+        </ul>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>Le site driveeu.eu et l'ensemble de ses contenus (textes, images, vidéos, questions de code de la route, logiciels, marques, logos) sont la propriété exclusive de DriveEU SAS ou font l'objet de licences d'utilisation. Toute reproduction totale ou partielle est strictement interdite sans autorisation écrite préalable.</p>
+
+        <h2>Liens hypertextes</h2>
+        <p>DriveEU ne peut être tenu responsable du contenu des sites tiers vers lesquels des liens sont présents sur la plateforme. La création de liens hypertextes vers le site driveeu.eu est autorisée sans accord préalable, sous réserve que ces liens ne portent pas atteinte à l'image de DriveEU.</p>
+
+        <h2>Médiation</h2>
+        <p>En cas de litige non résolu amiablement, vous pouvez recourir gratuitement au service de médiation : <strong>Médiation e-commerce de la FEVAD</strong>, 60 rue La Boétie, 75008 Paris — <a href="https://www.mediateurfevad.fr" target="_blank" rel="noopener">mediateurfevad.fr</a></p>
+      </div>
+    </div>
+
+    <!-- COOKIES -->
+    <div class="legal-section" id="sec-cookies">
+      <div class="legal-content" style="max-width:760px;">
+        <div class="legal-highlight">🍪 Nous utilisons des cookies pour améliorer votre expérience. Vous pouvez gérer vos préférences à tout moment.</div>
+
+        <h2 style="border-top:none;padding-top:0;margin-top:0;">Qu'est-ce qu'un cookie ?</h2>
+        <p>Un cookie est un petit fichier texte déposé sur votre appareil lors de la visite d'un site web. Il permet au site de mémoriser vos actions et préférences pendant une période déterminée.</p>
+
+        <h2>Cookies utilisés par DriveEU</h2>
+        <h3>Cookies essentiels (obligatoires)</h3>
+        <ul>
+          <li><code>driveeu_session</code> — Session de connexion utilisateur (durée : session)</li>
+          <li><code>driveeu_csrf</code> — Protection contre les attaques CSRF (durée : session)</li>
+          <li><code>driveeu_lang</code> — Langue sélectionnée (durée : 1 an)</li>
+          <li><code>driveeu_cookies_accepted</code> — Consentement aux cookies (durée : 1 an)</li>
+        </ul>
+        <h3>Cookies de performance (avec consentement)</h3>
+        <ul>
+          <li><code>_ga, _gid</code> — Google Analytics : mesure d'audience anonymisée (durée : 13 mois)</li>
+          <li><code>driveeu_perf</code> — Mesure des performances de chargement (durée : 30 jours)</li>
+        </ul>
+        <h3>Cookies marketing (avec consentement)</h3>
+        <ul>
+          <li><code>_fbp</code> — Facebook Pixel : mesure des conversions publicitaires (durée : 90 jours)</li>
+          <li><code>_gcl_au</code> — Google Ads : mesure des conversions (durée : 90 jours)</li>
+        </ul>
+
+        <h2>Gérer vos préférences</h2>
+        <p>Vous pouvez à tout moment :</p>
+        <ul>
+          <li>Modifier vos préférences de cookies depuis votre navigateur (Options → Confidentialité)</li>
+          <li>Utiliser le bandeau de consentement cookies (accessible via le lien "Cookies" en bas de page)</li>
+          <li>Vous opposer au suivi Google Analytics via <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a></li>
+        </ul>
+        <p>Le refus des cookies non-essentiels n'affecte pas l'accès aux services DriveEU.</p>
+
+        <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;">
+          <button class="btn btn-primary" onclick="window.DriveEUToast?.show('Préférences sauvegardées ✓','success')">Accepter tout</button>
+          <button class="btn btn-outline" onclick="window.DriveEUToast?.show('Cookies non-essentiels refusés','info')">Refuser les non-essentiels</button>
+          <button class="btn btn-ghost" onclick="window.DriveEUToast?.show('Paramètres avancés — bientôt disponible','info')">Personnaliser</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="faq.html" class="footer-bottom-link">FAQ</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS — Tous droits réservés</div>
+      <nav class="footer-bottom-right">
+        <a href="#" onclick="showSection('privacy',document.querySelector('[onclick*=privacy]'));return false;" class="footer-bottom-link">Confidentialité</a>
+        <a href="#" onclick="showSection('cgu',document.querySelector('[onclick*=cgu]'));return false;" class="footer-bottom-link">CGU</a>
+        <a href="#" onclick="showSection('mentions',document.querySelector('[onclick*=mentions]'));return false;" class="footer-bottom-link">Mentions légales</a>
+        <a href="#" onclick="showSection('cookies',document.querySelector('[onclick*=cookies]'));return false;" class="footer-bottom-link">Cookies</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.legal-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`sec-${id}`).classList.add('active');
+  document.querySelectorAll('.legal-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.legal-tabs').offsetTop - 100, behavior:'smooth' });
+}
+
+// Handle URL hash
+const hash = window.location.hash;
+if (hash === '#cgu') showSection('cgu', document.querySelectorAll('.legal-tab')[1]);
+if (hash === '#mentions') showSection('mentions', document.querySelectorAll('.legal-tab')[2]);
+if (hash === '#cookies') showSection('cookies', document.querySelectorAll('.legal-tab')[3]);
+
+// TOC active on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.toc-link[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.legal-content h2[id]').forEach(h => observer.observe(h));
+</script>
+</body>
+</html>

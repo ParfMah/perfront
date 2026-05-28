@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tous les types de permis de conduire européens — B (voiture), A (moto), C (camion), D (bus), BE (remorque), AM (cyclomoteur). Formation légale certifiée.">
+  <title>Types de permis européens — DriveEU</title>
+  <link rel="canonical" href="https://driveeu.eu/pages/types-permis.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .permit-detail { padding-block:5rem; border-bottom:1px solid var(--glass-border); }
+    .permit-detail:last-child { border-bottom:none; }
+    .permit-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .permit-detail-grid.reverse { direction:rtl; }
+    .permit-detail-grid.reverse > * { direction:ltr; }
+    @media(max-width:900px){
+      .permit-detail-grid { grid-template-columns:1fr!important; gap:2.5rem!important; direction:ltr!important; }
+    }
+    .permit-visual { border-radius:24px; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; font-size:6rem; position:relative; overflow:hidden; }
+    .permit-visual::before { content:''; position:absolute; inset:0; opacity:.15; border-radius:24px; }
+    .requirement-list { display:flex; flex-direction:column; gap:.75rem; margin:1.5rem 0; }
+    .requirement-item { display:flex; align-items:flex-start; gap:.75rem; padding:.875rem 1rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-md); font-size:.875rem; }
+    .requirement-icon { font-size:1rem; flex-shrink:0; margin-top:.05rem; }
+    .permit-tabs { display:flex; gap:.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .permit-tab { padding:.5rem 1.25rem; border-radius:999px; font-size:.85rem; font-weight:600; cursor:pointer; border:1.5px solid var(--glass-border); background:transparent; color:var(--grey-400); transition:all var(--dur-mid) var(--ease); font-family:var(--font-display); }
+    .permit-tab.active, .permit-tab:hover { background:var(--blue-bright); border-color:var(--blue-bright); color:#fff; }
+    .country-flags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+    .country-flag-item { padding:.3rem .7rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:999px; font-size:.78rem; }
+    .price-card { padding:1.5rem; background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(37,99,235,.05)); border:1px solid rgba(37,99,235,.25); border-radius:var(--radius-lg); display:flex; align-items:center; gap:1.25rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Accueil</a>
+      <a href="types-permis.html" class="nav-link active">Types de permis</a>
+      <a href="formation-code.html" class="nav-link">Code</a>
+      <a href="formation-pratique.html" class="nav-link">Pratique</a>
+      <a href="simulateur.html" class="nav-link">Simulateur</a>
+      <a href="tarifs.html" class="nav-link">Tarifs</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="../index.html" class="nav-mobile-link">🏠 Accueil</a>
+    <a href="types-permis.html" class="nav-mobile-link">🚗 Types de permis</a>
+    <a href="formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="section-label reveal" style="margin-bottom:1.25rem;display:inline-flex"><span class="dot"></span> Formations disponibles</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:1rem;">Tous les permis <span class="text-gradient">européens</span></h1>
+    <p class="body-lg text-muted reveal delay-2">
+      Formation certifiée pour chaque catégorie de permis, dans le respect de la 
+      Directive européenne 2006/126/CE. Valable dans 27 pays.
+    </p>
+    <!-- Quick nav -->
+    <div class="permit-tabs reveal delay-3" style="justify-content:center;margin-top:2rem;">
+      <a href="#permis-b" class="permit-tab active">🚗 Permis B</a>
+      <a href="#permis-a" class="permit-tab">🏍️ Permis A</a>
+      <a href="#permis-c" class="permit-tab">🚛 Permis C</a>
+      <a href="#permis-d" class="permit-tab">🚌 Permis D</a>
+      <a href="#permis-be" class="permit-tab">🚐 Permis BE</a>
+      <a href="#permis-am" class="permit-tab">🛵 Permis AM</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ═══ PERMIS B ═══ -->
+  <section class="permit-detail" id="permis-b">
+    <div class="permit-detail-grid">
+      <div class="reveal-left">
+        <div class="badge badge-blue" style="margin-bottom:1.25rem;">Catégorie B</div>
+        <h2 class="heading-1" style="margin-bottom:.75rem;">Permis Voiture <span class="text-gradient">B</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Le permis le plus demandé en Europe. Autorise la conduite de véhicules légers 
+          jusqu'à 3,5 tonnes de PTAC, pour 8 passagers maximum.
+        </p>
+        <div class="price-card" style="margin-bottom:1.5rem;">
+          <div style="font-size:2rem">💶</div>
+          <div>
+            <div style="font-size:.75rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;">Formation à partir de</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;line-height:1">99 €</div>
+            <div style="font-size:.78rem;color:var(--grey-400)">Code + accompagnement administratif</div>
+          </div>
+        </div>
+        <div class="requirement-list">
+          <div class="requirement-item"><span class="requirement-icon">📅</span><div><strong>Âge minimum :</strong> 18 ans (17 ans avec AAC)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">⏱️</span><div><strong>Durée estimée :</strong> 2 à 6 semaines avec DriveEU</div></div>
+          <div class="requirement-item"><span class="requirement-icon">📋</span><div><strong>Examens :</strong> Épreuve théorique (ETG) + Épreuve pratique</div></div>
+          <div class="requirement-item"><span class="requirement-icon">✅</span><div><strong>Validité :</strong> 15 ans (renouvelable), valable dans 27 pays EU</div></div>
+          <div class="requirement-item"><span class="requirement-icon">🌍</span><div><strong>Pays couverts :</strong> Tous les 27 États membres de l'UE</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="inscription.html?permis=b" class="btn btn-primary btn-lg">Commencer le Permis B</a>
+          <a href="formation-code.html" class="btn btn-outline">Voir le programme</a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="permit-visual" style="background:linear-gradient(135deg,rgba(37,99,235,.3),rgba(37,99,235,.08));">🚗</div>
+        <div style="display:flex;gap:.75rem;margin-top:1.25rem;flex-wrap:wrap;">
+          <div class="badge badge-green">⭐ 4.9 · 2 840 avis</div>
+          <div class="badge badge-white">🏆 Le plus populaire</div>
+          <div class="badge badge-blue">⚡ Résultats en 2–6 semaines</div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);">
+          <div style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);margin-bottom:.75rem;">Disponible dans</div>
+          <div class="country-flags">
+            <span class="country-flag-item">🇫🇷 France</span><span class="country-flag-item">🇩🇪 Allemagne</span><span class="country-flag-item">🇪🇸 Espagne</span><span class="country-flag-item">🇮🇹 Italie</span><span class="country-flag-item">🇧🇪 Belgique</span><span class="country-flag-item">🇳🇱 Pays-Bas</span><span class="country-flag-item">🇵🇹 Portugal</span><span class="country-flag-item">🇵🇱 Pologne</span><span class="country-flag-item">+19 pays</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PERMIS A ═══ -->
+  <section class="permit-detail" id="permis-a">
+    <div class="permit-detail-grid reverse">
+      <div class="reveal-right">
+        <div class="badge badge-white" style="margin-bottom:1.25rem;background:rgba(239,68,68,.2);color:#fca5a5;border-color:rgba(239,68,68,.3);">Catégorie A</div>
+        <h2 class="heading-1" style="margin-bottom:.75rem;">Permis Moto <span style="background:linear-gradient(135deg,#f87171,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">A</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Du cyclomoteur aux grosses cylindrées : A1 (125 cm³, dès 16 ans), A2 (35 kW, dès 18 ans) 
+          et A illimité (dès 20 ans en accès progressif ou 24 ans en accès direct).
+        </p>
+        <div class="price-card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(239,68,68,.05));border-color:rgba(239,68,68,.25);">
+          <div style="font-size:2rem">💶</div>
+          <div>
+            <div style="font-size:.75rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;">Formation à partir de</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;line-height:1">149 €</div>
+            <div style="font-size:.78rem;color:var(--grey-400);">Préparation théorique + dossier</div>
+          </div>
+        </div>
+        <div class="requirement-list">
+          <div class="requirement-item"><span class="requirement-icon">📅</span><div><strong>Âge minimum :</strong> 16 ans (A1), 18 ans (A2), 20/24 ans (A)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">⏱️</span><div><strong>Durée estimée :</strong> 3 à 8 semaines</div></div>
+          <div class="requirement-item"><span class="requirement-icon">📋</span><div><strong>Examens :</strong> ETG + Épreuves pratiques plateau et circulation</div></div>
+          <div class="requirement-item"><span class="requirement-icon">🏍️</span><div><strong>Permet de conduire :</strong> Motos, scooters, tricycles à moteur</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="inscription.html?permis=a" class="btn btn-primary btn-lg">Commencer le Permis A</a>
+        </div>
+      </div>
+      <div class="reveal-left">
+        <div class="permit-visual" style="background:linear-gradient(135deg,rgba(239,68,68,.3),rgba(239,68,68,.08));">🏍️</div>
+        <div style="margin-top:1.25rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);">
+          <div style="font-size:.8rem;font-weight:600;color:var(--grey-200);margin-bottom:.75rem;">Catégories disponibles</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;">
+            <div style="display:flex;justify-content:space-between;padding:.5rem .75rem;background:rgba(255,255,255,.04);border-radius:8px;font-size:.82rem;"><span>A1 — 125 cm³</span><span style="color:var(--grey-400)">Dès 16 ans</span></div>
+            <div style="display:flex;justify-content:space-between;padding:.5rem .75rem;background:rgba(255,255,255,.04);border-radius:8px;font-size:.82rem;"><span>A2 — 35 kW</span><span style="color:var(--grey-400)">Dès 18 ans</span></div>
+            <div style="display:flex;justify-content:space-between;padding:.5rem .75rem;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);border-radius:8px;font-size:.82rem;"><span>A — Illimité</span><span style="color:var(--blue-glow)">Dès 20 ans</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PERMIS C ═══ -->
+  <section class="permit-detail" id="permis-c">
+    <div class="permit-detail-grid">
+      <div class="reveal-left">
+        <div class="badge badge-white" style="margin-bottom:1.25rem;background:rgba(245,158,11,.2);color:#fcd34d;border-color:rgba(245,158,11,.3);">Catégorie C — Professionnel</div>
+        <h2 class="heading-1" style="margin-bottom:.75rem;">Permis Poids Lourds <span style="background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">C</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Pour la conduite professionnelle de véhicules de transport de marchandises 
+          au-delà de 3,5 tonnes. Inclut la formation CQC Marchandises obligatoire.
+        </p>
+        <div class="price-card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border-color:rgba(245,158,11,.25);">
+          <div style="font-size:2rem">💶</div>
+          <div>
+            <div style="font-size:.75rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;">Formation à partir de</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;line-height:1">299 €</div>
+            <div style="font-size:.78rem;color:var(--grey-400)">Théorie + CQC + dossier complet</div>
+          </div>
+        </div>
+        <div class="requirement-list">
+          <div class="requirement-item"><span class="requirement-icon">📅</span><div><strong>Âge minimum :</strong> 21 ans (18 ans avec formation CPC)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">⏱️</span><div><strong>Durée estimée :</strong> 4 à 10 semaines</div></div>
+          <div class="requirement-item"><span class="requirement-icon">📋</span><div><strong>Inclus :</strong> Formation CQC Marchandises (35h initiale)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">💼</span><div><strong>Débouchés :</strong> Transport routier, logistique, grande distribution</div></div>
+          <div class="requirement-item"><span class="requirement-icon">✅</span><div><strong>Prérequis :</strong> Permis B valide</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="inscription.html?permis=c" class="btn btn-primary btn-lg">Commencer le Permis C</a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="permit-visual" style="background:linear-gradient(135deg,rgba(245,158,11,.3),rgba(245,158,11,.08));">🚛</div>
+        <div style="margin-top:1.25rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);">
+          <div style="font-size:.8rem;font-weight:600;color:var(--grey-200);margin-bottom:.75rem;">Ce que vous obtenez</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.82rem;">
+            <div style="display:flex;align-items:center;gap:.5rem;"><span>✅</span> Permis C officiel UE</div>
+            <div style="display:flex;align-items:center;gap:.5rem;"><span>✅</span> CQC Marchandises (35h)</div>
+            <div style="display:flex;align-items:center;gap:.5rem;"><span>✅</span> Carte de qualification conducteur</div>
+            <div style="display:flex;align-items:center;gap:.5rem;"><span>✅</span> Accompagnement dossier FIMO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PERMIS D ═══ -->
+  <section class="permit-detail" id="permis-d">
+    <div class="permit-detail-grid reverse">
+      <div class="reveal-right">
+        <div class="badge badge-white" style="margin-bottom:1.25rem;background:rgba(16,185,129,.2);color:#6ee7b7;border-color:rgba(16,185,129,.3);">Catégorie D — Professionnel</div>
+        <h2 class="heading-1" style="margin-bottom:.75rem;">Permis Bus <span style="background:linear-gradient(135deg,#34d399,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">D</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Transport de voyageurs — autobus, autocars, navettes aéroport, lignes régulières. 
+          Formation CQC Voyageurs incluse. Débouchés professionnels excellents en Europe.
+        </p>
+        <div class="price-card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border-color:rgba(16,185,129,.25);">
+          <div style="font-size:2rem">💶</div>
+          <div>
+            <div style="font-size:.75rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;">Formation à partir de</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;line-height:1">349 €</div>
+            <div style="font-size:.78rem;color:var(--grey-400)">Théorie + CQC + dossier complet</div>
+          </div>
+        </div>
+        <div class="requirement-list">
+          <div class="requirement-item"><span class="requirement-icon">📅</span><div><strong>Âge minimum :</strong> 24 ans (21 ans pour D1)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">⏱️</span><div><strong>Durée estimée :</strong> 5 à 12 semaines</div></div>
+          <div class="requirement-item"><span class="requirement-icon">📋</span><div><strong>Inclus :</strong> CQC Voyageurs (35h initiale)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">💼</span><div><strong>Débouchés :</strong> RATP, SNCF, compagnies privées, tourisme</div></div>
+        </div>
+        <a href="inscription.html?permis=d" class="btn btn-primary btn-lg" style="margin-top:1.5rem;display:inline-flex;">Commencer le Permis D</a>
+      </div>
+      <div class="reveal-left">
+        <div class="permit-visual" style="background:linear-gradient(135deg,rgba(16,185,129,.3),rgba(16,185,129,.08));">🚌</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PERMIS BE ═══ -->
+  <section class="permit-detail" id="permis-be">
+    <div class="permit-detail-grid">
+      <div class="reveal-left">
+        <div class="badge badge-white" style="margin-bottom:1.25rem;background:rgba(139,92,246,.2);color:#c4b5fd;border-color:rgba(139,92,246,.3);">Extension Permis B</div>
+        <h2 class="heading-1" style="margin-bottom:.75rem;">Permis Remorque <span style="background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">BE</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Extension du permis B pour tracter une remorque dont le PTAC dépasse 750 kg 
+          et que l'ensemble dépasse 3,5 tonnes. Idéal pour caravanes, remorques agricoles.
+        </p>
+        <div class="price-card" style="margin-bottom:1.5rem;background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(139,92,246,.05));border-color:rgba(139,92,246,.25);">
+          <div style="font-size:2rem">💶</div>
+          <div>
+            <div style="font-size:.75rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;">Formation à partir de</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;line-height:1">79 €</div>
+            <div style="font-size:.78rem;color:var(--grey-400)">Préparation complète</div>
+          </div>
+        </div>
+        <div class="requirement-list">
+          <div class="requirement-item"><span class="requirement-icon">✅</span><div><strong>Prérequis :</strong> Permis B valide obligatoire</div></div>
+          <div class="requirement-item"><span class="requirement-icon">⏱️</span><div><strong>Durée estimée :</strong> 1 à 3 semaines seulement</div></div>
+          <div class="requirement-item"><span class="requirement-icon">📋</span><div><strong>Examen :</strong> Épreuve pratique uniquement (pas de théorie)</div></div>
+          <div class="requirement-item"><span class="requirement-icon">🚐</span><div><strong>Permet de tracter :</strong> Caravane, remorque, bateau, PTAC > 750 kg</div></div>
+        </div>
+        <a href="inscription.html?permis=be" class="btn btn-primary btn-lg" style="margin-top:1.5rem;display:inline-flex;">Commencer le Permis BE</a>
+      </div>
+      <div class="reveal-right">
+        <div class="permit-visual" style="background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(139,92,246,.08));">🚐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PERMIS AM ═══ -->
+  <section class="permit-detail" id="permis-am">
+    <div class="permit-detail-grid reverse">
+      <div class="reveal-right">
+        <div class="badge badge-blue" style="margin-bottom:1.25rem;">Catégorie AM — Dès 14 ans</div>
+        <h2 class="heading-1" style="margin-bottom:.75rem;">Permis Cyclomoteur <span class="text-gradient">AM</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:1.5rem;">
+          Pour les scooters et cyclomoteurs jusqu'à 50 cm³ (ou 4 kW). 
+          Accessible dès 14 ans avec l'ASSR2 validée. Le premier permis des jeunes Européens.
+        </p>
+        <div class="price-card" style="margin-bottom:1.5rem;">
+          <div style="font-size:2rem">💶</div>
+          <div>
+            <div style="font-size:.75rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;">Formation à partir de</div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;line-height:1">49 €</div>
+            <div style="font-size:.78rem;color:var(--grey-400)">Le plus accessible</div>
+          </div>
+        </div>
+        <div class="requirement-list">
+          <div class="requirement-item"><span class="requirement-icon">📅</span><div><strong>Âge minimum :</strong> 14 ans</div></div>
+          <div class="requirement-item"><span class="requirement-icon">📋</span><div><strong>Prérequis :</strong> ASSR2 ou ASR validée</div></div>
+          <div class="requirement-item"><span class="requirement-icon">⏱️</span><div><strong>Durée estimée :</strong> 1 à 2 semaines</div></div>
+          <div class="requirement-item"><span class="requirement-icon">🛵</span><div><strong>Permet de conduire :</strong> Scooters ≤ 50 cm³, cyclomoteurs</div></div>
+        </div>
+        <a href="inscription.html?permis=am" class="btn btn-primary btn-lg" style="margin-top:1.5rem;display:inline-flex;">Commencer le Permis AM</a>
+      </div>
+      <div class="reveal-left">
+        <div class="permit-visual" style="background:linear-gradient(135deg,rgba(236,72,153,.3),rgba(236,72,153,.08));">🛵</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end container -->
+
+<!-- COMPARAISON RAPIDE -->
+<section class="section" style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <div class="section-label reveal"><span class="dot"></span> Aide au choix</div>
+      <h2 class="heading-1 reveal delay-1">Tableau <span class="text-gradient">comparatif</span></h2>
+    </div>
+    <div class="reveal" style="overflow-x:auto;border-radius:20px;border:1px solid var(--glass-border);">
+      <table style="width:100%;border-collapse:collapse;min-width:600px;">
+        <thead>
+          <tr style="background:rgba(37,99,235,.1);border-bottom:1px solid var(--glass-border);">
+            <th style="padding:1rem 1.25rem;text-align:left;font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);">Catégorie</th>
+            <th style="padding:1rem 1.25rem;text-align:left;font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);">Véhicule</th>
+            <th style="padding:1rem 1.25rem;text-align:left;font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);">Âge min.</th>
+            <th style="padding:1rem 1.25rem;text-align:left;font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);">Délai</th>
+            <th style="padding:1rem 1.25rem;text-align:left;font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);">À partir de</th>
+            <th style="padding:1rem 1.25rem;text-align:center;font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05);transition:background .15s;">
+            <td style="padding:1rem 1.25rem;"><strong>B</strong> 🚗</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-200)">Voiture ≤ 3,5 t</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">18 ans</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">2–6 sem.</td>
+            <td style="padding:1rem 1.25rem;font-family:var(--font-display);font-weight:700;color:var(--white)">99 €</td>
+            <td style="padding:1rem 1.25rem;text-align:center;"><a href="inscription.html?permis=b" class="btn btn-primary btn-sm">Commencer</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05);">
+            <td style="padding:1rem 1.25rem;"><strong>A2</strong> 🏍️</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-200)">Moto ≤ 35 kW</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">18 ans</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">3–8 sem.</td>
+            <td style="padding:1rem 1.25rem;font-family:var(--font-display);font-weight:700;color:var(--white)">149 €</td>
+            <td style="padding:1rem 1.25rem;text-align:center;"><a href="inscription.html?permis=a" class="btn btn-primary btn-sm">Commencer</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05);">
+            <td style="padding:1rem 1.25rem;"><strong>C</strong> 🚛</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-200)">Camion > 3,5 t</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">21 ans</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">4–10 sem.</td>
+            <td style="padding:1rem 1.25rem;font-family:var(--font-display);font-weight:700;color:var(--white)">299 €</td>
+            <td style="padding:1rem 1.25rem;text-align:center;"><a href="inscription.html?permis=c" class="btn btn-primary btn-sm">Commencer</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05);">
+            <td style="padding:1rem 1.25rem;"><strong>D</strong> 🚌</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-200)">Bus / autocar</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">24 ans</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">5–12 sem.</td>
+            <td style="padding:1rem 1.25rem;font-family:var(--font-display);font-weight:700;color:var(--white)">349 €</td>
+            <td style="padding:1rem 1.25rem;text-align:center;"><a href="inscription.html?permis=d" class="btn btn-primary btn-sm">Commencer</a></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.05);">
+            <td style="padding:1rem 1.25rem;"><strong>BE</strong> 🚐</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-200)">Remorque > 750 kg</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">18 ans</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">1–3 sem.</td>
+            <td style="padding:1rem 1.25rem;font-family:var(--font-display);font-weight:700;color:var(--white)">79 €</td>
+            <td style="padding:1rem 1.25rem;text-align:center;"><a href="inscription.html?permis=be" class="btn btn-primary btn-sm">Commencer</a></td>
+          </tr>
+          <tr>
+            <td style="padding:1rem 1.25rem;"><strong>AM</strong> 🛵</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-200)">Cyclomoteur ≤ 50 cm³</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">14 ans</td>
+            <td style="padding:1rem 1.25rem;font-size:.9rem;color:var(--grey-400)">1–2 sem.</td>
+            <td style="padding:1rem 1.25rem;font-family:var(--font-display);font-weight:700;color:var(--white)">49 €</td>
+            <td style="padding:1rem 1.25rem;text-align:center;"><a href="inscription.html?permis=am" class="btn btn-primary btn-sm">Commencer</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section reveal">
+      <div class="cta-bg"></div>
+      <div class="cta-content">
+        <h2 class="heading-1" style="margin-bottom:1rem;">Vous ne savez pas quel permis choisir ?</h2>
+        <p class="body-lg text-muted" style="max-width:460px;margin:0 auto 2rem;">Notre équipe vous guide gratuitement vers le permis adapté à votre situation.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="contact.html" class="btn btn-primary btn-xl">💬 Parler à un conseiller</a>
+          <a href="je-sais-conduire.html" class="btn-cta-hero" style="display:inline-flex;">🚗 Je sais conduire mais je n'ai pas de permis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:2rem;border-bottom:1px solid var(--glass-border);margin-bottom:2rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;">
+        <div class="footer-logo-icon">🚗</div>
+        <div class="footer-brand-name">Drive<span>EU</span></div>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="../index.html" class="footer-bottom-link">Accueil</a>
+        <a href="formation-code.html" class="footer-bottom-link">Code</a>
+        <a href="simulateur.html" class="footer-bottom-link">Simulateur</a>
+        <a href="tarifs.html" class="footer-bottom-link">Tarifs</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2024 DriveEU SAS. Tous droits réservés.</div>
+      <nav class="footer-bottom-right">
+        <a href="politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="conditions-generales.html" class="footer-bottom-link">CGU</a>
+        <a href="mentions-legales.html" class="footer-bottom-link">Mentions légales</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+  // Highlight active tab on scroll
+  const sections = document.querySelectorAll('[id^="permis-"]');
+  const tabs = document.querySelectorAll('.permit-tab');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        tabs.forEach(t => t.classList.remove('active'));
+        const t = document.querySelector(`.permit-tab[href="#${e.target.id}"]`);
+        if (t) t.classList.add('active');
+      }
+    });
+  }, { threshold: .3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

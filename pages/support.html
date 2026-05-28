@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Support DriveEU — Centre d'aide, chat en direct, tickets et base de connaissance. Réponse en moins de 2 heures.">
+  <title>Support — DriveEU</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .support-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.25rem; margin-bottom:3rem; }
+    @media(max-width:768px){ .support-grid { grid-template-columns:1fr; } }
+    .support-card {
+      padding:2rem; text-align:center;
+      background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+      border:1.5px solid var(--glass-border); border-radius:var(--radius-xl);
+      transition:all var(--dur-mid) var(--ease); cursor:pointer;
+      display:flex; flex-direction:column; align-items:center; gap:.875rem;
+    }
+    .support-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .support-card.featured { border-color:rgba(37,99,235,.4); background:rgba(37,99,235,.08); }
+    .support-icon { font-size:2.5rem; }
+
+    /* Live chat */
+    .chat-container { display:grid; grid-template-columns:1fr 320px; gap:2rem; margin-bottom:3rem; }
+    @media(max-width:900px){ .chat-container { grid-template-columns:1fr; } }
+    .chat-area {
+      background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+      border:1px solid var(--glass-border); border-radius:var(--radius-xl); overflow:hidden;
+      display:flex; flex-direction:column; min-height:520px;
+    }
+    .chat-top { padding:1.25rem 1.5rem; background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(37,99,235,.06)); border-bottom:1px solid var(--glass-border); display:flex; align-items:center; gap:.875rem; }
+    .chat-body { flex:1; padding:1.5rem; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; }
+    .msg { display:flex; align-items:flex-end; gap:.625rem; max-width:80%; }
+    .msg.user { align-self:flex-end; flex-direction:row-reverse; }
+    .msg-avatar { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; flex-shrink:0; }
+    .msg-bubble { padding:.75rem 1rem; border-radius:var(--radius-lg); font-size:.875rem; line-height:1.55; }
+    .msg.bot .msg-bubble { background:rgba(255,255,255,.08); border:1px solid var(--glass-border); border-bottom-left-radius:4px; }
+    .msg.user .msg-bubble { background:var(--blue-bright); border-bottom-right-radius:4px; }
+    .msg-time { font-size:.65rem; color:var(--grey-600); flex-shrink:0; margin-bottom:.1rem; }
+    .chat-bottom { padding:1rem 1.25rem; border-top:1px solid var(--glass-border); display:flex; align-items:center; gap:.75rem; }
+    .chat-text-input { flex:1; background:rgba(255,255,255,.07); border:1.5px solid var(--glass-border); border-radius:var(--radius-full); padding:.65rem 1.25rem; color:var(--white); font-size:.875rem; outline:none; font-family:var(--font-body); transition:all .2s; }
+    .chat-text-input:focus { border-color:var(--blue-bright); }
+    .chat-text-input::placeholder { color:var(--grey-400); }
+    .chat-send-btn { width:38px; height:38px; border-radius:50%; background:var(--blue-bright); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0; transition:all .15s; }
+    .chat-send-btn:hover { background:var(--blue); transform:scale(1.1); }
+
+    /* Agents sidebar */
+    .agent-card { padding:1.25rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-lg); display:flex; align-items:center; gap:.875rem; margin-bottom:.625rem; }
+    .agent-avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; }
+
+    /* Tickets */
+    .ticket-row { display:flex; align-items:center; gap:.875rem; padding:1rem 1.25rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-md); margin-bottom:.5rem; cursor:pointer; transition:all .15s; }
+    .ticket-row:hover { border-color:rgba(37,99,235,.25); background:rgba(37,99,235,.05); }
+
+    /* Knowledge base */
+    .kb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1rem; }
+    .kb-card { padding:1.5rem; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-lg); cursor:pointer; transition:all .15s; }
+    .kb-card:hover { border-color:rgba(37,99,235,.3); transform:translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <div><div class="nav-logo-text">Drive<span>EU</span></div><span class="nav-logo-tagline">Permis européen</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link">← Mon espace</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="support.html" class="nav-link active">Support</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn"><span class="lang-flag">🇫🇷</span><span id="currentLang">FR</span><span style="font-size:.6rem;opacity:.4">▾</span></button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="fr">🇫🇷 Français</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+          <div class="lang-option" data-lang="de">🇩🇪 Deutsch</div>
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+        </div>
+      </div>
+      <a href="dashboard.html" class="btn btn-outline btn-sm hide-mobile">Mon espace</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-inner">
+    <a href="dashboard.html" class="nav-mobile-link">🏠 Mon espace</a>
+    <a href="faq.html" class="nav-mobile-link">❓ FAQ</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="dashboard.html" class="btn btn-outline" style="width:100%;justify-content:center">Mon espace</a>
+    </div>
+  </div>
+</div>
+
+<main style="padding-top:var(--nav-height);">
+<section style="padding-block:3rem 2rem;text-align:center;position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(37,99,235,.12),transparent 70%);pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label reveal" style="display:inline-flex;margin-bottom:1rem;"><span style="width:6px;height:6px;background:var(--green-light);border-radius:50%;animation:blink 2s infinite;"></span>&nbsp;Support en ligne</div>
+    <h1 class="display-2 reveal delay-1" style="margin-bottom:.75rem;">Comment pouvons-nous <span class="text-gradient">vous aider ?</span></h1>
+    <!-- Search -->
+    <div style="max-width:540px;margin:1.5rem auto 0;position:relative;" class="reveal delay-2">
+      <input type="text" class="form-input" id="supportSearch" placeholder="🔍 Rechercher dans la base de connaissance…" style="padding:1rem 1.25rem;font-size:.95rem;border-radius:var(--radius-full);">
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:5rem;">
+  <div class="container">
+
+    <!-- Channels -->
+    <div class="support-grid">
+      <div class="support-card featured" onclick="scrollToChat()">
+        <div class="support-icon">💬</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;">Chat en direct</h3>
+        <p style="font-size:.82rem;color:var(--grey-400);text-align:center;">Réponse immédiate · Humain garanti</p>
+        <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--green-light);"><span style="width:7px;height:7px;border-radius:50%;background:var(--green-light);"></span> 3 agents disponibles</div>
+        <a href="#chat" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Démarrer le chat →</a>
+      </div>
+      <div class="support-card" onclick="location.href='contact.html'">
+        <div class="support-icon">📧</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;">Email</h3>
+        <p style="font-size:.82rem;color:var(--grey-400);text-align:center;">support@driveeu.eu</p>
+        <div style="font-size:.75rem;color:var(--grey-400);">⏱️ Réponse &lt; 2h garantie</div>
+        <a href="contact.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Envoyer un email →</a>
+      </div>
+      <div class="support-card">
+        <div class="support-icon">📞</div>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;">Téléphone</h3>
+        <p style="font-size:.82rem;color:var(--grey-400);text-align:center;">+33 1 23 45 67 89</p>
+        <div style="font-size:.75rem;color:var(--grey-400);">🕐 Lun–Sam 8h–20h</div>
+        <a href="tel:+33123456789" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Appeler →</a>
+      </div>
+    </div>
+
+    <!-- Live chat -->
+    <div id="chat" style="margin-bottom:3rem;">
+      <h2 class="heading-2" style="margin-bottom:1.5rem;">Chat en direct</h2>
+      <div class="chat-container">
+        <div class="chat-area">
+          <div class="chat-top">
+            <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-light));display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;">A</div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;">Amira B. — Conseillère</div>
+              <div style="font-size:.72rem;color:var(--green-light);display:flex;align-items:center;gap:.3rem;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green-light);display:inline-block;"></span> En ligne · Répond en &lt; 2 min</div>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:.5rem;">
+              <button class="btn btn-outline btn-sm">📎</button>
+              <button class="btn btn-outline btn-sm">⋯</button>
+            </div>
+          </div>
+          <div class="chat-body" id="supportChatBody">
+            <div class="msg bot">
+              <div class="msg-avatar" style="background:linear-gradient(135deg,var(--green),var(--green-light))">A</div>
+              <div>
+                <div class="msg-bubble">Bonjour ! 👋 Je suis Amira, votre conseillère dédiée. Comment puis-je vous aider aujourd'hui ?</div>
+                <div class="msg-time">10:24</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:.4rem;padding-left:3rem;">
+              <button class="btn btn-outline btn-sm" onclick="quickMsg(this,'Mon dossier NEPH')" style="font-size:.75rem;">📋 Mon dossier NEPH</button>
+              <button class="btn btn-outline btn-sm" onclick="quickMsg(this,'Examen du code')" style="font-size:.75rem;">📝 Examen du code</button>
+              <button class="btn btn-outline btn-sm" onclick="quickMsg(this,'Problème de paiement')" style="font-size:.75rem;">💳 Paiement</button>
+              <button class="btn btn-outline btn-sm" onclick="quickMsg(this,'Autre question')" style="font-size:.75rem;">💬 Autre</button>
+            </div>
+          </div>
+          <div class="chat-bottom">
+            <input type="text" class="chat-text-input" id="supportChatInput" placeholder="Tapez votre message…" onkeydown="if(event.key==='Enter')sendSupportMsg()">
+            <button class="chat-send-btn" onclick="sendSupportMsg()">→</button>
+          </div>
+        </div>
+
+        <!-- Agents + Status -->
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;font-size:.95rem;">👥 Équipe disponible</div>
+          <div class="agent-card">
+            <div class="agent-avatar" style="background:linear-gradient(135deg,var(--green),var(--green-light))">A</div>
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:.85rem;">Amira B.</div>
+              <div style="font-size:.72rem;color:var(--grey-400);">🇫🇷 FR · 🇬🇧 EN</div>
+            </div>
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green-light);flex-shrink:0;"></span>
+          </div>
+          <div class="agent-card">
+            <div class="agent-avatar" style="background:linear-gradient(135deg,var(--blue),var(--blue-bright))">T</div>
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:.85rem;">Thomas L.</div>
+              <div style="font-size:.72rem;color:var(--grey-400);">🇫🇷 FR · 🇩🇪 DE</div>
+            </div>
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green-light);flex-shrink:0;"></span>
+          </div>
+          <div class="agent-card">
+            <div class="agent-avatar" style="background:linear-gradient(135deg,#dc2626,#f97316)">S</div>
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:.85rem;">Sofia G.</div>
+              <div style="font-size:.72rem;color:var(--grey-400);">🇪🇸 ES · 🇮🇹 IT</div>
+            </div>
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--green-light);flex-shrink:0;"></span>
+          </div>
+
+          <div style="margin-top:1.5rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);">
+            <div style="font-weight:700;font-size:.85rem;margin-bottom:.875rem;font-family:var(--font-display);">📊 Temps de réponse</div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.8rem;">
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">Chat</span><span style="color:var(--green-light);font-weight:600">&lt; 2 min</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">Email</span><span style="font-weight:600">&lt; 2h</span></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--grey-400)">Téléphone</span><span style="font-weight:600">Immédiat</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tickets -->
+    <div style="margin-bottom:3rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;">
+        <h2 class="heading-2">Mes tickets</h2>
+        <button class="btn btn-primary btn-sm" onclick="createTicket()">+ Nouveau ticket</button>
+      </div>
+      <div class="ticket-row">
+        <div style="width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;">✅</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:.88rem;">Documents NEPH validés</div><div style="font-size:.75rem;color:var(--grey-400)">#4815 · Résolu il y a 10 jours</div></div>
+        <span class="badge badge-green" style="font-size:.68rem">Résolu</span>
+      </div>
+      <div class="ticket-row">
+        <div style="width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(37,99,235,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;">💬</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:.88rem;">Question sur la réservation d'examen</div><div style="font-size:.75rem;color:var(--grey-400)">#4802 · Répondu il y a 5 jours</div></div>
+        <span class="badge badge-blue" style="font-size:.68rem">Répondu</span>
+      </div>
+      <div style="padding:2rem;text-align:center;color:var(--grey-400);font-size:.85rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);margin-top:.5rem;">
+        Aucun ticket ouvert — Vous êtes à jour ! 🎉
+      </div>
+    </div>
+
+    <!-- Knowledge base -->
+    <div>
+      <h2 class="heading-2" style="margin-bottom:1.5rem;">Base de connaissance</h2>
+      <div class="kb-grid">
+        <div class="kb-card" onclick="location.href='faq.html#sec-process'">
+          <div style="font-size:1.6rem;margin-bottom:.75rem">🗺️</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:.9rem;margin-bottom:.4rem">Processus &amp; délais</h3>
+          <p style="font-size:.78rem;color:var(--grey-400);">Tout sur les étapes, délais et démarches pour obtenir votre permis.</p>
+          <div style="font-size:.72rem;color:var(--blue-glow);margin-top:.75rem;">7 articles →</div>
+        </div>
+        <div class="kb-card" onclick="location.href='faq.html#sec-legal'">
+          <div style="font-size:1.6rem;margin-bottom:.75rem">⚖️</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:.9rem;margin-bottom:.4rem">Légalité &amp; conformité</h3>
+          <p style="font-size:.78rem;color:var(--grey-400);">Pourquoi notre processus est 100% légal et reconnu par les autorités EU.</p>
+          <div style="font-size:.72rem;color:var(--blue-glow);margin-top:.75rem;">6 articles →</div>
+        </div>
+        <div class="kb-card" onclick="location.href='faq.html#sec-tarifs'">
+          <div style="font-size:1.6rem;margin-bottom:.75rem">💰</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:.9rem;margin-bottom:.4rem">Facturation &amp; paiements</h3>
+          <p style="font-size:.78rem;color:var(--grey-400);">Abonnements, remboursements, modes de paiement et factures.</p>
+          <div style="font-size:.72rem;color:var(--blue-glow);margin-top:.75rem;">5 articles →</div>
+        </div>
+        <div class="kb-card" onclick="location.href='faq.html#sec-technique'">
+          <div style="font-size:1.6rem;margin-bottom:.75rem">💻</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:.9rem;margin-bottom:.4rem">Problèmes techniques</h3>
+          <p style="font-size:.78rem;color:var(--grey-400);">Connexion, application mobile, hors-ligne et compatibilité.</p>
+          <div style="font-size:.72rem;color:var(--blue-glow);margin-top:.75rem;">3 articles →</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--navy-mid);border-top:1px solid var(--glass-border);padding:2rem;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:.75rem;text-decoration:none;"><div class="footer-logo-icon">🚗</div><div class="footer-brand-name">Drive<span>EU</span></div></a>
+      <div style="font-size:.78rem;color:var(--grey-400)">© 2024 DriveEU SAS</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/i18n.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script>
+const BOT_REPLIES = {
+  'Mon dossier NEPH': 'Votre dossier NEPH a été créé le 15 mai 2026. Numéro : <strong>261 847 392 FR</strong>. Tout est en ordre pour votre examen du 12 juin ! 📋',
+  'Examen du code': 'Votre examen du code est réservé le <strong>12 juin 2026 à 9h00</strong> au Centre Paris 11e. Présentez-vous avec votre CNI et votre convocation. Besoin d\'autre chose ?',
+  'Problème de paiement': 'Je vérifie votre compte. Votre formule Premium est active et à jour. Si vous avez un problème de prélèvement, envoyez-moi le détail et je règle ça immédiatement. 💳',
+  'Autre question': 'Bien sûr ! Décrivez votre question et je vous réponds immédiatement. N\'hésitez pas à être précis 😊',
+};
+const GENERIC = ['Je comprends ! Je consulte votre dossier…','Bonne question. Je vérifie ça pour vous.','Votre dossier est bien à jour. Y a-t-il autre chose ?'];
+
+function appendSupportMsg(text, type) {
+  const body = document.getElementById('supportChatBody');
+  const msg = document.createElement('div');
+  msg.className = `msg ${type}`;
+  const now = new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const avatarBg = type === 'bot' ? 'background:linear-gradient(135deg,var(--green),var(--green-light))' : 'background:linear-gradient(135deg,var(--blue),var(--blue-bright))';
+  const avatarLetter = type === 'bot' ? 'A' : 'M';
+  msg.innerHTML = `
+    <div class="msg-avatar" style="${avatarBg}">${avatarLetter}</div>
+    <div>
+      <div class="msg-bubble">${text}</div>
+      <div class="msg-time">${now}</div>
+    </div>`;
+  body.appendChild(msg);
+  body.scrollTop = body.scrollHeight;
+}
+
+function quickMsg(btn, text) {
+  btn.parentElement.remove();
+  appendSupportMsg(text, 'user');
+  setTimeout(() => appendSupportMsg(BOT_REPLIES[text] || GENERIC[0], 'bot'), 900);
+}
+
+function sendSupportMsg() {
+  const input = document.getElementById('supportChatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  appendSupportMsg(text, 'user');
+  input.value = '';
+  setTimeout(() => appendSupportMsg(GENERIC[Math.floor(Math.random()*GENERIC.length)], 'bot'), 1000);
+}
+
+function createTicket() { window.DriveEUToast?.show('Nouveau ticket créé. Un agent vous répondra dans 2h. 📧','success'); }
+function scrollToChat() { document.getElementById('chat').scrollIntoView({behavior:'smooth'}); }
+
+document.getElementById('supportSearch')?.addEventListener('input', function() {
+  if (this.value.length > 2) window.DriveEUToast?.show(`Recherche : "${this.value}" — Voir la FAQ pour les résultats`,'info');
+});
+</script>
+</body>
+</html>
